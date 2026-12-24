@@ -72,9 +72,9 @@ Content-Disposition: attachment; filename="hdaroot.inp"
 Content-Type: text/plain
 
 3
-0 -8.8394999999999992 13.328100080788136 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
-1 -3.1914999999999996 13.026900098741056 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
-2 -1.5914999999999999 14.005800107717516 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+0 -12.747499999999999 11.370300107717515 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+1 -4.8402999999999992 11.069100125670435 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+2 -3.2402999999999995 12.048000134646895 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
 
 --HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
 Content-Disposition: attachment; filename="hdaroot/TARGET_REST.init"
@@ -89,7 +89,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -8.8395 12.1986
+position -12.7475 10.2408
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -210,7 +210,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -1.5915 12.5751
+position -3.2403 10.6173
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -331,7 +331,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.3915 11.5962
+position -4.0403 9.6384
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -408,20 +408,22 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -8.8395 11.0691
-connectornextid 2
+position 3.5373 2.1084
+connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
 {
-1 "output1"
+2 "output1"
 }
 inputsNamed3
 {
-0 	TARGET_REST 2 1 "input1"
+0 	"" "" 1 "input1"
+1 	TARGET_REST 2 1 "input2"
 }
 inputs
 {
-0 	TARGET_REST 0 1
+0 	"" 0 1
+1 	TARGET_REST 0 1
 }
 stat
 {
@@ -449,18 +451,18 @@ vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
 snippet	[ 0	locks=0 ]	(	"// Biped Setup solves its T-pose as if units were meters: in centimeters the arms droop, and in
 // millimeters the pose breaks. Units are taken to differ by powers of ten, so that a small or
-// large character keeps its size.
+// large character keeps its size. The scale is kept apart from the skeleton and its attributes.
 vector low = 1e9, high = -1e9;
-for (int pt = 0; pt < npoints(0); pt++)
+for (int pt = 0; pt < npoints(1); pt++)
 {
-    matrix rest = point(0, \"rest_transform\", pt);
+    matrix rest = point(1, \"rest_transform\", pt);
     vector position = cracktransform(0, 0, 0, {0, 0, 0}, rest);
     low = min(low, position);
     high = max(high, position);
 }
 float size = max(high - low);
 float to_meters = size > 0 ? pow(10, -rint(log10(size / 1.7))) : 1;
-setdetailattrib(0, \"__biped_retarget_to_meters\", to_meters);
+setdetailattrib(0, \"to_meters\", to_meters);
 "	)
 exportlist	[ 0	locks=0 ]	(	*	)
 vex_strict	[ 0	locks=0 ]	(	"off"	)
@@ -502,20 +504,22 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position 2.9269 3.2379
-connectornextid 2
+position -11.6179 8.8101
+connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
 {
-1 "output1"
+2 "output1"
 }
 inputsNamed3
 {
-0 	TARGET_UNITS 1 1 "input1"
+0 	TARGET_REST 2 1 "input1"
+1 	TARGET_UNITS 2 1 "input2"
 }
 inputs
 {
-0 	TARGET_UNITS 0 1
+0 	TARGET_REST 0 1
+1 	TARGET_UNITS 0 1
 }
 stat
 {
@@ -541,7 +545,7 @@ grouptype	[ 0	locks=0 ]	(	"guess"	)
 class	[ 0	locks=0 ]	(	"point"	)
 vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
-snippet	[ 0	locks=0 ]	(	"float scale = detail(0, \"__biped_retarget_to_meters\");
+snippet	[ 0	locks=0 ]	(	"float scale = detail(1, \"to_meters\");
 @P *= scale;
 foreach (string name; {\"localtransform\", \"rest_transform\", \"tpose\", \"__effectivelocaltransform\"})
 {
@@ -594,20 +598,22 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.3915 10.4667
-connectornextid 2
+position -0.9811 9.1866
+connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
 {
-1 "output1"
+2 "output1"
 }
 inputsNamed3
 {
-0 	USE_REST_INPUT 2 1 "input1"
+0 	"" "" 1 "input1"
+1 	USE_REST_INPUT 2 1 "input2"
 }
 inputs
 {
-0 	USE_REST_INPUT 0 1
+0 	"" 0 1
+1 	USE_REST_INPUT 0 1
 }
 stat
 {
@@ -635,18 +641,18 @@ vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
 snippet	[ 0	locks=0 ]	(	"// Biped Setup solves its T-pose as if units were meters: in centimeters the arms droop, and in
 // millimeters the pose breaks. Units are taken to differ by powers of ten, so that a small or
-// large character keeps its size.
+// large character keeps its size. The scale is kept apart from the skeleton and its attributes.
 vector low = 1e9, high = -1e9;
-for (int pt = 0; pt < npoints(0); pt++)
+for (int pt = 0; pt < npoints(1); pt++)
 {
-    matrix rest = point(0, \"rest_transform\", pt);
+    matrix rest = point(1, \"rest_transform\", pt);
     vector position = cracktransform(0, 0, 0, {0, 0, 0}, rest);
     low = min(low, position);
     high = max(high, position);
 }
 float size = max(high - low);
 float to_meters = size > 0 ? pow(10, -rint(log10(size / 1.7))) : 1;
-setdetailattrib(0, \"__biped_retarget_to_meters\", to_meters);
+setdetailattrib(0, \"to_meters\", to_meters);
 "	)
 exportlist	[ 0	locks=0 ]	(	*	)
 vex_strict	[ 0	locks=0 ]	(	"off"	)
@@ -688,20 +694,22 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.3915 9.3372
-connectornextid 2
+position -2.5107 8.2077
+connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
 {
-1 "output1"
+2 "output1"
 }
 inputsNamed3
 {
-0 	SOURCE_UNITS 1 1 "input1"
+0 	USE_REST_INPUT 2 1 "input1"
+1 	SOURCE_UNITS 2 1 "input2"
 }
 inputs
 {
-0 	SOURCE_UNITS 0 1
+0 	USE_REST_INPUT 0 1
+1 	SOURCE_UNITS 0 1
 }
 stat
 {
@@ -727,7 +735,7 @@ grouptype	[ 0	locks=0 ]	(	"guess"	)
 class	[ 0	locks=0 ]	(	"point"	)
 vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
-snippet	[ 0	locks=0 ]	(	"float scale = detail(0, \"__biped_retarget_to_meters\");
+snippet	[ 0	locks=0 ]	(	"float scale = detail(1, \"to_meters\");
 @P *= scale;
 foreach (string name; {\"localtransform\", \"rest_transform\", \"tpose\", \"__effectivelocaltransform\"})
 {
@@ -780,7 +788,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -8.8395 8.8101
+position -11.6179 7.6806
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -789,7 +797,7 @@ outputsNamed3
 }
 inputsNamed3
 {
-0 	TARGET_IN_METERS 1 1 "input1"
+0 	TARGET_IN_METERS 2 1 "input1"
 }
 inputs
 {
@@ -1198,7 +1206,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.3915 8.2077
+position -2.5107 7.0782
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1207,7 +1215,7 @@ outputsNamed3
 }
 inputsNamed3
 {
-0 	SOURCE_IN_METERS 1 1 "input1"
+0 	SOURCE_IN_METERS 2 1 "input1"
 }
 inputs
 {
@@ -1616,7 +1624,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -8.8395 7.6806
+position -11.6179 6.5511
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1655,12 +1663,14 @@ grouptype	[ 0	locks=0 ]	(	"guess"	)
 class	[ 0	locks=0 ]	(	"detail"	)
 vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
-snippet	[ 0	locks=0 ]	(	"// Biped Setup documents a biped_root group but does not create it.
+snippet	[ 0	locks=0 ]	(	"// Biped Setup documents a biped_root group but does not create it. Every joint is set, because the
+// target may already have a group with this name.
 #include <kinefx_hierarchy.h>
 
 int above_pelvis[] = getancestors(0, findattribval(0, \"point\", \"biped\", \"C_pelvis\"), -1);
-if (len(above_pelvis) > 0)
-    setpointgroup(0, \"biped_root\", above_pelvis[-1], 1);
+int root = len(above_pelvis) > 0 ? above_pelvis[-1] : -1;
+for (int pt = 0; pt < npoints(0); pt++)
+    setpointgroup(0, \"biped_root\", pt, pt == root);
 "	)
 exportlist	[ 0	locks=0 ]	(	*	)
 vex_strict	[ 0	locks=0 ]	(	"off"	)
@@ -1702,7 +1712,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -6.0155 9.789
+position -7.6643 8.6595
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1745,8 +1755,7 @@ snippet	[ 0	locks=0 ]	(	"// Biped Retarget bends a limb at every joint inside it
 // shoulder and the elbow would bow. This marks those joints, and whatever hangs from them.
 #include <kinefx_hierarchy.h>
 
-// Delete Joints needs the group even when it is empty
-setpointgroup(0, \"limb_joints\", 0, 0);
+int marked[];
 foreach (string bone; {\"arm elbow\", \"elbow hand\", \"leg knee\", \"knee foot\"})
 {
     foreach (string side; {\"L_\", \"R_\"})
@@ -1760,19 +1769,22 @@ foreach (string bone; {\"arm elbow\", \"elbow hand\", \"leg knee\", \"knee foot\
         int child = lower;
         for (int pt = getparent(0, lower); pt != upper; pt = getparent(0, pt))
         {
-            setpointgroup(0, \"limb_joints\", pt, 1);
+            append(marked, pt);
             foreach (int branch; getchildren(0, pt))
             {
                 if (branch == child)
                     continue;
-                setpointgroup(0, \"limb_joints\", branch, 1);
-                foreach (int below; getdescendants(0, branch, -1))
-                    setpointgroup(0, \"limb_joints\", below, 1);
+                append(marked, branch);
+                append(marked, getdescendants(0, branch, -1));
             }
             child = pt;
         }
     }
 }
+
+// Every joint is set, because the target may already have a group with this name
+for (int pt = 0; pt < npoints(0); pt++)
+    setpointgroup(0, \"limb_joints\", pt, find(marked, pt) >= 0);
 "	)
 exportlist	[ 0	locks=0 ]	(	*	)
 vex_strict	[ 0	locks=0 ]	(	"off"	)
@@ -1814,7 +1826,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -6.0155 8.6595
+position -7.6643 7.53
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1881,7 +1893,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -4.2035 7.2288
+position -5.0875 6.0993
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2071,7 +2083,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -6.5215 6.2499
+position -8.3527 5.1204
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2114,6 +2126,13 @@ vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
 snippet	[ 0	locks=0 ]	(	"// Puts back the joints removed for Biped Retarget, at their rest offset from their parent.
 #include <kinefx_hierarchy.h>
+
+// Biped Retarget passes on the source's animation range and rate
+if (hasdetailattrib(1, \"clipinfo\"))
+{
+    dict clipinfo = detail(1, \"clipinfo\");
+    setdetailattrib(0, \"clipinfo\", clipinfo);
+}
 
 matrix worlds[];
 for (int root = 0; root < npoints(0); root++)
@@ -2183,7 +2202,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position 0.6677 5.7981
+position 1.2781 4.6686
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2282,26 +2301,35 @@ int levels_below(const int geo, pt)
     return deepest;
 }
 
-// Follows a finger from its first joint to its tip. Biped Setup numbers every joint below the first
-// one, so its numbers also count corrective joints. The finger continues through the child with the
-// most joints below it. Past the first joint, which can turn sharply on a thumb, that child also
-// has to lie roughly straight ahead in the rest pose.
-function int[] finger_chain(const int geo; const string key)
+// Tells index_02_l, but not index_01_corrective_l, as the joint after index_01_l.
+int is_numbered_after(const int geo, child, pt)
 {
-    int chain[];
+    string name = point(geo, \"name\", pt), child_name = point(geo, \"name\", child);
+    return opdigits(child_name) == opdigits(name) + 1
+        && re_replace(\"[0-9]+\", \"#\", child_name) == re_replace(\"[0-9]+\", \"#\", name);
+}
+
+// Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every
+// joint below the first one, so its numbers also count corrective joints. This follows the joint
+// names, or without numbered names the child with the most joints below it. What hangs from the
+// third joint may be a corrective joint, so it is only taken as the tip when it lies ahead.
+function int[] finger_joints(const int geo; const string key)
+{
+    int joints[] = {-1, -1, -1, -1};
     int pt = joint(geo, key);
-    while (pt >= 0)
+    for (int i = 0; i < 4 && pt >= 0; i++)
     {
-        append(chain, pt);
+        joints[i] = pt;
         vector bone = normalize(rest_position(geo, pt) - rest_position(geo, getparent(geo, pt)));
-        float least_straight = len(chain) == 1 ? -1 : 0.5;
         int next = -1;
-        float best = 0;
+        float best = i < 2 ? -2 : 0.5;
         foreach (int child; getchildren(geo, pt))
         {
-            float straight = dot(bone, normalize(rest_position(geo, child) - rest_position(geo, pt)));
-            float score = levels_below(geo, child) + straight;
-            if (straight > least_straight && score > best)
+            float score = levels_below(geo, child)
+                + dot(bone, normalize(rest_position(geo, child) - rest_position(geo, pt)));
+            if (is_numbered_after(geo, child, pt))
+                score = 1e9;
+            if (score > best)
             {
                 next = child;
                 best = score;
@@ -2309,7 +2337,7 @@ function int[] finger_chain(const int geo; const string key)
         }
         pt = next;
     }
-    return chain;
+    return joints;
 }
 
 foreach (string side; {\"L\", \"R\"})
@@ -2318,17 +2346,12 @@ foreach (string side; {\"L\", \"R\"})
     if (!palm_frame(0, side, target_palm) || !palm_frame(1, side, source_palm))
         continue;
 
-    // Matching finger joints, with -1 after the last pair of each finger
+    // Four entries for each finger
     int targets[], sources[];
     foreach (string finger; {\"_thumb\", \"_index\", \"_middle\", \"_ring\", \"_pinky\"})
     {
-        int target_chain[] = finger_chain(0, side + finger);
-        int source_chain[] = finger_chain(1, side + finger);
-        int count = min(len(target_chain), len(source_chain));
-        append(targets, target_chain[:count]);
-        append(sources, source_chain[:count]);
-        append(targets, -1);
-        append(sources, -1);
+        append(targets, finger_joints(0, side + finger));
+        append(sources, finger_joints(1, side + finger));
     }
 
     int hand = joint(0, side + \"_hand\");
@@ -2349,11 +2372,12 @@ foreach (string side; {\"L\", \"R\"})
         straighten[pt] = straighten[parent];
 
         int pair = find(targets, pt);
-        if (pair >= 0)
+        int is_tip = pair % 4 == 3;
+        if (pair >= 0 && !is_tip && sources[pair] >= 0)
         {
             int source = sources[pair];
             int target_next = targets[pair + 1], source_next = sources[pair + 1];
-            if (target_next >= 0)
+            if (target_next >= 0 && source_next >= 0)
             {
                 vector target_bone = rest_position(0, target_next) - rest_position(0, pt);
                 vector source_bone = rest_position(1, source_next) - rest_position(1, source);
@@ -2410,7 +2434,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.9269 4.8192
+position -3.5373 3.6897
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2487,7 +2511,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.9269 3.6897
+position -3.5373 2.5602
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2559,11 +2583,11 @@ outputsNamed3
 }
 inputsNamed3
 {
-0 	REMOVE_UNITS 1 1 "input1"
+0 	BACK_TO_UNITS 2 1 "input1"
 }
 inputs
 {
-0 	REMOVE_UNITS 0 1
+0 	BACK_TO_UNITS 0 1
 }
 stat
 {
@@ -2610,7 +2634,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position 0 2.259
+position 0 1.1295
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2620,12 +2644,12 @@ outputsNamed3
 inputsNamed3
 {
 0 	UPDATE_LOCAL 1 1 "input1"
-1 	TARGET_IN_METERS 1 1 "input2"
+1 	TARGET_UNITS 2 1 "input2"
 }
 inputs
 {
 0 	UPDATE_LOCAL 0 1
-1 	TARGET_IN_METERS 0 1
+1 	TARGET_UNITS 0 1
 }
 stat
 {
@@ -2651,7 +2675,7 @@ grouptype	[ 0	locks=0 ]	(	"guess"	)
 class	[ 0	locks=0 ]	(	"point"	)
 vex_numcount	[ 0	locks=0 ]	(	10	)
 vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
-snippet	[ 0	locks=0 ]	(	"float to_meters = detail(1, \"__biped_retarget_to_meters\");
+snippet	[ 0	locks=0 ]	(	"float to_meters = detail(1, \"to_meters\");
 float scale = 1 / to_meters;
 @P *= scale;
 foreach (string name; {\"localtransform\", \"rest_transform\", \"tpose\", \"__effectivelocaltransform\"})
@@ -2693,80 +2717,10 @@ Content-Type: text/plain
 }
 
 --HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
-Content-Disposition: attachment; filename="hdaroot/REMOVE_UNITS.init"
-Content-Type: text/plain
-
-type = attribdelete
-matchesdef = 1
-
---HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
-Content-Disposition: attachment; filename="hdaroot/REMOVE_UNITS.def"
-Content-Type: text/plain
-
-sopflags sopflags = 
-comment ""
-position 0 1.1295
-connectornextid 2
-flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
-outputsNamed3
-{
-1 "output1"
-}
-inputsNamed3
-{
-0 	BACK_TO_UNITS 2 1 "input1"
-}
-inputs
-{
-0 	BACK_TO_UNITS 0 1
-}
-stat
-{
-  create -1
-  modify -1
-  author chordee@LAPTOP-ULJICLO8
-  access 0777
-}
-color UT_Color RGB 0.8 0.8 0.8 
-delscript ""
-exprlanguage hscript
-end
-
---HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
-Content-Disposition: attachment; filename="hdaroot/REMOVE_UNITS.parm"
-Content-Type: text/plain
-
-{
-version 0.8
-usereference	[ 0	locks=0 ]	(	"off"	)
-negate	[ 0	locks=0 ]	(	"off"	)
-doptdel	[ 0	locks=0 ]	(	"on"	)
-ptdel	[ 0	locks=0 ]	(	""	)
-dovtxdel	[ 0	locks=0 ]	(	"on"	)
-vtxdel	[ 0	locks=0 ]	(	""	)
-doprimdel	[ 0	locks=0 ]	(	"on"	)
-primdel	[ 0	locks=0 ]	(	""	)
-dodtldel	[ 0	locks=0 ]	(	"on"	)
-dtldel	[ 0	locks=0 ]	(	__biped_retarget_to_meters	)
-updatevar	[ 0	locks=0 ]	(	"on"	)
-}
-
---HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
-Content-Disposition: attachment; filename="hdaroot/REMOVE_UNITS.userdata"
-Content-Type: text/plain
-
-{
-	"___Version___":{
-		"type":"string",
-		"value":""
-	}
-}
-
---HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
 Content-Disposition: attachment; filename="hdaroot.order"
 Content-Type: text/plain
 
-20
+19
 TARGET_REST
 SOURCE_REST
 USE_REST_INPUT
@@ -2786,7 +2740,6 @@ USE_MATCH_HANDS
 UPDATE_LOCAL
 output0
 BACK_TO_UNITS
-REMOVE_UNITS
 
 --HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
 Content-Disposition: attachment; filename="hdaroot.net"

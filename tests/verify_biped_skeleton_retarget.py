@@ -96,6 +96,31 @@ class Biped:
             if key:
                 self.key[key] = joint
 
+    def place(self, key):
+        return self.rest[self.names.index(self.key[key])]
+
+    def with_bent_fingers(self):
+        """Bends every finger 65 degrees at its second joint, and hangs a corrective joint there
+        that continues the straight finger."""
+        bent = copy.deepcopy(self)
+        for side in "LR":
+            for finger in FINGERS:
+                pivot = self.place(f"{side}{finger}1")
+                along = pivot - self.place(f"{side}{finger}0")
+                along /= np.linalg.norm(along)
+                down = np.cross(self.place(f"{side}Pinky0") - self.place(f"{side}Index0"), along)
+                down /= np.linalg.norm(down)
+                for n in (2, 3):
+                    if f"{side}{finger}{n}" in self.key:
+                        i = self.names.index(self.key[f"{side}{finger}{n}"])
+                        length = np.linalg.norm(self.rest[i] - pivot)
+                        bent.rest[i] = pivot + length * (
+                            np.cos(np.radians(65)) * along + np.sin(np.radians(65)) * down)
+                bent.add(f"{side}{finger}_corrective", self.key[f"{side}{finger}1"],
+                         pivot + 0.01 * along)
+                bent.undriven.append(f"{side}{finger}_corrective")
+        return bent
+
     def geometry(self, pose=None, travel=(0, 0, 0)):
         turns = {self.key[k]: r for k, r in (pose or {}).items()}
         world, positions = [], []
@@ -187,8 +212,7 @@ SEGMENTS = [("pelvis", "chest"), ("neck", "head")] + [
 
 def poses(biped):
     """Three poses with the arms brought to the same place whatever the rest pose."""
-    arms = biped.rest[biped.names.index(biped.key["Lelbow"])] - biped.rest[
-        biped.names.index(biped.key["Larm"])]
+    arms = biped.place("Lelbow") - biped.place("Larm")
     drop = np.degrees(np.arctan2(-arms[1], arms[0]))
     for swing in (-1, 0, 1):
         yield {
@@ -263,20 +287,54 @@ def input_problems(net, target, source):
 
     tagged = target.geometry()
     tagged.addAttrib(hou.attribType.Global, "to_meters", 1)
+    for name in ("limb_joints", "biped_root"):
+        tagged.createPointGroup(name).add(
+            [p for p in tagged.points() if p.attribValue("name") == target.key["Larm"]])
+    for geo, rate in ((tagged, 24), (posed, 30)):
+        geo.addAttrib(hou.attribType.Global, "clipinfo", {})
+        geo.setGlobalAttribValue("clipinfo", {"rate": rate, "range": (0, 2)})
     actual = create_node(net, tagged, posed, rest)[0].geometry()
     if not np.allclose(actual.pointFloatAttribValues("P"), expected.pointFloatAttribValues("P")):
-        yield "a to_meters detail attribute on the target changes the result"
-    if not actual.findGlobalAttrib("to_meters"):
-        yield "a to_meters detail attribute on the target is lost"
+        yield "attributes and groups on the target change the result"
+    if actual.findGlobalAttrib("to_meters") is None or actual.attribValue("to_meters") != 1:
+        yield "a detail attribute on the target is lost"
+    if len(actual.findPointGroup("limb_joints").points()) != 1:
+        yield "a group on the target is changed"
+    if actual.attribValue("clipinfo").get("rate") != 30:
+        yield "the output does not have the source's clipinfo"
 
     flat = copy.deepcopy(source)
     for finger in ("Middle", "Pinky"):
-        flat.rest[flat.names.index(flat.key[f"L{finger}0"])] = flat.rest[
-            flat.names.index(flat.key["LIndex0"])]
+        flat.rest[flat.names.index(flat.key[f"L{finger}0"])] = flat.place("LIndex0")
     node = create_node(net, target.geometry(), flat.geometry(), flat.geometry())[0]
     turns = np.reshape(node.geometry().pointFloatAttribValues("transform"), (-1, 3, 3))
     if not np.allclose(np.linalg.det(turns), 1, atol=1e-3):
         yield "a source palm without a direction gives joints singular transforms"
+
+
+def check_pair(net, source, target):
+    """Returns the worst bone angle with its bone, and a description of any other problem."""
+    node, stashes = create_node(net, target.geometry(), source.geometry(), source.geometry())
+    worst, problem = (0.0, ""), ""
+    for pose, travel in poses(source):
+        stashes[1].parm("stash").set(source.geometry(pose, travel))
+        try:
+            node.cook(True)
+        except hou.OperationFailed:
+            problem = " ".join(node.errors())
+            break
+        problem = problem or geometry_problem(target, node.geometry())
+        expected = directions(source, stashes[1].geometry())
+        actual = directions(target, node.geometry())
+        for part in expected.keys() & actual.keys():
+            angle = np.degrees(np.arccos(np.clip(expected[part] @ actual[part], -1, 1)))
+            worst = max(worst, (angle, part))
+    for side, biped in (("TARGET", target), ("SOURCE", source)):
+        found = node.node(side + "_SETUP").evalParm("autolabelinternal")
+        if found != biped.preset:
+            problem += f" {side} recognized as {found!r}"
+    node.destroy()
+    return worst, problem
 
 
 def main():
@@ -293,32 +351,15 @@ def main():
         for problem in input_problems(net, target, BIPEDS[0]):
             failures += 1
             print(f"FAIL {target.preset}: {problem}")
-        for source in BIPEDS:
-            node, stashes = create_node(
-                net, target.geometry(), source.geometry(), source.geometry())
-            worst, problem = (0.0, ""), ""
-            for pose, travel in poses(source):
-                stashes[1].parm("stash").set(source.geometry(pose, travel))
-                try:
-                    node.cook(True)
-                except hou.OperationFailed:
-                    problem = " ".join(node.errors())
-                    break
-                problem = problem or geometry_problem(target, node.geometry())
-                expected = directions(source, stashes[1].geometry())
-                actual = directions(target, node.geometry())
-                for part in expected.keys() & actual.keys():
-                    angle = np.degrees(np.arccos(np.clip(expected[part] @ actual[part], -1, 1)))
-                    worst = max(worst, (angle, part))
-            for side, biped in (("TARGET", target), ("SOURCE", source)):
-                found = node.node(side + "_SETUP").evalParm("autolabelinternal")
-                if found != biped.preset:
-                    problem += f" {side} recognized as {found!r}"
+        cases = [(source, target, "") for source in BIPEDS]
+        cases.append((BIPEDS[0], target.with_bent_fingers(), "target fingers bent "))
+        cases.append((target.with_bent_fingers(), BIPEDS[0], "source fingers bent "))
+        for source, destination, note in cases:
+            worst, problem = check_pair(net, source, destination)
             ok = not problem and worst[0] <= MAX_ANGLE
             failures += not ok
-            print(f"{'ok  ' if ok else 'FAIL'} {source.preset:18} -> {target.preset:18} "
-                  f"worst {worst[0]:5.1f} deg at {worst[1]} {problem}")
-            node.destroy()
+            print(f"{'ok  ' if ok else 'FAIL'} {source.preset:18} -> {destination.preset:18} "
+                  f"worst {worst[0]:5.1f} deg at {worst[1]} {note}{problem}")
     print(f"{failures} failed")
     return 1 if failures else 0
 
