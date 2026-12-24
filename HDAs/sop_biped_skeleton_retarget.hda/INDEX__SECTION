@@ -1,0 +1,14 @@
+Operator:     biped_skeleton_retarget
+Label:        Biped Skeleton Retarget
+Path:         oplib:/Sop/biped_skeleton_retarget?Sop/biped_skeleton_retarget
+Icon:         SOP_kinefx-biped_retarget
+Table:        Sop
+License:      
+Extra:        
+User:         
+Inputs:       2 to 3
+Subnet:       true
+Python:       false
+Empty:        false
+Modified:     Thu Dec 24 14:40:18 2026
+

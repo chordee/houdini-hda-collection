@@ -1,0 +1,66 @@
+= Biped Skeleton Retarget =
+#context: sop
+#type: node
+
+"""Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Advanced Skeleton joints."""
+
+== Overview ==
+
+Wraps Rig Stash Pose, [Biped Setup|Node:sop/kinefx--biped_setup], and [Biped Retarget|Node:sop/kinefx--biped_retarget], which need Houdini 22. The output is the target skeleton, with its own joint names, axes, proportions, and units, following the source motion.
+
+The rest skeletons may be in a T-pose or an A-pose, and may use different units.
+
+NOTE:
+    The SOMA77, GNM Body, and Advanced Skeleton mappings come from `biped_templates/chd_bipeds.py` in this collection. Houdini finds it only when the collection's root folder is on `HOUDINI_PATH`. Mixamo and Unreal mappings ship with Houdini.
+
+NOTE:
+    Twist and corrective joints are not driven. They keep their rest offset from their parent, so set them up after this node when the character needs them.
+
+@inputs
+
+Target Rest Skeleton:
+    The skeleton to animate, in its rest pose.
+
+Source Animation:
+    The animated skeleton to copy motion from.
+
+Source Rest Skeleton:
+    The source skeleton in its rest pose, with the same joint names. Leave it unconnected only when Source Animation already has a `rest_transform` point attribute.
+
+@parameters
+
+Target Mapping:
+    #id: target_mapping
+    How the target's joints are recognized. Auto picks the first preset that has every required joint, File reads a mapping exported from Biped Setup.
+
+Target Mapping File:
+    #id: target_mapping_file
+    The `.json` mapping used when Target Mapping is File.
+
+Source Mapping:
+    #id: source_mapping
+    How the source's joints are recognized.
+
+Source Mapping File:
+    #id: source_mapping_file
+    The `.json` mapping used when Source Mapping is File.
+
+Stride Blend:
+    #id: stride_blend
+    At 0 the stride is scaled to the target's size. At 1 the feet land where the source's feet land.
+
+Reach Hands:
+    #id: reach_hands
+    How far the hands reach for the source's hand positions instead of keeping the source's arm pose.
+
+Reach Feet:
+    #id: reach_feet
+    How far the feet reach for the source's foot positions.
+
+Match Hands:
+    #id: match_hands
+    Points the palms and every finger bone the way the source's point, whatever pose the two hands rest in. Off, the hands are left as Biped Retarget solves them. It needs the index, middle, and pinky fingers mapped on both skeletons.
+
+Move Root Joint:
+    #id: move_root
+    Moves a root joint above the pelvis, such as Unreal's `root`, along the floor under the pelvis. It has no effect on a skeleton whose pelvis is the root.

@@ -53,6 +53,39 @@ Deforms geometry using a matrix derived from reference geometry.
 > Input 2: Rest geometry  
 > Input 3: Deformer geometry
 
+### sop_biped_skeleton_retarget (SOP: Biped Skeleton Retarget)
+
+Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Advanced Skeleton joints, in any direction. Rest skeletons may be in a T-pose or an A-pose, and in different units. Requires Houdini 22.
+
+> Input 1: Target rest skeleton  
+> Input 2: Source animation  
+> Input 3: Source rest skeleton (optional when the animation already has a `rest_transform` point attribute)  
+> Output: The target skeleton following the source motion
+
+For a [kimodo-houdini-bridge](https://github.com/chordee/kimodo-houdini-bridge) motion, connect the Animated Pose output to input 2 and the T-Pose output to input 3.
+
+* Target/Source Mapping: How the joints are recognized. Auto picks the matching preset; File reads a mapping exported from Biped Setup.
+* Stride Blend: 0 scales the stride to the target's size, 1 lands the feet where the source's feet land.
+* Reach Hands/Feet: How far the hands and feet reach for the source's positions.
+* Match Hands: Points the palms and finger bones the way the source's point.
+* Move Root Joint: Moves a root joint above the pelvis, such as Unreal's `root`, along the floor.
+
+Twist and corrective joints follow their parent and are not driven, and Advanced Skeleton receives motion on its joints, not its controls.
+
+The SOMA77, GNM Body, and Advanced Skeleton presets are in `biped_templates/`, which Houdini finds through `HOUDINI_PATH`. Load the collection with a package file, such as `houdini22.0/packages/houdini-hda-collection.json`:
+
+```json
+{
+    "env": [
+        {"HDA_COLLECTION": "D:/path/to/houdini-hda-collection"},
+        {"HOUDINI_OTLSCAN_PATH": {"value": "$HDA_COLLECTION/HDAs", "method": "append"}}
+    ],
+    "hpath": "$HDA_COLLECTION"
+}
+```
+
+The presets also work in Houdini's own Biped Setup node. To check every direction, run `hython tests/verify_biped_skeleton_retarget.py` with the package loaded.
+
 ### sop_check_sequence_files_status (SOP: Check Sequence Files Status)
 
 Visualizes sequence file status using Houdini point data — showing file size and modification time.

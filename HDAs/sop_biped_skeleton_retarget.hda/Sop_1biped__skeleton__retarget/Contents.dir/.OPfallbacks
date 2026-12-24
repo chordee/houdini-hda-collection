@@ -1,0 +1,24 @@
+Sop/attribdelete D:/Programs/Side Effects Software/Houdini 22.0.429/houdini/otls/OPlibSop.hda
+Sop/attribdelete otls/OPlibSop.hda
+Sop/attribwrangle D:/Programs/Side Effects Software/Houdini 22.0.429/houdini/otls/OPlibSop.hda
+Sop/attribwrangle otls/OPlibSop.hda
+Sop/color D:/Programs/Side Effects Software/Houdini 22.0.429/houdini/otls/OPlibSop.hda
+Sop/color otls/OPlibSop.hda
+kinefx::Sop/biped_retarget D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/biped_retarget otls/OPlibKineFX.hda
+kinefx::Sop/biped_setup D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/biped_setup otls/OPlibKineFX.hda
+kinefx::Sop/deletejoints D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/deletejoints otls/OPlibKineFX.hda
+kinefx::Sop/fullbodyik D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/fullbodyik otls/OPlibKineFX.hda
+kinefx::Sop/orientjoints::2.0 D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/orientjoints::2.0 otls/OPlibKineFX.hda
+kinefx::Sop/rigattribwrangle D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/rigattribwrangle otls/OPlibKineFX.hda
+kinefx::Sop/rigdoctor D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/rigdoctor otls/OPlibKineFX.hda
+kinefx::Sop/rigstashpose D:/Programs/Side Effects Software/Houdini 22.0.429/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/rigstashpose otls/OPlibKineFX.hda
+Sop/matchsize D:/Programs/Side Effects Software/Houdini 22.0.429/houdini/otls/OPlibSop.hda
+Sop/matchsize otls/OPlibSop.hda

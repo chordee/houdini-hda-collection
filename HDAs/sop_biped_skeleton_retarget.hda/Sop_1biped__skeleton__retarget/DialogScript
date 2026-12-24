@@ -1,0 +1,101 @@
+# Dialog script for biped_skeleton_retarget automatically generated
+
+{
+    name	biped_skeleton_retarget
+    script	biped_skeleton_retarget
+    label	"Biped Skeleton Retarget"
+
+    help {
+    }
+
+    inputlabel	1	"Target Rest Skeleton"
+    inputlabel	2	"Source Animation"
+    inputlabel	3	"Source Rest Skeleton"
+    inputlabel	4	"Sub-Network Input #4"
+
+    parm {
+        name    "target_mapping"
+        label   "Target Mapping"
+        type    ordinal
+        default { "0" }
+        menu {
+            [ "node = kwargs['node'].node('TARGET_SETUP')" ]
+            [ "menu = node.hdaModule().matcher_menu({'node': node}) if node else []" ]
+            [ "return menu[:2] + menu[4:]" ]
+            language python
+        }
+    }
+    parm {
+        name    "target_mapping_file"
+        label   "Target Mapping File"
+        type    file
+        default { "" }
+        hidewhen "{ target_mapping != File }"
+        parmtag { "filechooser_pattern" "*.json" }
+    }
+    parm {
+        name    "source_mapping"
+        label   "Source Mapping"
+        type    ordinal
+        default { "0" }
+        menu {
+            [ "node = kwargs['node'].node('SOURCE_SETUP')" ]
+            [ "menu = node.hdaModule().matcher_menu({'node': node}) if node else []" ]
+            [ "return menu[:2] + menu[4:]" ]
+            language python
+        }
+    }
+    parm {
+        name    "source_mapping_file"
+        label   "Source Mapping File"
+        type    file
+        default { "" }
+        hidewhen "{ source_mapping != File }"
+        parmtag { "filechooser_pattern" "*.json" }
+    }
+    groupsimple {
+        name    "contacts"
+        label   "Contacts"
+
+        parm {
+            name    "stride_blend"
+            label   "Stride Blend"
+            type    float
+            default { "0" }
+            range   { 0! 1! }
+        }
+        parm {
+            name    "reach_hands"
+            label   "Reach Hands"
+            type    float
+            default { "0" }
+            range   { 0! 1! }
+        }
+        parm {
+            name    "reach_feet"
+            label   "Reach Feet"
+            type    float
+            default { "0" }
+            range   { 0! 1! }
+        }
+    }
+
+    groupsimple {
+        name    "body"
+        label   "Body"
+
+        parm {
+            name    "match_hands"
+            label   "Match Hands"
+            type    toggle
+            default { "1" }
+        }
+        parm {
+            name    "move_root"
+            label   "Move Root Joint"
+            type    toggle
+            default { "1" }
+        }
+    }
+
+}

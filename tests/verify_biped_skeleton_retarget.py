@@ -1,0 +1,278 @@
+"""Retargets a posed test biped between every supported naming convention.
+
+Run from the repository root, with the root on HOUDINI_PATH:
+    hython tests/verify_biped_skeleton_retarget.py [target preset]
+"""
+import os
+import sys
+
+import hou
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAX_ANGLE = 4.0
+
+FINGERS = ("Thumb", "Index", "Middle", "Ring", "Pinky")
+
+
+def rotation(axis, degrees):
+    c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees))
+    return np.array({
+        "x": [[1, 0, 0], [0, c, s], [0, -s, c]],
+        "y": [[c, 0, -s], [0, 1, 0], [s, 0, c]],
+        "z": [[c, s, 0], [-s, c, 0], [0, 0, 1]],
+    }[axis])
+
+
+class Biped:
+    """Joint names in chains, placed on one body so conventions can be compared."""
+
+    def __init__(self, preset, spine, neck, arm, leg, finger, sides,
+                 scale=1.0, arm_drop=0.0, elbow_bend=0.0, root=None, twists=()):
+        self.preset, self.scale = preset, scale
+        self.names, self.parents, self.rest, self.key = [], [], [], {}
+        if root:
+            self.add(root, None, (0, 0, 0))
+        self.chain(root, spine, ((0, 1.0, 0), (0, 1.4, 0)), ("pelvis", "chest"))
+        self.chain(spine[-1], neck, ((0, 1.5, 0), (0, 1.62, 0.02)), ("neck", "head"))
+        for side, sign in zip(sides, (1, -1)):
+            tag = "LR"[sign < 0]
+            drop = rotation("z", -sign * arm_drop)
+            shoulder = np.array((sign * 0.17, 1.42, 0))
+
+            bend = rotation("y", -sign * elbow_bend)
+
+            def reach(x, z=0.0):
+                upper = np.array((sign * min(x, 0.28), 0, 0))
+                lower = np.array((sign * max(x - 0.28, 0), 0, z)) @ bend
+                return shoulder + (upper + lower) @ drop
+
+            clavicle, upper, lower, hand = [
+                [n.format(side) for n in part] for part in arm]
+            self.add(clavicle[0], spine[-1], (sign * 0.03, 1.42, 0))
+            self.chain(clavicle[0], upper + lower[:1], (reach(0), reach(0.28)),
+                       (tag + "arm", tag + "elbow"))
+            self.chain(lower[0], lower[1:] + hand, (reach(0.28), reach(0.54)),
+                       (None, tag + "hand"), skip_first=True)
+            for i, name in enumerate(FINGERS):
+                joints = finger(side, name)
+                z = 0.03 - 0.02 * i
+                metacarpal = len(joints) == 5
+                xs = [0.58] * metacarpal + [0.63, 0.67, 0.695, 0.715]
+                parent = hand[0]
+                for n, (joint, x) in enumerate(zip(joints, xs)):
+                    self.add(joint, parent, reach(x, z))
+                    if n >= metacarpal:
+                        self.key[f"{tag}{name}{n - metacarpal}"] = joint
+                    parent = joint
+            hip, knee, foot, ball = [[n.format(side) for n in part] for part in leg]
+            x = sign * 0.1
+            self.chain(spine[0], hip + knee[:1], ((x, 0.93, 0), (x, 0.5, 0.01)),
+                       (tag + "leg", tag + "knee"))
+            self.chain(knee[0], knee[1:] + foot, ((x, 0.5, 0.01), (x, 0.09, -0.02)),
+                       (None, tag + "foot"), skip_first=True)
+            self.add(ball[0], foot[0], (x, 0.02, 0.11))
+            self.key[tag + "ball"] = ball[0]
+            for twist, parent in twists:
+                parent = parent.format(side)
+                self.add(twist.format(side), parent, self.rest[self.names.index(parent)])
+
+    def add(self, name, parent, position):
+        self.names.append(name)
+        self.parents.append(self.names.index(parent) if parent else -1)
+        self.rest.append(np.array(position, dtype=float))
+
+    def chain(self, parent, joints, ends, keys, skip_first=False):
+        ts = np.linspace(0, 1, len(joints) + skip_first)[int(skip_first):]
+        for joint, t in zip(joints, ts):
+            self.add(joint, parent, (1 - t) * np.array(ends[0]) + t * np.array(ends[1]))
+            parent = joint
+        for key, joint in zip(keys, (joints[0], joints[-1])):
+            if key:
+                self.key[key] = joint
+
+    def geometry(self, pose=None, travel=(0, 0, 0)):
+        turns = {self.key[k]: r for k, r in (pose or {}).items()}
+        world, positions = [], []
+        for name, parent, rest in zip(self.names, self.parents, self.rest):
+            local = turns.get(name, np.eye(3))
+            if parent < 0:
+                world.append(local)
+                positions.append(rest + np.array(travel))
+            else:
+                world.append(local @ world[parent])
+                positions.append(positions[parent] + (rest - self.rest[parent]) @ world[parent])
+        geo = hou.Geometry()
+        geo.addAttrib(hou.attribType.Point, "name", "")
+        geo.addAttrib(hou.attribType.Point, "transform", (0.0,) * 9).setOption("type", "matrix")
+        points = []
+        for name, turn, position in zip(self.names, world, positions):
+            point = geo.createPoint()
+            point.setPosition(position * self.scale)
+            point.setAttribValue("name", name)
+            point.setAttribValue("transform", turn.ravel().tolist())
+            points.append(point)
+        for point, parent in zip(points, self.parents):
+            if parent >= 0:
+                line = geo.createPolygon(is_closed=False)
+                line.addVertex(points[parent])
+                line.addVertex(point)
+        return geo
+
+
+def numbered(pattern, numbers):
+    return lambda side, finger: [pattern.format(side, finger, n) for n in numbers]
+
+
+def soma_finger(side, finger):
+    numbers = "123" if finger == "Thumb" else "1234"
+    return [f"{side}Hand{finger}{n}" for n in numbers] + [f"{side}Hand{finger}End"]
+
+
+def unreal_finger(side, finger):
+    finger = finger.lower()
+    joints = [f"{finger}_0{n}_{side}" for n in (1, 2, 3)]
+    if finger == "thumb":
+        return joints
+    return [f"{finger}_metacarpal_{side}"] + joints + [f"{finger}_tip_{side}"]
+
+
+BIPEDS = [
+    Biped("SOMA77", ["Hips", "Spine1", "Spine2", "Chest"], ["Neck1", "Neck2", "Head"],
+          (["{}Shoulder"], ["{}Arm"], ["{}ForeArm"], ["{}Hand"]),
+          (["{}Leg"], ["{}Shin"], ["{}Foot"], ["{}ToeBase"]),
+          soma_finger, ("Left", "Right")),
+    Biped("GNM Body", ["hips", "spine_1", "spine_2", "spine_3"], ["neck", "head"],
+          (["{}_shoulder"], ["{}_arm"], ["{}_elbow"], ["{}_hand"]),
+          (["{}_leg"], ["{}_knee"], ["{}_foot"], ["{}_toe_base"]),
+          lambda side, finger: numbered("{}_hand_{}_{}", "1234")(side, finger.lower()),
+          ("left", "right"), arm_drop=45),
+    Biped("Mixamo", ["mixamorig:" + n for n in ("Hips", "Spine", "Spine1", "Spine2")],
+          ["mixamorig:Neck", "mixamorig:Head"],
+          (["mixamorig:{}Shoulder"], ["mixamorig:{}Arm"], ["mixamorig:{}ForeArm"],
+           ["mixamorig:{}Hand"]),
+          (["mixamorig:{}UpLeg"], ["mixamorig:{}Leg"], ["mixamorig:{}Foot"],
+           ["mixamorig:{}ToeBase"]),
+          numbered("mixamorig:{}Hand{}{}", "1234"), ("Left", "Right"), scale=100),
+    Biped("Unreal Mannequin", ["pelvis"] + [f"spine_0{n}" for n in range(1, 6)],
+          ["neck_01", "neck_02", "head"],
+          (["clavicle_{}"], ["upperarm_{}"], ["lowerarm_{}"], ["hand_{}"]),
+          (["thigh_{}"], ["calf_{}"], ["foot_{}"], ["ball_{}"]),
+          unreal_finger, ("l", "r"), scale=100, arm_drop=45, elbow_bend=39,
+          root="root",
+          twists=(("upperarm_twist_01_{}", "upperarm_{}"),
+                  ("lowerarm_twist_01_{}", "lowerarm_{}"),
+                  ("thigh_twist_01_{}", "thigh_{}"), ("calf_twist_01_{}", "calf_{}"))),
+    Biped("Advanced Skeleton", ["Root_M", "Spine1_M", "Chest_M"], ["Neck_M", "Head_M"],
+          (["Scapula_{}"], ["Shoulder_{}", "ShoulderPart1_{}", "ShoulderPart2_{}"],
+           ["Elbow_{}", "ElbowPart1_{}", "ElbowPart2_{}"], ["Wrist_{}"]),
+          (["Hip_{}", "HipPart1_{}", "HipPart2_{}"], ["Knee_{}"], ["Ankle_{}"], ["Toes_{}"]),
+          lambda side, finger: [f"{finger}Finger{n}_{side}" for n in (1, 2, 3, 4)],
+          ("L", "R"), scale=10, arm_drop=30),
+]
+
+SEGMENTS = [("pelvis", "chest"), ("neck", "head")] + [
+    (side + a, side + b) for side in "LR"
+    for a, b in (("arm", "elbow"), ("elbow", "hand"), ("leg", "knee"), ("knee", "foot"),
+                 ("foot", "ball"), ("Index0", "Index1"), ("Index1", "Index2"),
+                 ("Pinky0", "Pinky1"), ("Thumb0", "Thumb1"))]
+
+
+def poses(biped):
+    """Three poses with the arms brought to the same place whatever the rest pose."""
+    arms = biped.rest[biped.names.index(biped.key["Lelbow"])] - biped.rest[
+        biped.names.index(biped.key["Larm"])]
+    drop = np.degrees(np.arctan2(-arms[1], arms[0]))
+    for swing in (-1, 0, 1):
+        yield {
+            "Larm": rotation("z", drop - 50) @ rotation("x", 25 * swing),
+            "Rarm": rotation("z", 50 - drop) @ rotation("x", -25 * swing),
+            "Lleg": rotation("x", -30 * swing), "Rleg": rotation("x", 30 * swing),
+            "Lknee": rotation("x", 25 + 20 * swing), "Rknee": rotation("x", 25 - 20 * swing),
+            "LIndex1": rotation("z", -30), "RIndex1": rotation("z", 30),
+            "LPinky0": rotation("z", -40), "RPinky0": rotation("z", 40),
+        }, (0.1 * swing, 0, 0.3 * swing)
+
+
+def directions(biped, geo):
+    place = {p.attribValue("name"): np.array(p.position()) for p in geo.points()}
+    out = {}
+    for start, end in SEGMENTS:
+        if start in biped.key and end in biped.key:
+            line = place[biped.key[end]] - place[biped.key[start]]
+            out[start] = line / np.linalg.norm(line)
+    return out
+
+
+def geometry_problem(biped, geo):
+    """Checks that the output is a usable KineFX skeleton whose root follows the pelvis."""
+    place = {p.attribValue("name"): np.array(p.position()) for p in geo.points()}
+    turn = {p.attribValue("name"): np.reshape(p.attribValue("transform"), (3, 3))
+            for p in geo.points()}
+    local = {p.attribValue("name"): np.reshape(p.attribValue("localtransform"), (4, 4))
+             for p in geo.points()}
+    rest = dict(zip(biped.names, biped.rest))
+    for name, parent in zip(biped.names, biped.parents):
+        if parent < 0:
+            continue
+        parent = biped.names[parent]
+        length = np.linalg.norm(place[name] - place[parent])
+        expected = np.linalg.norm(rest[name] - rest[parent]) * biped.scale
+        if parent != "root" and not abs(length - expected) <= 0.01 * biped.scale:
+            return f"{parent} to {name} is {length:.3f} long instead of {expected:.3f}"
+        off = local[name][3, :3] @ turn[parent] + place[parent] - place[name]
+        if np.abs(off).max() > 1e-3 * biped.scale:
+            return f"localtransform of {name} disagrees with P"
+        if np.abs(local[name][:3, :3] @ turn[parent] - turn[name]).max() > 1e-3:
+            return f"localtransform of {name} disagrees with transform"
+    pelvis = biped.key["pelvis"]
+    root = biped.names[0]
+    if root != pelvis and np.abs((place[root] - place[pelvis])[[0, 2]]).max() > 0.01 * biped.scale:
+        return f"{root} is not under {pelvis}"
+    return ""
+
+
+def main():
+    hou.hda.installFile(ROOT + "/HDAs/sop_biped_skeleton_retarget.hda")
+    net = hou.node("/obj").createNode("geo")
+    failures = 0
+    for target in BIPEDS:
+        if sys.argv[1:] and target.preset != sys.argv[1]:
+            continue
+        for source in BIPEDS:
+            stashes = []
+            for geo in (target.geometry(), source.geometry(), source.geometry()):
+                stashes.append(net.createNode("stash"))
+                stashes[-1].parm("stash").set(geo)
+            node = net.createNode("biped_skeleton_retarget")
+            for i, stash in enumerate(stashes):
+                node.setInput(i, stash)
+            worst, problem = (0.0, ""), ""
+            for pose, travel in poses(source):
+                stashes[1].parm("stash").set(source.geometry(pose, travel))
+                try:
+                    node.cook(True)
+                except hou.OperationFailed:
+                    problem = " ".join(node.errors())
+                    break
+                problem = problem or geometry_problem(target, node.geometry())
+                expected = directions(source, stashes[1].geometry())
+                actual = directions(target, node.geometry())
+                for part in expected.keys() & actual.keys():
+                    angle = np.degrees(np.arccos(np.clip(expected[part] @ actual[part], -1, 1)))
+                    worst = max(worst, (angle, part))
+            for side, biped in (("TARGET", target), ("SOURCE", source)):
+                found = node.node(side + "_SETUP").evalParm("autolabelinternal")
+                if found != biped.preset:
+                    problem += f" {side} recognized as {found!r}"
+            ok = not problem and worst[0] <= MAX_ANGLE
+            failures += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} {source.preset:18} -> {target.preset:18} "
+                  f"worst {worst[0]:5.1f} deg at {worst[1]} {problem}")
+            node.destroy()
+    print(f"{failures} failed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
