@@ -64,6 +64,10 @@ Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Adva
 
 For a [kimodo-houdini-bridge](https://github.com/chordee/kimodo-houdini-bridge) motion, connect the Animated Pose output to input 2 and the T-Pose output to input 3.
 
+For video motion capture from [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap), export a BVH with the Generic / Blender profile and read it with two Mocap Import nodes, both with File Type set to BioVision. Connect the one with Output set to Animation to input 2, and the one with Output set to Rest Pose to input 3. Auto recognizes both its SOMA skeleton (GEM-X, or FlowHMR with the SOMA-X body) and its 52-joint skeleton (the SMPL-based models).
+
+Houdini reports RGB MoCap's default FBX as corrupted. Its FBX Compatibility (Maya) export option is meant to fix this but has not been tested with this node. An FBX that Houdini can read needs only one FBX Animation Import node in input 2, because that node stores the rest pose in `rest_transform`.
+
 * Target/Source Mapping: How the joints are recognized. Auto picks the matching preset; File reads a mapping exported from Biped Setup.
 * Stride Blend: 0 scales the stride to the target's size, 1 lands the feet where the source's feet land.
 * Reach Hands/Feet: How far the hands and feet reach for the source's positions.
