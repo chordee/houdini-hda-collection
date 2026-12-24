@@ -55,7 +55,7 @@ Deforms geometry using a matrix derived from reference geometry.
 
 ### sop_biped_skeleton_retarget (SOP: Biped Skeleton Retarget)
 
-Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Advanced Skeleton joints, in any direction. Rest skeletons may be in a T-pose or an A-pose, and in different units. Requires Houdini 22.
+Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Advanced Skeleton joints, in any direction. Rest skeletons may be in a T-pose or an A-pose, and in units that differ by powers of ten, such as centimeters and meters. Scale a skeleton in other units, such as inches, before this node. Requires Houdini 22.
 
 > Input 1: Target rest skeleton  
 > Input 2: Source animation  

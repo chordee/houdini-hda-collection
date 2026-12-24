@@ -6,7 +6,14 @@ from kinefx.biped_retarget import Key, Matcher
 # a second preset file exists, garbage collection can take some presets, Houdini's own included,
 # and leave the rest. These references keep every preset loaded before or after this file.
 Matcher.kept_presets = Matcher.__subclasses__()
-Matcher.__init_subclass__ = classmethod(lambda cls: Matcher.kept_presets.append(cls))
+
+
+def _keep_preset(cls, **kwargs):
+    super(Matcher, cls).__init_subclass__(**kwargs)
+    Matcher.kept_presets.append(cls)
+
+
+Matcher.__init_subclass__ = classmethod(_keep_preset)
 
 
 def _biped(center, limbs, left, right):

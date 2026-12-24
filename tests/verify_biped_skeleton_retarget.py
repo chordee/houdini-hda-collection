@@ -3,6 +3,7 @@
 Run from the repository root, with the root on HOUDINI_PATH:
     hython tests/verify_biped_skeleton_retarget.py [target preset]
 """
+import copy
 import os
 import sys
 
@@ -28,9 +29,10 @@ class Biped:
     """Joint names in chains, placed on one body so conventions can be compared."""
 
     def __init__(self, preset, spine, neck, arm, leg, finger, sides,
-                 scale=1.0, arm_drop=0.0, elbow_bend=0.0, root=None, twists=()):
+                 scale=1.0, arm_drop=0.0, elbow_bend=0.0, root=None, helpers=()):
         self.preset, self.scale = preset, scale
         self.names, self.parents, self.rest, self.key = [], [], [], {}
+        self.undriven = []
         if root:
             self.add(root, None, (0, 0, 0))
         self.chain(root, spine, ((0, 1.0, 0), (0, 1.4, 0)), ("pelvis", "chest"))
@@ -73,9 +75,12 @@ class Biped:
                        (None, tag + "foot"), skip_first=True)
             self.add(ball[0], foot[0], (x, 0.02, 0.11))
             self.key[tag + "ball"] = ball[0]
-            for twist, parent in twists:
+            self.undriven += upper[1:] + lower[1:] + hip[1:] + knee[1:]
+            for helper, parent, offset in helpers:
                 parent = parent.format(side)
-                self.add(twist.format(side), parent, self.rest[self.names.index(parent)])
+                self.add(helper.format(side), parent,
+                         self.rest[self.names.index(parent)] + np.array(offset))
+                self.undriven.append(helper.format(side))
 
     def add(self, name, parent, position):
         self.names.append(name)
@@ -160,9 +165,11 @@ BIPEDS = [
           (["thigh_{}"], ["calf_{}"], ["foot_{}"], ["ball_{}"]),
           unreal_finger, ("l", "r"), scale=100, arm_drop=45, elbow_bend=39,
           root="root",
-          twists=(("upperarm_twist_01_{}", "upperarm_{}"),
-                  ("lowerarm_twist_01_{}", "lowerarm_{}"),
-                  ("thigh_twist_01_{}", "thigh_{}"), ("calf_twist_01_{}", "calf_{}"))),
+          helpers=(("upperarm_twist_01_{}", "upperarm_{}", (0, 0, 0)),
+                   ("lowerarm_twist_01_{}", "lowerarm_{}", (0, 0, 0)),
+                   ("thigh_twist_01_{}", "thigh_{}", (0, 0, 0)),
+                   ("calf_twist_01_{}", "calf_{}", (0, 0, 0)),
+                   ("index_01_corrective_{}", "index_01_{}", (0, 0.01, 0)))),
     Biped("Advanced Skeleton", ["Root_M", "Spine1_M", "Chest_M"], ["Neck_M", "Head_M"],
           (["Scapula_{}"], ["Shoulder_{}", "ShoulderPart1_{}", "ShoulderPart2_{}"],
            ["Elbow_{}", "ElbowPart1_{}", "ElbowPart2_{}"], ["Wrist_{}"]),
@@ -175,7 +182,7 @@ SEGMENTS = [("pelvis", "chest"), ("neck", "head")] + [
     (side + a, side + b) for side in "LR"
     for a, b in (("arm", "elbow"), ("elbow", "hand"), ("leg", "knee"), ("knee", "foot"),
                  ("foot", "ball"), ("Index0", "Index1"), ("Index1", "Index2"),
-                 ("Pinky0", "Pinky1"), ("Thumb0", "Thumb1"))]
+                 ("Index2", "Index3"), ("Pinky0", "Pinky1"), ("Thumb0", "Thumb1"))]
 
 
 def poses(biped):
@@ -225,6 +232,13 @@ def geometry_problem(biped, geo):
             return f"localtransform of {name} disagrees with P"
         if np.abs(local[name][:3, :3] @ turn[parent] - turn[name]).max() > 1e-3:
             return f"localtransform of {name} disagrees with transform"
+        if name in biped.undriven and np.abs(local[name][:3, :3] - np.eye(3)).max() > 1e-3:
+            return f"{name} left its rest offset from {parent}"
+    for point in geo.points():
+        effective = np.subtract(point.attribValue("__effectivelocaltransform"),
+                                point.attribValue("localtransform"))
+        if np.abs(effective).max() > 1e-3 * biped.scale:
+            return f"__effectivelocaltransform of {point.attribValue('name')} is out of date"
     pelvis = biped.key["pelvis"]
     root = biped.names[0]
     if root != pelvis and np.abs((place[root] - place[pelvis])[[0, 2]]).max() > 0.01 * biped.scale:
@@ -232,21 +246,56 @@ def geometry_problem(biped, geo):
     return ""
 
 
+def create_node(net, *inputs):
+    node = net.createNode("biped_skeleton_retarget")
+    stashes = []
+    for i, geo in enumerate(inputs):
+        stashes.append(net.createNode("stash"))
+        stashes[-1].parm("stash").set(geo)
+        node.setInput(i, stashes[-1])
+    return node, stashes
+
+
+def input_problems(net, target, source):
+    """Checks inputs that once broke the output without an error."""
+    rest, posed = source.geometry(), source.geometry(*next(poses(source)))
+    expected = create_node(net, target.geometry(), posed, rest)[0].geometry()
+
+    tagged = target.geometry()
+    tagged.addAttrib(hou.attribType.Global, "to_meters", 1)
+    actual = create_node(net, tagged, posed, rest)[0].geometry()
+    if not np.allclose(actual.pointFloatAttribValues("P"), expected.pointFloatAttribValues("P")):
+        yield "a to_meters detail attribute on the target changes the result"
+    if not actual.findGlobalAttrib("to_meters"):
+        yield "a to_meters detail attribute on the target is lost"
+
+    flat = copy.deepcopy(source)
+    for finger in ("Middle", "Pinky"):
+        flat.rest[flat.names.index(flat.key[f"L{finger}0"])] = flat.rest[
+            flat.names.index(flat.key["LIndex0"])]
+    node = create_node(net, target.geometry(), flat.geometry(), flat.geometry())[0]
+    turns = np.reshape(node.geometry().pointFloatAttribValues("transform"), (-1, 3, 3))
+    if not np.allclose(np.linalg.det(turns), 1, atol=1e-3):
+        yield "a source palm without a direction gives joints singular transforms"
+
+
 def main():
+    presets = [biped.preset for biped in BIPEDS]
+    if sys.argv[1:] and sys.argv[1] not in presets:
+        print(f"Unknown preset {sys.argv[1]!r}. Choose from: {', '.join(presets)}")
+        return 2
     hou.hda.installFile(ROOT + "/HDAs/sop_biped_skeleton_retarget.hda")
     net = hou.node("/obj").createNode("geo")
     failures = 0
     for target in BIPEDS:
         if sys.argv[1:] and target.preset != sys.argv[1]:
             continue
+        for problem in input_problems(net, target, BIPEDS[0]):
+            failures += 1
+            print(f"FAIL {target.preset}: {problem}")
         for source in BIPEDS:
-            stashes = []
-            for geo in (target.geometry(), source.geometry(), source.geometry()):
-                stashes.append(net.createNode("stash"))
-                stashes[-1].parm("stash").set(geo)
-            node = net.createNode("biped_skeleton_retarget")
-            for i, stash in enumerate(stashes):
-                node.setInput(i, stash)
+            node, stashes = create_node(
+                net, target.geometry(), source.geometry(), source.geometry())
             worst, problem = (0.0, ""), ""
             for pose, travel in poses(source):
                 stashes[1].parm("stash").set(source.geometry(pose, travel))
