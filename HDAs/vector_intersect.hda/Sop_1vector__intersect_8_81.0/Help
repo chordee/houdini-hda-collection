@@ -19,10 +19,10 @@ Second Line:
 @outputs
 
 Crossing Point:
-    One point where the lines cross, or nothing when they miss each other.
+    One point where the lines cross, or nothing when they miss each other by more than __Tolerance__ allows.
 
 @parameters
 
 Tolerance:
     #id: tolerance
-    Raise it when the lines pass close to each other without touching.
+    Lines that miss each other by less than about half this distance still give a point close to both.

@@ -350,13 +350,19 @@ if (usd_isprim(0, proxy_path)) {
     return;
 }
 string original_purpose = chs('original_purpose');
-usd_addprim(0, proxy_path, 'Cube');
 vector cen = usd_getbbox_center(0, s@primpath, original_purpose);
 // A USD Cube is two units wide
 vector size = usd_getbbox_size(0, s@primpath, original_purpose) / 2;
+// Empty bounds have a negative size
+if (min(size) < 0) {
+    error('%s has no geometry with the %s purpose', s@primpath, original_purpose);
+    return;
+}
+usd_addprim(0, proxy_path, 'Cube');
 // The bounds leave out the primitive's own transform
 matrix xform = maketransform(0, 0, cen, vector(0), size) * usd_localtransform(0, s@primpath);
 usd_addtransform(0, proxy_path, '_proxy', xform);
+usd_settransformreset(0, proxy_path, usd_istransformreset(0, s@primpath));
 usd_setpurpose(0, proxy_path, 'proxy');
 usd_setpurpose(0, s@primpath, 'render');
 "	)

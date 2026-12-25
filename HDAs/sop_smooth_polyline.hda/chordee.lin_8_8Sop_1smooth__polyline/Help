@@ -8,12 +8,12 @@
 
 The original points stay where they are. Smooth Polyline divides each segment between them and places the new points on a curve that follows the `tangentu` point attribute.
 
-Add `tangentu` with a [PolyFrame|Node:sop/polyframe] node, whose default settings create it. The tangents from [Resample|Node:sop/resample] point the other way and put loops at the corners.
+Add `tangentu` with a [PolyFrame|Node:sop/polyframe] node, whose default settings create it. The tangents from [Resample|Node:sop/resample] point the other way and put loops at the corners. If the points are out of order, add a [Sort|Node:sop/sort] node set to By Vertex Order.
 
 @inputs
 
 Polyline:
-    One polyline with a `tangentu` point attribute.
+    One open polyline with a `tangentu` point attribute, and with its points numbered in order along the line.
 
 @parameters
 

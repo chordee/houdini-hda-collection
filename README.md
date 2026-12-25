@@ -129,9 +129,9 @@ Rounds off a polyline by adding points on a Bézier curve between each pair of n
 
 ![smooth polyline example](docs/images/smooth_polyline.png)
 
-> Input: One polyline with a `tangentu` point attribute
+> Input: One open polyline with a `tangentu` point attribute, and with its points numbered in order along the line
 
-Add `tangentu` with a PolyFrame node, whose default settings create it. The tangents from Resample point the other way and put loops at the corners.
+Add `tangentu` with a PolyFrame node, whose default settings create it. The tangents from Resample point the other way and put loops at the corners. If the points are out of order, add a Sort node set to By Vertex Order.
 
 * Bias: Length of the curve handles relative to the distance between the two points. At 0 the line stays straight.
 * Step: Number of segments each original segment is divided into.
@@ -174,9 +174,9 @@ Finds the point where two lines cross. The lines count as infinitely long, so th
 
 > Input 1: First line, one polyline with two points  
 > Input 2: Second line, one polyline with two points  
-> Output: The crossing point, or nothing when the lines miss each other
+> Output: The crossing point, or nothing when the lines miss each other by more than Tolerance allows
 
-* Tolerance: Raise it when the lines pass close to each other without touching.
+* Tolerance: Lines that miss each other by less than about half this distance still give a point close to both.
 
 ---
 
@@ -184,7 +184,7 @@ Finds the point where two lines cross. The lines count as infinitely long, so th
 
 ## lop_bbox_proxy_create (LOP: BBox Proxy Create)
 
-Adds a bounding box beside each specified primitive, named after it with `_proxy` at the end. The box gets the proxy purpose and the primitive gets the render purpose. If something already exists at the box's path, the node reports an error.
+Adds a bounding box beside each specified primitive, named after it with `_proxy` at the end. The box gets the proxy purpose and the primitive gets the render purpose. If something already exists at the box's path, or the primitive has no geometry with the Original Purpose, the node reports an error.
 
 |![stage with the render purpose](docs/images/bbox_proxy_create_render.png)|![stage with the proxy purpose](docs/images/bbox_proxy_create_proxy.png)|
 |:---:|:---:|

@@ -2302,11 +2302,16 @@ int source_neck = joint(1, \"C_neck\"), source_head = joint(1, \"C_head\");
 if (min(array(neck, head, source_neck, source_head)) < 0 || find(getancestors(0, head, -1), neck) < 0)
     return;
 
+// Without a direction from the hips, this leaves the neck as it is
+matrix3 target_frame = body_frame(0), source_frame = body_frame(1);
+if (determinant(target_frame) == 0 || determinant(source_frame) == 0)
+    return;
+
 int chain[] = {};
 for (int pt = head; pt != neck; pt = getparent(0, pt))
     insert(chain, 0, pt);
 
-matrix3 to_source = transpose(body_frame(0)) * body_frame(1);
+matrix3 to_source = transpose(target_frame) * source_frame;
 vector4 neck_turn = quaternion(turn_from_rest(1, source_neck));
 vector4 head_turn = quaternion(turn_from_rest(1, source_head));
 
@@ -2477,11 +2482,18 @@ int is_numbered_after(const int geo, child, pt)
         && re_replace(\"[0-9]+\", \"#\", child_name) == re_replace(\"[0-9]+\", \"#\", name);
 }
 
+// Tells LeftHandIndexEnd and index_tip_l as fingertips.
+int is_named_tip(const int geo, pt)
+{
+    string name = point(geo, \"name\", pt);
+    return re_match(\".*(End|Tip|_end|_tip)(_[A-Za-z]+)?\", name);
+}
+
 // Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every
 // joint below the first one, so its numbers also count corrective joints. This follows the joint
 // names, or without numbered names the child with the most joints below it. What hangs from the
-// third joint may be a corrective joint, so it is only taken as the tip when it lies more than half
-// as far ahead as the last bone is long.
+// third joint may be a corrective joint, so unless its name says it is the tip, it is only taken as
+// the tip when it lies more than half as far ahead as the last bone is long.
 function int[] finger_joints(const int geo; const string key)
 {
     int joints[] = {-1, -1, -1, -1};
@@ -2498,7 +2510,7 @@ function int[] finger_joints(const int geo; const string key)
             float score = i < 2
                 ? levels_below(geo, child) + dot(normalize(bone), normalize(offset))
                 : dot(bone, offset) / length2(bone);
-            if (is_numbered_after(geo, child, pt))
+            if (is_numbered_after(geo, child, pt) || (i == 2 && is_named_tip(geo, child)))
                 score = 1e9;
             if (score > best)
             {

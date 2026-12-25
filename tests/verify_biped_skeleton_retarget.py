@@ -102,8 +102,9 @@ class Biped:
         return self.rest[self.names.index(self.key[key])]
 
     def with_bent_fingers(self):
-        """Bends every finger 65 degrees at its second joint. Hangs a corrective joint there that
-        continues the straight finger, and a chain of them beside the fingertip."""
+        """Bends every finger 65 degrees at its second joint and again at its third. Hangs a
+        corrective joint from the second that continues the straight finger, and a chain of them
+        beside the fingertip."""
         bent = copy.deepcopy(self)
         for side in "LR":
             across = self.place(f"{side}Pinky0") - self.place(f"{side}Index0")
@@ -114,12 +115,13 @@ class Biped:
                 along /= np.linalg.norm(along)
                 down = np.cross(across, along)
                 down /= np.linalg.norm(down)
-                for n in (2, 3):
+                place = pivot
+                for n, bend in ((2, np.radians(65)), (3, np.radians(130))):
                     if f"{side}{finger}{n}" in self.key:
                         i = self.names.index(self.key[f"{side}{finger}{n}"])
-                        length = np.linalg.norm(self.rest[i] - pivot)
-                        bent.rest[i] = pivot + length * (
-                            np.cos(np.radians(65)) * along + np.sin(np.radians(65)) * down)
+                        length = np.linalg.norm(self.rest[i] - self.place(f"{side}{finger}{n - 1}"))
+                        place = place + length * (np.cos(bend) * along + np.sin(bend) * down)
+                        bent.rest[i] = place
                 bent.add(f"{side}{finger}_corrective", self.key[f"{side}{finger}1"],
                          pivot + 0.01 * along)
                 bent.undriven.append(f"{side}{finger}_corrective")
@@ -130,6 +132,13 @@ class Biped:
                     bent.undriven.append(joint)
                     parent = joint
         return bent
+
+    def with_hips_together(self):
+        """Puts both hips in one place, where they do not tell left from right."""
+        together = copy.deepcopy(self)
+        for side in "LR":
+            together.place(side + "leg")[0] = 0
+        return together
 
     def without_fingertips(self):
         bare = copy.deepcopy(self)
@@ -311,7 +320,8 @@ def geometry_problem(biped, geo):
 
 
 def neck_problem(source, posed, target, geo):
-    """Checks that the head turns as far from rest as the source's, without folding the neck."""
+    """Checks that the neck and head turn as far from rest as the source's, and that the joints
+    between them share the turn evenly."""
     def turns(biped, geo):
         turn = {p.attribValue("name"): np.reshape(p.attribValue("transform"), (3, 3))
                 for p in geo.points()}
@@ -322,13 +332,14 @@ def neck_problem(source, posed, target, geo):
         return np.degrees(np.arccos(np.clip((np.trace(a @ b.T) - 1) / 2, -1, 1)))
 
     expected, actual = turns(source, posed), turns(target, geo)
-    off = angle(expected[-1], actual[-1])
-    if off > 1:
-        return f"the head is turned {off:.1f} degrees away from the source's"
-    bend = sum(angle(a, b) for a, b in zip(actual, actual[1:]))
-    needed = angle(expected[0], expected[-1])
-    if bend > needed + 1:
-        return f"the neck joints turn {bend:.1f} degrees in total where {needed:.1f} are needed"
+    for part, end in (("neck", 0), ("head", -1)):
+        off = angle(expected[end], actual[end])
+        if off > 1:
+            return f"the {part} is turned {off:.1f} degrees away from the source's"
+    share = angle(expected[0], expected[-1]) / (len(actual) - 1)
+    bend = max(angle(a, b) for a, b in zip(actual, actual[1:]))
+    if bend > share + 1:
+        return f"one neck joint turns {bend:.1f} degrees where an even share is {share:.1f}"
     return ""
 
 
@@ -381,10 +392,15 @@ def input_problems(net, target, source):
     flat = copy.deepcopy(source)
     for finger in ("Middle", "Pinky"):
         flat.rest[flat.names.index(flat.key[f"L{finger}0"])] = flat.place("LIndex0")
-    node = create_node(net, target.geometry(), flat.geometry(), flat.geometry())[0]
-    turns = np.reshape(node.geometry().pointFloatAttribValues("transform"), (-1, 3, 3))
-    if not np.allclose(np.linalg.det(turns), 1, atol=1e-3):
-        yield "a source palm without a direction gives joints singular transforms"
+    for label, destination, origin in (
+            ("a source palm without a direction", target, flat),
+            ("a source whose hips meet", target, source.with_hips_together()),
+            ("a target whose hips meet", target.with_hips_together(), source)):
+        node = create_node(net, destination.geometry(), origin.geometry(), origin.geometry())[0]
+        turns = np.reshape(node.geometry().pointFloatAttribValues("transform"), (-1, 3, 3))
+        local = node.geometry().pointFloatAttribValues("localtransform")
+        if not np.allclose(np.linalg.det(turns), 1, atol=1e-3) or not np.isfinite(local).all():
+            yield f"{label} gives joints broken transforms"
 
 
 def mapping_problems(net, target, source):
