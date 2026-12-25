@@ -344,13 +344,18 @@ runonarrays	[ 0	locks=0	autoscope=0 ]	(	"off"	)
 lengthhint	[ 0	locks=0	autoscope=0 ]	(	"auto"	)
 lengthattrib	[ 0	locks=0	autoscope=0 ]	(	""	)
 folder0	[ 0	locks=0	autoscope=0 ]	(	0	0	)
-snippet	[ 0	locks=0	autoscope=0 ]	(	"string parent = usd_parentpath(0, s@primpath);
-string proxy_path = parent + '/proxy';
+snippet	[ 0	locks=0	autoscope=0 ]	(	"string proxy_path = s@primpath + '_proxy';
+if (usd_isprim(0, proxy_path)) {
+    error('%s already exists', proxy_path);
+    return;
+}
 string original_purpose = chs('original_purpose');
 usd_addprim(0, proxy_path, 'Cube');
 vector cen = usd_getbbox_center(0, s@primpath, original_purpose);
-vector size = usd_getbbox_size(0, s@primpath, original_purpose);
-matrix xform = maketransform(0, 0, cen, vector(0), size);
+// A USD Cube is two units wide
+vector size = usd_getbbox_size(0, s@primpath, original_purpose) / 2;
+// The bounds leave out the primitive's own transform
+matrix xform = maketransform(0, 0, cen, vector(0), size) * usd_localtransform(0, s@primpath);
 usd_addtransform(0, proxy_path, '_proxy', xform);
 usd_setpurpose(0, proxy_path, 'proxy');
 usd_setpurpose(0, s@primpath, 'render');
