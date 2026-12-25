@@ -2,18 +2,25 @@
 #context: sop
 #type: node
 
-"""Smooths polyline curves by iterative averaging."""
+"""Rounds off a polyline by adding points on a Bezier curve between each pair of neighboring points."""
 
 == Overview ==
 
-Smooth Polyline applies iterative point averaging to polyline curves, producing smoother paths. The __Bias__ parameter controls how strongly each point is pulled toward the average of its neighbors, and __Step__ controls how many times the operation is applied.
+The original points stay where they are. Smooth Polyline divides each segment between them and places the new points on a curve that follows the `tangentu` point attribute.
+
+Add `tangentu` with a [PolyFrame|Node:sop/polyframe] node, whose default settings create it. The tangents from [Resample|Node:sop/resample] point the other way and put loops at the corners.
+
+@inputs
+
+Polyline:
+    One polyline with a `tangentu` point attribute.
 
 @parameters
 
 Bias:
     #id: bias
-    Smoothing strength per iteration, from `0` (no smoothing) to `1` (full averaging toward neighbors).
+    Length of the curve handles relative to the distance between the two points. At `0` the line stays straight.
 
 Step:
     #id: step
-    Number of smoothing iterations. Higher values produce smoother results.
+    Number of segments each original segment is divided into.

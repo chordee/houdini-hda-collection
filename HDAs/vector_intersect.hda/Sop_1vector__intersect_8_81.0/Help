@@ -2,14 +2,27 @@
 #context: sop
 #type: node
 
-"""Finds intersection points between line vectors in the input geometry."""
+"""Finds the point where two lines cross."""
 
 == Overview ==
 
-Vector Intersect computes the intersection (or closest point) between pairs of line vectors defined in the input geometry and outputs the resulting intersection points.
+The lines count as infinitely long, so the point can lie beyond their ends.
+
+@inputs
+
+First Line:
+    One polyline with two points.
+
+Second Line:
+    One polyline with two points.
+
+@outputs
+
+Crossing Point:
+    One point where the lines cross, or nothing when they miss each other.
 
 @parameters
 
 Tolerance:
     #id: tolerance
-    Maximum distance between two lines to be considered intersecting. Pairs farther apart than this threshold are ignored.
+    Raise it when the lines pass close to each other without touching.

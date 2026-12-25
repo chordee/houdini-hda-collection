@@ -2,19 +2,19 @@
 #context: sop
 #type: node
 
-"""Deforms geometry by applying a transformation matrix derived from reference geometry."""
+"""Carries geometry along with a deforming surface."""
 
 == Overview ==
 
-Matrix Deformer computes the transformation matrix between a rest pose and a deformed pose, then applies that matrix to the input geometry. This allows geometry to follow the same deformation as a reference object without requiring a direct skin or blend shape relationship.
+Each point keeps its offset from the closest spot on the rest surface and turns with that spot as the surface deforms.
 
 @inputs
 
 Geometry to Deform:
-    The geometry that will be deformed.
+    The geometry to carry along.
 
 Rest:
-    Rest-pose reference geometry.
+    The surface before it deforms.
 
 Deformer:
-    Deformed-pose reference geometry. The transform from Rest to Deformer is applied to the input.
+    The deformed surface, with the same topology as the rest geometry.
