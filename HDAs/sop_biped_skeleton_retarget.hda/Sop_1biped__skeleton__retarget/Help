@@ -6,7 +6,7 @@
 
 == Overview ==
 
-Wraps Rig Stash Pose, [Biped Setup|Node:sop/kinefx--biped_setup], and [Biped Retarget|Node:sop/kinefx--biped_retarget], which need Houdini 22. The output is the target skeleton, with its own joint names, axes, proportions, and units, following the source motion.
+Wraps Rig Stash Pose, [Biped Setup|Node:sop/kinefx--biped_setup], and [Biped Retarget|Node:sop/kinefx--biped_retarget], which need Houdini 22.0.508 or later. The output is the target skeleton, with its own joint names, axes, proportions, and units, following the source motion.
 
 The rest skeletons may be in a T-pose or an A-pose, and in units that differ by powers of ten, such as centimeters and meters. The units are worked out from the skeleton's size, for characters between about 0.6 and 5 meters tall. Scale a skeleton in other units, such as inches, before this node.
 

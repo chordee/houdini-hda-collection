@@ -312,6 +312,16 @@ def input_problems(net, target, source):
         yield "a source palm without a direction gives joints singular transforms"
 
 
+def mapping_problems(net, target, source):
+    """Checks that the choice in the mapping menu is used."""
+    node = create_node(net, target.geometry(), source.geometry(), source.geometry())[0]
+    wrong = "SOMA77" if target.preset == "Mixamo" else "Mixamo"
+    for choice, works in ((wrong, False), (target.preset, True)):
+        node.parm("target_mapping").set(choice)
+        if (node.geometry() is not None) != works:
+            yield f"choosing the target mapping {choice} {'fails' if works else 'has no effect'}"
+
+
 def check_pair(net, source, target):
     """Returns the worst bone angle with its bone, and a description of any other problem."""
     node, stashes = create_node(net, target.geometry(), source.geometry(), source.geometry())
@@ -344,11 +354,13 @@ def main():
         return 2
     hou.hda.installFile(ROOT + "/HDAs/sop_biped_skeleton_retarget.hda")
     net = hou.node("/obj").createNode("geo")
+    hou.setFrame(20)  # A node that first cooks at frame 1 can hide a value keyed there
     failures = 0
     for target in BIPEDS:
         if sys.argv[1:] and target.preset != sys.argv[1]:
             continue
-        for problem in input_problems(net, target, BIPEDS[0]):
+        for problem in (*mapping_problems(net, target, BIPEDS[0]),
+                        *input_problems(net, target, BIPEDS[0])):
             failures += 1
             print(f"FAIL {target.preset}: {problem}")
         cases = [(source, target, "") for source in BIPEDS]

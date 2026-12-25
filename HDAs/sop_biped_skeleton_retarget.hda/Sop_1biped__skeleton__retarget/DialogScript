@@ -16,8 +16,8 @@
     parm {
         name    "target_mapping"
         label   "Target Mapping"
-        type    ordinal
-        default { "0" }
+        type    string
+        default { "Auto" }
         menu {
             [ "node = kwargs['node'].node('TARGET_SETUP')" ]
             [ "menu = node.hdaModule().matcher_menu({'node': node}) if node else []" ]
@@ -36,8 +36,8 @@
     parm {
         name    "source_mapping"
         label   "Source Mapping"
-        type    ordinal
-        default { "0" }
+        type    string
+        default { "Auto" }
         menu {
             [ "node = kwargs['node'].node('SOURCE_SETUP')" ]
             [ "menu = node.hdaModule().matcher_menu({'node': node}) if node else []" ]

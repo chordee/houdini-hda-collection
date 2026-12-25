@@ -1,11 +1,13 @@
 {
-	"values":["2","22.0.429"
+	"values":["2","22.0.508"
 	],
 	"indexes":{
 		"hdaroot/USE_MATCH_HANDS.userdata":1,
 		"hdaroot/output0.userdata":1,
 		"hdaroot/TARGET_REST.userdata":0,
+		"hdaroot/TARGET_SETUP.userdata":0,
 		"hdaroot/UPDATE_LOCAL.userdata":1,
+		"hdaroot/SOURCE_SETUP.userdata":0,
 		"hdaroot/USE_REST_INPUT.userdata":1,
 		"hdaroot/SOURCE_REST.userdata":0
 	}
