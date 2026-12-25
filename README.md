@@ -184,7 +184,11 @@ Finds the point where two lines cross. The lines count as infinitely long, so th
 
 ### lop_bbox_proxy_create (LOP: BBox Proxy Create)
 
-Creates a bounding box with the proxy purpose for specified primitives, and gives the primitives themselves the render purpose.
+Adds a bounding box beside each specified primitive, named after it with `_proxy` at the end. The box gets the proxy purpose and the primitive gets the render purpose.
+
+|![stage with the render purpose](docs/images/bbox_proxy_create_render.png)|![stage with the proxy purpose](docs/images/bbox_proxy_create_proxy.png)|
+|:---:|:---:|
+|Render purpose|Proxy purpose|
 
 * Primitives: USD primitives to create proxy for.
 * Original Purpose: Purpose of the geometry the box is measured from (Default / Render / Proxy).
