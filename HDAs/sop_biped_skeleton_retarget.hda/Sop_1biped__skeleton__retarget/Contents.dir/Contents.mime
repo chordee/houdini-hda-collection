@@ -1,0 +1,2926 @@
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY"
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename=".OPfallbacks"
+Content-Type: application/external-reference
+
+.OPfallbacks
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename=".OPdummydefs"
+Content-Type: application/external-reference
+
+.OPdummydefs
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="node_type"
+Content-Type: text/plain
+
+Sop
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot.init"
+Content-Type: text/plain
+
+type = biped_skeleton_retarget
+matchesdef = 0
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position 0 0
+connectornextid 0
+flags =  lock off model off template off footprint off xray off bypass off display on render on highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+}
+inputsNamed3
+{
+}
+inputs
+{
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot.inp"
+Content-Type: text/plain
+
+3
+0 -15.645749999999998 12.801000134646895 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+1 -7.7385499999999983 12.499800152599814 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+2 -6.1385499999999986 13.478700161576274 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_REST.init"
+Content-Type: text/plain
+
+type = kinefx::rigstashpose
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_REST.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -15.6457 11.6715
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	(0) "" 1 "input1"
+1 	(0) "" 1 "input2"
+}
+inputs
+{
+0 	(0) 0 1
+1 	(0) 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_REST.chn"
+Content-Type: text/plain
+
+{
+    channel descriptiveparm {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "n = hou.pwd()
+mode = n.parm(\"mode\").evalAsString()
+attr = n.parm(\"attrib_name\").evalAsString()
+method = \"input\" if n.input(1) else n.parm(\"method\").evalAsString()
+
+if mode == \"restore\":
+    return f\"Restore: {attr}\"
+else:
+    return f\"Store: {attr} \\n{method}\"" language = python }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_REST.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+descriptiveparm	[ 0	locks=0 ]	(	[ descriptiveparm	"n = hou.pwd()
+mode = n.parm(\"mode\").evalAsString()
+attr = n.parm(\"attrib_name\").evalAsString()
+method = \"input\" if n.input(1) else n.parm(\"method\").evalAsString()
+
+if mode == \"restore\":
+    return f\"Restore: {attr}\"
+else:
+    return f\"Store: {attr} \\n{method}\"" ] 	)
+settings	[ 0	locks=0 ]	(	0	0	)
+attrib_name	[ 0	locks=0 ]	(	rest_transform	)
+mode	[ 0	locks=0 ]	(	"store"	)
+folder0	[ 0	locks=0 ]	(	0	)
+attrib_clear	[ 0	locks=0 ]	(	"off"	)
+sepparm2	[ 0	locks=0 ]	(	)
+method	[ 0	locks=0 ]	(	"timeshift"	)
+folder2	[ 0	locks=0 ]	(	0	)
+framesource	[ 0	locks=0 ]	(	"clipinfo"	)
+frame	[ 0	locks=0 ]	(	1	)
+folder3	[ 0	locks=0 ]	(	0	)
+stash	[ 0	locks=0 ]	(	""	)
+stashinput	[ 0	locks=0 ]	(	0	)
+folder1	[ 0	locks=0 ]	(	0	)
+matchbyattribute	[ 0	locks=0 ]	(	"on"	)
+attributetomatch	[ 0	locks=0 ]	(	name	)
+sepparm	[ 0	locks=0 ]	(	)
+guide_color	[ 0	locks=0 ]	(	1	1	1	)
+preserveshears	[ 0	locks=0 ]	(	"off"	)
+transformations	[ 0	locks=0 ]	(	0	)
+joint_scale	[ 0	locks=0 ]	(	1	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_REST.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	},
+	"display_options":{
+		"type":"string",
+		"value":"{\"show_joints\": true, \"show_links\": true, \"solid_links\": true, \"show_axes\": false, \"show_scene_geo\": true}"
+	},
+	"wirestyle":{
+		"type":"string",
+		"value":"rounded"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_REST.init"
+Content-Type: text/plain
+
+type = kinefx::rigstashpose
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_REST.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -6.13855 12.048
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	(1) "" 1 "input1"
+1 	(2) "" 1 "input2"
+}
+inputs
+{
+0 	(1) 0 1
+1 	(2) 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_REST.chn"
+Content-Type: text/plain
+
+{
+    channel descriptiveparm {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "n = hou.pwd()
+mode = n.parm(\"mode\").evalAsString()
+attr = n.parm(\"attrib_name\").evalAsString()
+method = \"input\" if n.input(1) else n.parm(\"method\").evalAsString()
+
+if mode == \"restore\":
+    return f\"Restore: {attr}\"
+else:
+    return f\"Store: {attr} \\n{method}\"" language = python }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_REST.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+descriptiveparm	[ 0	locks=0 ]	(	[ descriptiveparm	"n = hou.pwd()
+mode = n.parm(\"mode\").evalAsString()
+attr = n.parm(\"attrib_name\").evalAsString()
+method = \"input\" if n.input(1) else n.parm(\"method\").evalAsString()
+
+if mode == \"restore\":
+    return f\"Restore: {attr}\"
+else:
+    return f\"Store: {attr} \\n{method}\"" ] 	)
+settings	[ 0	locks=0 ]	(	0	0	)
+attrib_name	[ 0	locks=0 ]	(	rest_transform	)
+mode	[ 0	locks=0 ]	(	"store"	)
+folder0	[ 0	locks=0 ]	(	0	)
+attrib_clear	[ 0	locks=0 ]	(	"off"	)
+sepparm2	[ 0	locks=0 ]	(	)
+method	[ 0	locks=0 ]	(	"timeshift"	)
+folder2	[ 0	locks=0 ]	(	0	)
+framesource	[ 0	locks=0 ]	(	"clipinfo"	)
+frame	[ 0	locks=0 ]	(	1	)
+folder3	[ 0	locks=0 ]	(	0	)
+stash	[ 0	locks=0 ]	(	""	)
+stashinput	[ 0	locks=0 ]	(	0	)
+folder1	[ 0	locks=0 ]	(	0	)
+matchbyattribute	[ 0	locks=0 ]	(	"on"	)
+attributetomatch	[ 0	locks=0 ]	(	name	)
+sepparm	[ 0	locks=0 ]	(	)
+guide_color	[ 0	locks=0 ]	(	1	1	1	)
+preserveshears	[ 0	locks=0 ]	(	"off"	)
+transformations	[ 0	locks=0 ]	(	0	)
+joint_scale	[ 0	locks=0 ]	(	1	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_REST.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	},
+	"display_options":{
+		"type":"string",
+		"value":"{\"show_joints\": true, \"show_links\": true, \"solid_links\": true, \"show_axes\": false, \"show_scene_geo\": true}"
+	},
+	"wirestyle":{
+		"type":"string",
+		"value":"rounded"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_REST_INPUT.init"
+Content-Type: text/plain
+
+type = switch
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_REST_INPUT.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -6.93855 11.0691
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	(1) "" 1 "input1"
+1 	SOURCE_REST 2 1 "input2"
+}
+inputs
+{
+0 	(1) 0 1
+1 	SOURCE_REST 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 1 0.7 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_REST_INPUT.chn"
+Content-Type: text/plain
+
+{
+    channel input {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = "opninputs(\"..\") > 2" }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_REST_INPUT.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+input	[ 0	locks=0 ]	(	[ input	0 ] 	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_REST_INPUT.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_UNITS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_UNITS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position 2.89825 2.1084
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	"" "" 1 "input1"
+1 	TARGET_REST 2 1 "input2"
+}
+inputs
+{
+0 	"" 0 1
+1 	TARGET_REST 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_UNITS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Setup solves its T-pose as if units were meters: in centimeters the arms droop, and in
+// millimeters the pose breaks. Units are taken to differ by powers of ten, so that a small or
+// large character keeps its size. The scale is kept apart from the skeleton and its attributes.
+vector low = 1e9, high = -1e9;
+for (int pt = 0; pt < npoints(1); pt++)
+{
+    matrix rest = point(1, \"rest_transform\", pt);
+    vector position = cracktransform(0, 0, 0, {0, 0, 0}, rest);
+    low = min(low, position);
+    high = max(high, position);
+}
+float size = max(high - low);
+float to_meters = size > 0 ? pow(10, -rint(log10(size / 1.7))) : 1;
+setdetailattrib(0, \"to_meters\", to_meters);
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_UNITS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_IN_METERS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_IN_METERS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -14.5161 10.2408
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	TARGET_REST 2 1 "input1"
+1 	TARGET_UNITS 2 1 "input2"
+}
+inputs
+{
+0 	TARGET_REST 0 1
+1 	TARGET_UNITS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_IN_METERS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"point"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"float scale = detail(1, \"to_meters\");
+@P *= scale;
+foreach (string name; {\"localtransform\", \"rest_transform\", \"tpose\", \"__effectivelocaltransform\"})
+{
+    if (!haspointattrib(0, name))
+        continue;
+    matrix m = point(0, name, @ptnum);
+    m.wx *= scale;
+    m.wy *= scale;
+    m.wz *= scale;
+    setpointattrib(0, name, @ptnum, m);
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_IN_METERS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_UNITS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_UNITS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -3.87935 10.6173
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	"" "" 1 "input1"
+1 	USE_REST_INPUT 2 1 "input2"
+}
+inputs
+{
+0 	"" 0 1
+1 	USE_REST_INPUT 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_UNITS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Setup solves its T-pose as if units were meters: in centimeters the arms droop, and in
+// millimeters the pose breaks. Units are taken to differ by powers of ten, so that a small or
+// large character keeps its size. The scale is kept apart from the skeleton and its attributes.
+vector low = 1e9, high = -1e9;
+for (int pt = 0; pt < npoints(1); pt++)
+{
+    matrix rest = point(1, \"rest_transform\", pt);
+    vector position = cracktransform(0, 0, 0, {0, 0, 0}, rest);
+    low = min(low, position);
+    high = max(high, position);
+}
+float size = max(high - low);
+float to_meters = size > 0 ? pow(10, -rint(log10(size / 1.7))) : 1;
+setdetailattrib(0, \"to_meters\", to_meters);
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_UNITS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_IN_METERS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_IN_METERS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -5.40895 9.6384
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	USE_REST_INPUT 2 1 "input1"
+1 	SOURCE_UNITS 2 1 "input2"
+}
+inputs
+{
+0 	USE_REST_INPUT 0 1
+1 	SOURCE_UNITS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_IN_METERS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"point"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"float scale = detail(1, \"to_meters\");
+@P *= scale;
+foreach (string name; {\"localtransform\", \"rest_transform\", \"tpose\", \"__effectivelocaltransform\"})
+{
+    if (!haspointattrib(0, name))
+        continue;
+    matrix m = point(0, name, @ptnum);
+    m.wx *= scale;
+    m.wy *= scale;
+    m.wz *= scale;
+    setpointattrib(0, name, @ptnum, m);
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_IN_METERS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_SETUP.init"
+Content-Type: text/plain
+
+type = kinefx::biped_setup
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_SETUP.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -14.5161 9.1113
+connectornextid 2
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+1 "output1"
+}
+inputsNamed3
+{
+0 	TARGET_IN_METERS 2 1 "input1"
+}
+inputs
+{
+0 	TARGET_IN_METERS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_SETUP.chn"
+Content-Type: text/plain
+
+{
+    channel autolabelinternal {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"__choicestr\")" }
+    }
+    channel auto_prompt {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"CHOICE_HANDLER\", \"auto_text\")" }
+    }
+    channel prompt_C_head {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_head\")" }
+    }
+    channel prompt_C_neck {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_neck\")" }
+    }
+    channel prompt_C_spine {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_spine\")" }
+    }
+    channel prompt_C_pelvis {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_pelvis\")" }
+    }
+    channel prompt_L_arm {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_arm\")" }
+    }
+    channel prompt_R_arm {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_arm\")" }
+    }
+    channel prompt_L_hand {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_hand\")" }
+    }
+    channel prompt_R_hand {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_hand\")" }
+    }
+    channel prompt_L_leg {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_leg\")" }
+    }
+    channel prompt_R_leg {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_leg\")" }
+    }
+    channel prompt_L_foot {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_foot\")" }
+    }
+    channel prompt_R_foot {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_foot\")" }
+    }
+    channel prompt_R_thumb {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_thumb\")" }
+    }
+    channel prompt_R_index {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_index\")" }
+    }
+    channel prompt_R_middle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_middle\")" }
+    }
+    channel prompt_R_ring {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_ring\")" }
+    }
+    channel prompt_R_pinky {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_pinky\")" }
+    }
+    channel prompt_L_thumb {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_thumb\")" }
+    }
+    channel prompt_L_index {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_index\")" }
+    }
+    channel prompt_L_middle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_middle\")" }
+    }
+    channel prompt_L_ring {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_ring\")" }
+    }
+    channel prompt_L_pinky {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_pinky\")" }
+    }
+    channel prompt_L_clavicle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_clavicle\")" }
+    }
+    channel prompt_R_clavicle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_clavicle\")" }
+    }
+    channel prompt_L_elbow {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_elbow\")" }
+    }
+    channel prompt_R_elbow {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_elbow\")" }
+    }
+    channel prompt_L_knee {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_knee\")" }
+    }
+    channel prompt_R_knee {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_knee\")" }
+    }
+    channel prompt_L_ball {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_ball\")" }
+    }
+    channel prompt_R_ball {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_ball\")" }
+    }
+    channel restframe {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { length = 0 expr = $FSTART }
+    }
+    channel inputmapping {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"Auto\"
+      flags = 0
+      segment { options = {	 autoslope  ai ao }
+
+	 length = 0 accel = 0.33333333333333331 0.33333333333333331 expr = chs(\"../target_mapping\") }
+    }
+    channel file {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { options = {	 autoslope  ai ao }
+
+	 length = 0 accel = 0.33333333333333331 0.33333333333333331 expr = chs(\"../target_mapping_file\") }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_SETUP.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder2	[ 0	locks=0 ]	(	1	)
+btnexport	[ 0	locks=0 ]	(	0	)
+inputmapping	[ 0	locks=0 ]	(	[ inputmapping	Auto ] 	)
+autolabel	[ 0	locks=0 ]	(	`chs(\"autolabelinternal\")`	""	""	""	""	""	""	""	""	""	""	""	""	""	""	""	)
+autolabelinternal	[ 0	locks=0 ]	(	[ autolabelinternal	"details(\"MAPPED\", \"__choicestr\")" ] 	)
+auto_prompt	[ 0	locks=0 ]	(	[ auto_prompt	"details(\"CHOICE_HANDLER\", \"auto_text\")" ] 	)
+file	[ 0	locks=0 ]	(	[ file	"" ] 	)
+sepparm3	[ 0	locks=0 ]	(	)
+map_C_head	[ 0	locks=0 ]	(	""	)
+map_C_neck	[ 0	locks=0 ]	(	""	)
+prompt_C_head	[ 0	locks=0 ]	(	[ prompt_C_head	"details(\"MAPPED\", \"mapping.C_head\")" ] 	)
+prompt_C_neck	[ 0	locks=0 ]	(	[ prompt_C_neck	"details(\"MAPPED\", \"mapping.C_neck\")" ] 	)
+sepparm4	[ 0	locks=0 ]	(	)
+map_C_spine	[ 0	locks=0 ]	(	""	)
+map_C_pelvis	[ 0	locks=0 ]	(	""	)
+prompt_C_spine	[ 0	locks=0 ]	(	[ prompt_C_spine	"details(\"MAPPED\", \"mapping.C_spine\")" ] 	)
+prompt_C_pelvis	[ 0	locks=0 ]	(	[ prompt_C_pelvis	"details(\"MAPPED\", \"mapping.C_pelvis\")" ] 	)
+sepparm2	[ 0	locks=0 ]	(	)
+map_L_arm	[ 0	locks=0 ]	(	""	)
+map_R_arm	[ 0	locks=0 ]	(	""	)
+map_L_hand	[ 0	locks=0 ]	(	""	)
+map_R_hand	[ 0	locks=0 ]	(	""	)
+prompt_L_arm	[ 0	locks=0 ]	(	[ prompt_L_arm	"details(\"MAPPED\", \"mapping.L_arm\")" ] 	)
+prompt_R_arm	[ 0	locks=0 ]	(	[ prompt_R_arm	"details(\"MAPPED\", \"mapping.R_arm\")" ] 	)
+prompt_L_hand	[ 0	locks=0 ]	(	[ prompt_L_hand	"details(\"MAPPED\", \"mapping.L_hand\")" ] 	)
+prompt_R_hand	[ 0	locks=0 ]	(	[ prompt_R_hand	"details(\"MAPPED\", \"mapping.R_hand\")" ] 	)
+sepparm5	[ 0	locks=0 ]	(	)
+map_L_leg	[ 0	locks=0 ]	(	""	)
+map_R_leg	[ 0	locks=0 ]	(	""	)
+map_L_foot	[ 0	locks=0 ]	(	""	)
+map_R_foot	[ 0	locks=0 ]	(	""	)
+prompt_L_leg	[ 0	locks=0 ]	(	[ prompt_L_leg	"details(\"MAPPED\", \"mapping.L_leg\")" ] 	)
+prompt_R_leg	[ 0	locks=0 ]	(	[ prompt_R_leg	"details(\"MAPPED\", \"mapping.R_leg\")" ] 	)
+prompt_L_foot	[ 0	locks=0 ]	(	[ prompt_L_foot	"details(\"MAPPED\", \"mapping.L_foot\")" ] 	)
+prompt_R_foot	[ 0	locks=0 ]	(	[ prompt_R_foot	"details(\"MAPPED\", \"mapping.R_foot\")" ] 	)
+hands	[ 0	locks=0 ]	(	0	)
+map_R_thumb	[ 0	locks=0 ]	(	""	)
+map_R_index	[ 0	locks=0 ]	(	""	)
+map_R_middle	[ 0	locks=0 ]	(	""	)
+map_R_ring	[ 0	locks=0 ]	(	""	)
+map_R_pinky	[ 0	locks=0 ]	(	""	)
+prompt_R_thumb	[ 0	locks=0 ]	(	[ prompt_R_thumb	"details(\"MAPPED\", \"mapping.R_thumb\")" ] 	)
+prompt_R_index	[ 0	locks=0 ]	(	[ prompt_R_index	"details(\"MAPPED\", \"mapping.R_index\")" ] 	)
+prompt_R_middle	[ 0	locks=0 ]	(	[ prompt_R_middle	"details(\"MAPPED\", \"mapping.R_middle\")" ] 	)
+prompt_R_ring	[ 0	locks=0 ]	(	[ prompt_R_ring	"details(\"MAPPED\", \"mapping.R_ring\")" ] 	)
+prompt_R_pinky	[ 0	locks=0 ]	(	[ prompt_R_pinky	"details(\"MAPPED\", \"mapping.R_pinky\")" ] 	)
+sepparm	[ 0	locks=0 ]	(	)
+map_L_thumb	[ 0	locks=0 ]	(	""	)
+map_L_index	[ 0	locks=0 ]	(	""	)
+map_L_middle	[ 0	locks=0 ]	(	""	)
+map_L_ring	[ 0	locks=0 ]	(	""	)
+map_L_pinky	[ 0	locks=0 ]	(	""	)
+prompt_L_thumb	[ 0	locks=0 ]	(	[ prompt_L_thumb	"details(\"MAPPED\", \"mapping.L_thumb\")" ] 	)
+prompt_L_index	[ 0	locks=0 ]	(	[ prompt_L_index	"details(\"MAPPED\", \"mapping.L_index\")" ] 	)
+prompt_L_middle	[ 0	locks=0 ]	(	[ prompt_L_middle	"details(\"MAPPED\", \"mapping.L_middle\")" ] 	)
+prompt_L_ring	[ 0	locks=0 ]	(	[ prompt_L_ring	"details(\"MAPPED\", \"mapping.L_ring\")" ] 	)
+prompt_L_pinky	[ 0	locks=0 ]	(	[ prompt_L_pinky	"details(\"MAPPED\", \"mapping.L_pinky\")" ] 	)
+folder4	[ 0	locks=0 ]	(	0	)
+autogenerateextras	[ 0	locks=0 ]	(	"on"	)
+map_L_clavicle	[ 0	locks=0 ]	(	""	)
+map_R_clavicle	[ 0	locks=0 ]	(	""	)
+map_L_elbow	[ 0	locks=0 ]	(	""	)
+map_R_elbow	[ 0	locks=0 ]	(	""	)
+map_L_knee	[ 0	locks=0 ]	(	""	)
+map_R_knee	[ 0	locks=0 ]	(	""	)
+map_L_ball	[ 0	locks=0 ]	(	""	)
+map_R_ball	[ 0	locks=0 ]	(	""	)
+prompt_L_clavicle	[ 0	locks=0 ]	(	[ prompt_L_clavicle	"details(\"MAPPED\", \"mapping.L_clavicle\")" ] 	)
+prompt_R_clavicle	[ 0	locks=0 ]	(	[ prompt_R_clavicle	"details(\"MAPPED\", \"mapping.R_clavicle\")" ] 	)
+prompt_L_elbow	[ 0	locks=0 ]	(	[ prompt_L_elbow	"details(\"MAPPED\", \"mapping.L_elbow\")" ] 	)
+prompt_R_elbow	[ 0	locks=0 ]	(	[ prompt_R_elbow	"details(\"MAPPED\", \"mapping.R_elbow\")" ] 	)
+prompt_L_knee	[ 0	locks=0 ]	(	[ prompt_L_knee	"details(\"MAPPED\", \"mapping.L_knee\")" ] 	)
+prompt_R_knee	[ 0	locks=0 ]	(	[ prompt_R_knee	"details(\"MAPPED\", \"mapping.R_knee\")" ] 	)
+prompt_L_ball	[ 0	locks=0 ]	(	[ prompt_L_ball	"details(\"MAPPED\", \"mapping.L_ball\")" ] 	)
+prompt_R_ball	[ 0	locks=0 ]	(	[ prompt_R_ball	"details(\"MAPPED\", \"mapping.R_ball\")" ] 	)
+folder5	[ 0	locks=0 ]	(	0	)
+dogeneratetpose	[ 0	locks=0 ]	(	"on"	)
+tposeattribute	[ 0	locks=0 ]	(	tpose	)
+restmethod	[ 0	locks=0 ]	(	attrib	)
+restposeattribute	[ 0	locks=0 ]	(	rest_transform	)
+restframe	[ 0	locks=0 ]	(	[ restframe	0 ] 	)
+folder0	[ 0	locks=0 ]	(	0	)
+dotposestretch	[ 0	locks=0 ]	(	"on"	)
+folder3	[ 0	locks=0 ]	(	0	)
+stretchneck	[ 0	locks=0 ]	(	1	)
+pullneck	[ 0	locks=0 ]	(	0	)
+stretchspine	[ 0	locks=0 ]	(	1	)
+pullspine	[ 0	locks=0 ]	(	0	)
+stretcharms	[ 0	locks=0 ]	(	1	)
+pullarms	[ 0	locks=0 ]	(	1	)
+stretchlegs	[ 0	locks=0 ]	(	1	)
+pulllegs	[ 0	locks=0 ]	(	1	)
+tposealignshoulders	[ 0	locks=0 ]	(	"on"	)
+tposehands	[ 0	locks=0 ]	(	"on"	)
+tposefeet	[ 0	locks=0 ]	(	"off"	)
+folder1	[ 0	locks=0 ]	(	0	)
+outputbipedattrib	[ 0	locks=0 ]	(	"on"	)
+outputbipedtagsattrib	[ 0	locks=0 ]	(	"on"	)
+outputbipedgroups	[ 0	locks=0 ]	(	"on"	)
+folder6	[ 0	locks=0 ]	(	0	)
+vieweroffset	[ 0	locks=0 ]	(	0	0	0	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_SETUP.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	},
+	"display_options":{
+		"type":"string",
+		"value":"{\"show_joints\": true, \"show_links\": true, \"solid_links\": false, \"show_axes\": true, \"show_scene_geo\": true}"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_SETUP.init"
+Content-Type: text/plain
+
+type = kinefx::biped_setup
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_SETUP.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -1.62015 6.0993
+connectornextid 2
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+1 "output1"
+}
+inputsNamed3
+{
+0 	SOURCE_IN_METERS 2 1 "input1"
+}
+inputs
+{
+0 	SOURCE_IN_METERS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_SETUP.chn"
+Content-Type: text/plain
+
+{
+    channel autolabelinternal {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"__choicestr\")" }
+    }
+    channel auto_prompt {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"CHOICE_HANDLER\", \"auto_text\")" }
+    }
+    channel prompt_C_head {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_head\")" }
+    }
+    channel prompt_C_neck {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_neck\")" }
+    }
+    channel prompt_C_spine {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_spine\")" }
+    }
+    channel prompt_C_pelvis {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.C_pelvis\")" }
+    }
+    channel prompt_L_arm {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_arm\")" }
+    }
+    channel prompt_R_arm {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_arm\")" }
+    }
+    channel prompt_L_hand {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_hand\")" }
+    }
+    channel prompt_R_hand {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_hand\")" }
+    }
+    channel prompt_L_leg {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_leg\")" }
+    }
+    channel prompt_R_leg {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_leg\")" }
+    }
+    channel prompt_L_foot {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_foot\")" }
+    }
+    channel prompt_R_foot {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_foot\")" }
+    }
+    channel prompt_R_thumb {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_thumb\")" }
+    }
+    channel prompt_R_index {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_index\")" }
+    }
+    channel prompt_R_middle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_middle\")" }
+    }
+    channel prompt_R_ring {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_ring\")" }
+    }
+    channel prompt_R_pinky {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_pinky\")" }
+    }
+    channel prompt_L_thumb {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_thumb\")" }
+    }
+    channel prompt_L_index {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_index\")" }
+    }
+    channel prompt_L_middle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_middle\")" }
+    }
+    channel prompt_L_ring {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_ring\")" }
+    }
+    channel prompt_L_pinky {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_pinky\")" }
+    }
+    channel prompt_L_clavicle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_clavicle\")" }
+    }
+    channel prompt_R_clavicle {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_clavicle\")" }
+    }
+    channel prompt_L_elbow {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_elbow\")" }
+    }
+    channel prompt_R_elbow {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_elbow\")" }
+    }
+    channel prompt_L_knee {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_knee\")" }
+    }
+    channel prompt_R_knee {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_knee\")" }
+    }
+    channel prompt_L_ball {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.L_ball\")" }
+    }
+    channel prompt_R_ball {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { length = 0 expr = "details(\"MAPPED\", \"mapping.R_ball\")" }
+    }
+    channel restframe {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { length = 0 expr = $FSTART }
+    }
+    channel inputmapping {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"Auto\"
+      flags = 0
+      segment { options = {	 autoslope  ai ao }
+
+	 length = 0 accel = 0.33333333333333331 0.33333333333333331 expr = chs(\"../source_mapping\") }
+    }
+    channel file {
+      lefttype = extend
+      righttype = extend
+      defaultString = \"\"
+      flags = 0
+      segment { options = {	 autoslope  ai ao }
+
+	 length = 0 accel = 0.33333333333333331 0.33333333333333331 expr = chs(\"../source_mapping_file\") }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_SETUP.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder2	[ 0	locks=0 ]	(	1	)
+btnexport	[ 0	locks=0 ]	(	0	)
+inputmapping	[ 0	locks=0 ]	(	[ inputmapping	Auto ] 	)
+autolabel	[ 0	locks=0 ]	(	`chs(\"autolabelinternal\")`	""	""	""	""	""	""	""	""	""	""	""	""	""	""	""	)
+autolabelinternal	[ 0	locks=0 ]	(	[ autolabelinternal	"details(\"MAPPED\", \"__choicestr\")" ] 	)
+auto_prompt	[ 0	locks=0 ]	(	[ auto_prompt	"details(\"CHOICE_HANDLER\", \"auto_text\")" ] 	)
+file	[ 0	locks=0 ]	(	[ file	"" ] 	)
+sepparm3	[ 0	locks=0 ]	(	)
+map_C_head	[ 0	locks=0 ]	(	""	)
+map_C_neck	[ 0	locks=0 ]	(	""	)
+prompt_C_head	[ 0	locks=0 ]	(	[ prompt_C_head	"details(\"MAPPED\", \"mapping.C_head\")" ] 	)
+prompt_C_neck	[ 0	locks=0 ]	(	[ prompt_C_neck	"details(\"MAPPED\", \"mapping.C_neck\")" ] 	)
+sepparm4	[ 0	locks=0 ]	(	)
+map_C_spine	[ 0	locks=0 ]	(	""	)
+map_C_pelvis	[ 0	locks=0 ]	(	""	)
+prompt_C_spine	[ 0	locks=0 ]	(	[ prompt_C_spine	"details(\"MAPPED\", \"mapping.C_spine\")" ] 	)
+prompt_C_pelvis	[ 0	locks=0 ]	(	[ prompt_C_pelvis	"details(\"MAPPED\", \"mapping.C_pelvis\")" ] 	)
+sepparm2	[ 0	locks=0 ]	(	)
+map_L_arm	[ 0	locks=0 ]	(	""	)
+map_R_arm	[ 0	locks=0 ]	(	""	)
+map_L_hand	[ 0	locks=0 ]	(	""	)
+map_R_hand	[ 0	locks=0 ]	(	""	)
+prompt_L_arm	[ 0	locks=0 ]	(	[ prompt_L_arm	"details(\"MAPPED\", \"mapping.L_arm\")" ] 	)
+prompt_R_arm	[ 0	locks=0 ]	(	[ prompt_R_arm	"details(\"MAPPED\", \"mapping.R_arm\")" ] 	)
+prompt_L_hand	[ 0	locks=0 ]	(	[ prompt_L_hand	"details(\"MAPPED\", \"mapping.L_hand\")" ] 	)
+prompt_R_hand	[ 0	locks=0 ]	(	[ prompt_R_hand	"details(\"MAPPED\", \"mapping.R_hand\")" ] 	)
+sepparm5	[ 0	locks=0 ]	(	)
+map_L_leg	[ 0	locks=0 ]	(	""	)
+map_R_leg	[ 0	locks=0 ]	(	""	)
+map_L_foot	[ 0	locks=0 ]	(	""	)
+map_R_foot	[ 0	locks=0 ]	(	""	)
+prompt_L_leg	[ 0	locks=0 ]	(	[ prompt_L_leg	"details(\"MAPPED\", \"mapping.L_leg\")" ] 	)
+prompt_R_leg	[ 0	locks=0 ]	(	[ prompt_R_leg	"details(\"MAPPED\", \"mapping.R_leg\")" ] 	)
+prompt_L_foot	[ 0	locks=0 ]	(	[ prompt_L_foot	"details(\"MAPPED\", \"mapping.L_foot\")" ] 	)
+prompt_R_foot	[ 0	locks=0 ]	(	[ prompt_R_foot	"details(\"MAPPED\", \"mapping.R_foot\")" ] 	)
+hands	[ 0	locks=0 ]	(	0	)
+map_R_thumb	[ 0	locks=0 ]	(	""	)
+map_R_index	[ 0	locks=0 ]	(	""	)
+map_R_middle	[ 0	locks=0 ]	(	""	)
+map_R_ring	[ 0	locks=0 ]	(	""	)
+map_R_pinky	[ 0	locks=0 ]	(	""	)
+prompt_R_thumb	[ 0	locks=0 ]	(	[ prompt_R_thumb	"details(\"MAPPED\", \"mapping.R_thumb\")" ] 	)
+prompt_R_index	[ 0	locks=0 ]	(	[ prompt_R_index	"details(\"MAPPED\", \"mapping.R_index\")" ] 	)
+prompt_R_middle	[ 0	locks=0 ]	(	[ prompt_R_middle	"details(\"MAPPED\", \"mapping.R_middle\")" ] 	)
+prompt_R_ring	[ 0	locks=0 ]	(	[ prompt_R_ring	"details(\"MAPPED\", \"mapping.R_ring\")" ] 	)
+prompt_R_pinky	[ 0	locks=0 ]	(	[ prompt_R_pinky	"details(\"MAPPED\", \"mapping.R_pinky\")" ] 	)
+sepparm	[ 0	locks=0 ]	(	)
+map_L_thumb	[ 0	locks=0 ]	(	""	)
+map_L_index	[ 0	locks=0 ]	(	""	)
+map_L_middle	[ 0	locks=0 ]	(	""	)
+map_L_ring	[ 0	locks=0 ]	(	""	)
+map_L_pinky	[ 0	locks=0 ]	(	""	)
+prompt_L_thumb	[ 0	locks=0 ]	(	[ prompt_L_thumb	"details(\"MAPPED\", \"mapping.L_thumb\")" ] 	)
+prompt_L_index	[ 0	locks=0 ]	(	[ prompt_L_index	"details(\"MAPPED\", \"mapping.L_index\")" ] 	)
+prompt_L_middle	[ 0	locks=0 ]	(	[ prompt_L_middle	"details(\"MAPPED\", \"mapping.L_middle\")" ] 	)
+prompt_L_ring	[ 0	locks=0 ]	(	[ prompt_L_ring	"details(\"MAPPED\", \"mapping.L_ring\")" ] 	)
+prompt_L_pinky	[ 0	locks=0 ]	(	[ prompt_L_pinky	"details(\"MAPPED\", \"mapping.L_pinky\")" ] 	)
+folder4	[ 0	locks=0 ]	(	0	)
+autogenerateextras	[ 0	locks=0 ]	(	"on"	)
+map_L_clavicle	[ 0	locks=0 ]	(	""	)
+map_R_clavicle	[ 0	locks=0 ]	(	""	)
+map_L_elbow	[ 0	locks=0 ]	(	""	)
+map_R_elbow	[ 0	locks=0 ]	(	""	)
+map_L_knee	[ 0	locks=0 ]	(	""	)
+map_R_knee	[ 0	locks=0 ]	(	""	)
+map_L_ball	[ 0	locks=0 ]	(	""	)
+map_R_ball	[ 0	locks=0 ]	(	""	)
+prompt_L_clavicle	[ 0	locks=0 ]	(	[ prompt_L_clavicle	"details(\"MAPPED\", \"mapping.L_clavicle\")" ] 	)
+prompt_R_clavicle	[ 0	locks=0 ]	(	[ prompt_R_clavicle	"details(\"MAPPED\", \"mapping.R_clavicle\")" ] 	)
+prompt_L_elbow	[ 0	locks=0 ]	(	[ prompt_L_elbow	"details(\"MAPPED\", \"mapping.L_elbow\")" ] 	)
+prompt_R_elbow	[ 0	locks=0 ]	(	[ prompt_R_elbow	"details(\"MAPPED\", \"mapping.R_elbow\")" ] 	)
+prompt_L_knee	[ 0	locks=0 ]	(	[ prompt_L_knee	"details(\"MAPPED\", \"mapping.L_knee\")" ] 	)
+prompt_R_knee	[ 0	locks=0 ]	(	[ prompt_R_knee	"details(\"MAPPED\", \"mapping.R_knee\")" ] 	)
+prompt_L_ball	[ 0	locks=0 ]	(	[ prompt_L_ball	"details(\"MAPPED\", \"mapping.L_ball\")" ] 	)
+prompt_R_ball	[ 0	locks=0 ]	(	[ prompt_R_ball	"details(\"MAPPED\", \"mapping.R_ball\")" ] 	)
+folder5	[ 0	locks=0 ]	(	0	)
+dogeneratetpose	[ 0	locks=0 ]	(	"on"	)
+tposeattribute	[ 0	locks=0 ]	(	tpose	)
+restmethod	[ 0	locks=0 ]	(	attrib	)
+restposeattribute	[ 0	locks=0 ]	(	rest_transform	)
+restframe	[ 0	locks=0 ]	(	[ restframe	0 ] 	)
+folder0	[ 0	locks=0 ]	(	0	)
+dotposestretch	[ 0	locks=0 ]	(	"on"	)
+folder3	[ 0	locks=0 ]	(	0	)
+stretchneck	[ 0	locks=0 ]	(	1	)
+pullneck	[ 0	locks=0 ]	(	0	)
+stretchspine	[ 0	locks=0 ]	(	1	)
+pullspine	[ 0	locks=0 ]	(	0	)
+stretcharms	[ 0	locks=0 ]	(	1	)
+pullarms	[ 0	locks=0 ]	(	1	)
+stretchlegs	[ 0	locks=0 ]	(	1	)
+pulllegs	[ 0	locks=0 ]	(	1	)
+tposealignshoulders	[ 0	locks=0 ]	(	"on"	)
+tposehands	[ 0	locks=0 ]	(	"on"	)
+tposefeet	[ 0	locks=0 ]	(	"off"	)
+folder1	[ 0	locks=0 ]	(	0	)
+outputbipedattrib	[ 0	locks=0 ]	(	"on"	)
+outputbipedtagsattrib	[ 0	locks=0 ]	(	"on"	)
+outputbipedgroups	[ 0	locks=0 ]	(	"on"	)
+folder6	[ 0	locks=0 ]	(	0	)
+vieweroffset	[ 0	locks=0 ]	(	0	0	0	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/SOURCE_SETUP.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	},
+	"display_options":{
+		"type":"string",
+		"value":"{\"show_joints\": true, \"show_links\": true, \"solid_links\": false, \"show_axes\": true, \"show_scene_geo\": true}"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_ROOT.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_ROOT.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -14.5161 7.9818
+connectornextid 2
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+1 "output1"
+}
+inputsNamed3
+{
+0 	TARGET_SETUP 1 1 "input1"
+}
+inputs
+{
+0 	TARGET_SETUP 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_ROOT.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Setup documents a biped_root group but does not create it. Every joint is set, because the
+// target may already have a group with this name.
+#include <kinefx_hierarchy.h>
+
+int above_pelvis[] = getancestors(0, findattribval(0, \"point\", \"biped\", \"C_pelvis\"), -1);
+int root = len(above_pelvis) > 0 ? above_pelvis[-1] : -1;
+for (int pt = 0; pt < npoints(0); pt++)
+    setpointgroup(0, \"biped_root\", pt, pt == root);
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/TARGET_ROOT.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/FIND_LIMB_JOINTS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/FIND_LIMB_JOINTS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -10.5625 10.0902
+connectornextid 2
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+1 "output1"
+}
+inputsNamed3
+{
+0 	TARGET_ROOT 1 1 "input1"
+}
+inputs
+{
+0 	TARGET_ROOT 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/FIND_LIMB_JOINTS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Retarget bends a limb at every joint inside it, so an arm with twist joints between the
+// shoulder and the elbow would bow. This marks those joints, and whatever hangs from them.
+#include <kinefx_hierarchy.h>
+
+int marked[];
+foreach (string bone; {\"arm elbow\", \"elbow hand\", \"leg knee\", \"knee foot\"})
+{
+    foreach (string side; {\"L_\", \"R_\"})
+    {
+        string ends[] = split(bone);
+        int upper = findattribval(0, \"point\", \"biped\", side + ends[0]);
+        int lower = findattribval(0, \"point\", \"biped\", side + ends[1]);
+        if (upper < 0 || lower < 0 || find(getancestors(0, lower, -1), upper) < 0)
+            continue;
+
+        int child = lower;
+        for (int pt = getparent(0, lower); pt != upper; pt = getparent(0, pt))
+        {
+            append(marked, pt);
+            foreach (int branch; getchildren(0, pt))
+            {
+                if (branch == child)
+                    continue;
+                append(marked, branch);
+                append(marked, getdescendants(0, branch, -1));
+            }
+            child = pt;
+        }
+    }
+}
+
+// Every joint is set, because the target may already have a group with this name
+for (int pt = 0; pt < npoints(0); pt++)
+    setpointgroup(0, \"limb_joints\", pt, find(marked, pt) >= 0);
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/FIND_LIMB_JOINTS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/REMOVE_LIMB_JOINTS.init"
+Content-Type: text/plain
+
+type = kinefx::deletejoints
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/REMOVE_LIMB_JOINTS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -10.5625 8.9607
+connectornextid 2
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+1 "output1"
+}
+inputsNamed3
+{
+0 	FIND_LIMB_JOINTS 1 1 "input1"
+}
+inputs
+{
+0 	FIND_LIMB_JOINTS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/REMOVE_LIMB_JOINTS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+group	[ 0	locks=0 ]	(	limb_joints	)
+negate	[ 0	locks=0 ]	(	"dele"	)
+delete	[ 0	locks=0 ]	(	"on"	)
+children	[ 0	locks=0 ]	(	"off"	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/REMOVE_LIMB_JOINTS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	},
+	"display_options":{
+		"type":"string",
+		"value":"{\"show_joints\": 1, \"show_links\": 1, \"solid_links\": 1, \"show_axes\": 1, \"show_scene_geo\": 1}"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RETARGET.init"
+Content-Type: text/plain
+
+type = kinefx::biped_retarget
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RETARGET.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -7.98575 7.53
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	REMOVE_LIMB_JOINTS 1 1 "input1"
+1 	SOURCE_SETUP 1 1 "input2"
+}
+inputs
+{
+0 	REMOVE_LIMB_JOINTS 0 1
+1 	SOURCE_SETUP 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RETARGET.chn"
+Content-Type: text/plain
+
+{
+    channel stride_blend {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../stride_blend\") }
+    }
+    channel reach_l_hand {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../reach_hands\") }
+    }
+    channel reach_r_hand {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../reach_hands\") }
+    }
+    channel reach_l_foot {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../reach_feet\") }
+    }
+    channel reach_r_foot {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../reach_feet\") }
+    }
+    channel doblendroot {
+      lefttype = extend
+      righttype = extend
+      default = 1
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../move_root\") }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RETARGET.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+tposeattribute	[ 0	locks=0 ]	(	tpose	)
+copyclipinfo	[ 0	locks=0 ]	(	"on"	)
+folder9	[ 0	locks=0 ]	(	0	)
+tgt_ballasfoot	[ 0	locks=0 ]	(	"off"	)
+src_ballasfoot	[ 0	locks=0 ]	(	"off"	)
+folder7	[ 0	locks=0 ]	(	0	)
+guideshow	[ 0	locks=0 ]	(	"off"	)
+guideoffset	[ 0	locks=0 ]	(	0	0	0	)
+guidecolor	[ 0	locks=0 ]	(	1	1	1	)
+folder3	[ 0	locks=0 ]	(	0	)
+bboxmatch	[ 0	locks=0 ]	(	"on"	)
+groupmatchsize	[ 0	locks=0 ]	(	"biped_leg biped_arm"	)
+matchscale	[ 0	locks=0 ]	(	1	)
+transformations	[ 0	locks=0 ]	(	0	)
+folder5	[ 0	locks=0 ]	(	0	)
+scalebp_neck	[ 0	locks=0 ]	(	0	)
+scalebp_spine	[ 0	locks=0 ]	(	0	)
+scalebp_l_arm	[ 0	locks=0 ]	(	0	)
+scalebp_r_arm	[ 0	locks=0 ]	(	0	)
+scalebp_l_leg	[ 0	locks=0 ]	(	0	)
+scalebp_r_leg	[ 0	locks=0 ]	(	0	)
+folder1	[ 0	locks=0 ]	(	0	)
+reach_head	[ 0	locks=0 ]	(	0	)
+reach_spine	[ 0	locks=0 ]	(	0	)
+reach_pelvis	[ 0	locks=0 ]	(	0	)
+reach_l_hand	[ 0	locks=0 ]	(	[ reach_l_hand	0 ] 	)
+reach_r_hand	[ 0	locks=0 ]	(	[ reach_r_hand	0 ] 	)
+reach_l_foot	[ 0	locks=0 ]	(	[ reach_l_foot	0 ] 	)
+reach_r_foot	[ 0	locks=0 ]	(	[ reach_r_foot	0 ] 	)
+folder0	[ 0	locks=0 ]	(	0	)
+weight_head	[ 0	locks=0 ]	(	1	)
+weight_spine	[ 0	locks=0 ]	(	4	)
+weight_pelvis	[ 0	locks=0 ]	(	1	)
+weight_l_hand	[ 0	locks=0 ]	(	1	)
+weight_r_hand	[ 0	locks=0 ]	(	1	)
+weight_l_foot	[ 0	locks=0 ]	(	4	)
+weight_r_foot	[ 0	locks=0 ]	(	4	)
+sepparm	[ 0	locks=0 ]	(	)
+weight_l_ball	[ 0	locks=0 ]	(	1	)
+weight_r_ball	[ 0	locks=0 ]	(	1	)
+folder10	[ 0	locks=0 ]	(	0	)
+doextralimbsolve	[ 0	locks=0 ]	(	"on"	)
+doextrafbiksolve	[ 0	locks=0 ]	(	"on"	)
+fbiksolvers	[ 0	locks=0 ]	(	1	)
+folder8	[ 0	locks=0 ]	(	0	)
+stride_blend	[ 0	locks=0 ]	(	[ stride_blend	0 ] 	)
+stride_blendvertical	[ 0	locks=0 ]	(	0	)
+folder2	[ 0	locks=0 ]	(	0	)
+blend_fingers	[ 0	locks=0 ]	(	1	)
+folder4	[ 0	locks=0 ]	(	1	)
+doblendroot	[ 0	locks=0 ]	(	[ doblendroot	1 ] 	)
+folder11	[ 0	locks=0 ]	(	0	)
+blend_root_group	[ 0	locks=0 ]	(	biped_root	)
+blend_root_source_group	[ 0	locks=0 ]	(	biped_pelvis	)
+blend_root_height	[ 0	locks=0 ]	(	0	)
+blend_root_clamp_to_floor	[ 0	locks=0 ]	(	"on"	)
+blend_root_rotation	[ 0	locks=0 ]	(	1	)
+folder6	[ 0	locks=0 ]	(	0	)
+viewershowdeformnode	[ 0	locks=0 ]	(	"on"	)
+viewerdeformnode	[ 0	locks=0 ]	(	""	)
+viewerenableworldtpose	[ 0	locks=0 ]	(	"off"	)
+viewerenablefollowtpose	[ 0	locks=0 ]	(	"on"	)
+viewerenablepostpose	[ 0	locks=0 ]	(	"on"	)
+viewerenablelines	[ 0	locks=0 ]	(	"off"	)
+viewerrigposeoffset	[ 0	locks=0 ]	(	0	0	0	)
+solver1	[ 0	locks=0 ]	(	"solvephysfbik"	)
+iterations1	[ 0	locks=0 ]	(	50	)
+damping1	[ 0	locks=0 ]	(	1	)
+tolerance1	[ 0	locks=0 ]	(	0.01	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RETARGET.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	},
+	"display_options":{
+		"type":"string",
+		"value":"{\"show_joints\": true, \"show_links\": false, \"solid_links\": true, \"show_axes\": false, \"show_scene_geo\": true}"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RESTORE_LIMB_JOINTS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RESTORE_LIMB_JOINTS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -11.2509 6.5511
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	TARGET_ROOT 1 1 "input1"
+1 	RETARGET 2 1 "input2"
+}
+inputs
+{
+0 	TARGET_ROOT 0 1
+1 	RETARGET 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RESTORE_LIMB_JOINTS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Puts back the joints removed for Biped Retarget, at their rest offset from their parent.
+#include <kinefx_hierarchy.h>
+
+// Biped Retarget passes on the source's animation range and rate
+if (hasdetailattrib(1, \"clipinfo\"))
+{
+    dict clipinfo = detail(1, \"clipinfo\");
+    setdetailattrib(0, \"clipinfo\", clipinfo);
+}
+
+matrix worlds[];
+for (int root = 0; root < npoints(0); root++)
+{
+    if (getparent(0, root) >= 0)
+        continue;
+    int joints[] = getdescendants(0, root, -1);
+    insert(joints, 0, root);
+    foreach (int pt; joints)
+    {
+        int posed = findattribval(1, \"point\", \"name\", string(point(0, \"name\", pt)));
+        if (posed >= 0)
+        {
+            matrix3 axes = point(1, \"transform\", posed);
+            worlds[pt] = set(axes);
+            translate(worlds[pt], vector(point(1, \"P\", posed)));
+        }
+        else
+        {
+            int parent = getparent(0, pt);
+            matrix rest = point(0, \"rest_transform\", pt);
+            matrix parent_rest = point(0, \"rest_transform\", parent);
+            worlds[pt] = rest * invert(parent_rest) * worlds[parent];
+        }
+        setpointattrib(0, \"P\", pt, cracktransform(0, 0, 0, {0, 0, 0}, worlds[pt]));
+        setpointattrib(0, \"transform\", pt, matrix3(worlds[pt]));
+    }
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/RESTORE_LIMB_JOINTS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -6.43555 5.1204
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	RESTORE_LIMB_JOINTS 2 1 "input1"
+1 	SOURCE_SETUP 1 1 "input2"
+}
+inputs
+{
+0 	RESTORE_LIMB_JOINTS 0 1
+1 	SOURCE_SETUP 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Retarget points the neck the way the source's points, which tilts the head when the two
+// necks lean differently at rest, and it folds a neck that has joints between the neck and the
+// head. This turns the neck and head as far from rest as the source's, spread evenly between them.
+#include <kinefx_hierarchy.h>
+
+int joint(const int geo; const string key)
+{
+    return findattribval(geo, \"point\", \"biped\", key);
+}
+
+vector rest_position(const int geo, pt)
+{
+    matrix rest = point(geo, \"rest_transform\", pt);
+    return cracktransform(0, 0, 0, {0, 0, 0}, rest);
+}
+
+matrix3 rest_axes(const int geo, pt)
+{
+    matrix rest = point(geo, \"rest_transform\", pt);
+    return matrix3(rest);
+}
+
+matrix3 turn_from_rest(const int geo, pt)
+{
+    matrix3 posed = point(geo, \"transform\", pt);
+    return transpose(polardecomp(rest_axes(geo, pt))) * polardecomp(posed);
+}
+
+// The way the skeleton faces at rest
+matrix3 body_frame(const int geo)
+{
+    vector across = rest_position(geo, joint(geo, \"L_leg\")) - rest_position(geo, joint(geo, \"R_leg\"));
+    across = normalize(set(across.x, 0, across.z));
+    return set(across, {0, 1, 0}, cross(across, {0, 1, 0}));
+}
+
+int neck = joint(0, \"C_neck\"), head = joint(0, \"C_head\");
+int source_neck = joint(1, \"C_neck\"), source_head = joint(1, \"C_head\");
+if (min(array(neck, head, source_neck, source_head)) < 0 || find(getancestors(0, head, -1), neck) < 0)
+    return;
+
+int chain[] = {};
+for (int pt = head; pt != neck; pt = getparent(0, pt))
+    insert(chain, 0, pt);
+
+matrix3 to_source = transpose(body_frame(0)) * body_frame(1);
+vector4 neck_turn = quaternion(turn_from_rest(1, source_neck));
+vector4 head_turn = quaternion(turn_from_rest(1, source_head));
+
+matrix3 turns[];
+vector positions[];
+turns[neck] = to_source * qconvert(neck_turn);
+positions[neck] = point(0, \"P\", neck);
+setpointattrib(0, \"transform\", neck, rest_axes(0, neck) * turns[neck]);
+
+foreach (int pt; getdescendants(0, neck, -1))
+{
+    int parent = getparent(0, pt);
+    int step = find(chain, pt) + 1;
+    turns[pt] = step > 0
+        ? to_source * qconvert(slerp(neck_turn, head_turn, float(step) / len(chain)))
+        : turns[parent];
+    positions[pt] = positions[parent]
+        + (rest_position(0, pt) - rest_position(0, parent)) * turns[parent];
+    setpointattrib(0, \"P\", pt, positions[pt]);
+    setpointattrib(0, \"transform\", pt, rest_axes(0, pt) * turns[pt]);
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position 0.63905 4.6686
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	MATCH_HEAD 2 1 "input1"
+1 	SOURCE_SETUP 1 1 "input2"
+}
+inputs
+{
+0 	MATCH_HEAD 0 1
+1 	SOURCE_SETUP 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Retarget leaves metacarpals behind the hand, and transfers finger motion as a change from
+// the rest pose, so hands that rest differently end up posed differently. This points each palm and
+// finger bone the way the source's points.
+#include <kinefx_hierarchy.h>
+
+int joint(const int geo; const string key)
+{
+    return key == \"\" ? -1 : findattribval(geo, \"point\", \"biped\", key);
+}
+
+vector rest_position(const int geo, pt)
+{
+    matrix rest = point(geo, \"rest_transform\", pt);
+    return cracktransform(0, 0, 0, {0, 0, 0}, rest);
+}
+
+matrix3 rest_axes(const int geo, pt)
+{
+    matrix rest = point(geo, \"rest_transform\", pt);
+    return matrix3(rest);
+}
+
+matrix3 turn_from_rest(const int geo, pt)
+{
+    matrix3 posed = point(geo, \"transform\", pt);
+    return transpose(polardecomp(rest_axes(geo, pt))) * polardecomp(posed);
+}
+
+int palm_frame(const int geo; const string side; export matrix3 frame)
+{
+    int hand = joint(geo, side + \"_hand\"), index = joint(geo, side + \"_index\");
+    int middle = joint(geo, side + \"_middle\"), pinky = joint(geo, side + \"_pinky\");
+    if (min(array(hand, index, middle, pinky)) < 0)
+        return 0;
+    vector along = normalize(rest_position(geo, middle) - rest_position(geo, hand));
+    vector across = normalize(rest_position(geo, index) - rest_position(geo, pinky));
+    vector normal = cross(along, across);
+    if (length(normal) < 0.1)
+        return 0;
+    normal = normalize(normal);
+    frame = set(along, normal, cross(along, normal));
+    return 1;
+}
+
+// Counts the joints on the longest path below a joint.
+int levels_below(const int geo, pt)
+{
+    int deepest = 0;
+    foreach (int joint; getdescendants(geo, pt, -1))
+    {
+        int level = 0;
+        for (int above = joint; above != pt; above = getparent(geo, above))
+            level++;
+        deepest = max(deepest, level);
+    }
+    return deepest;
+}
+
+// Tells index_02_l, but not index_01_corrective_l, as the joint after index_01_l.
+int is_numbered_after(const int geo, child, pt)
+{
+    string name = point(geo, \"name\", pt), child_name = point(geo, \"name\", child);
+    return opdigits(child_name) == opdigits(name) + 1
+        && re_replace(\"[0-9]+\", \"#\", child_name) == re_replace(\"[0-9]+\", \"#\", name);
+}
+
+// Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every
+// joint below the first one, so its numbers also count corrective joints. This follows the joint
+// names, or without numbered names the child with the most joints below it. What hangs from the
+// third joint may be a corrective joint, so it is only taken as the tip when it lies more than half
+// as far ahead as the last bone is long.
+function int[] finger_joints(const int geo; const string key)
+{
+    int joints[] = {-1, -1, -1, -1};
+    int pt = joint(geo, key);
+    for (int i = 0; i < 4 && pt >= 0; i++)
+    {
+        joints[i] = pt;
+        vector bone = rest_position(geo, pt) - rest_position(geo, getparent(geo, pt));
+        int next = -1;
+        float best = i < 2 ? -2 : 0.5;
+        foreach (int child; getchildren(geo, pt))
+        {
+            vector offset = rest_position(geo, child) - rest_position(geo, pt);
+            float score = i < 2
+                ? levels_below(geo, child) + dot(normalize(bone), normalize(offset))
+                : dot(bone, offset) / length2(bone);
+            if (is_numbered_after(geo, child, pt))
+                score = 1e9;
+            if (score > best)
+            {
+                next = child;
+                best = score;
+            }
+        }
+        pt = next;
+    }
+    return joints;
+}
+
+foreach (string side; {\"L\", \"R\"})
+{
+    matrix3 target_palm, source_palm;
+    if (!palm_frame(0, side, target_palm) || !palm_frame(1, side, source_palm))
+        continue;
+
+    // Four entries for each finger
+    int targets[], sources[];
+    foreach (string finger; {\"_thumb\", \"_index\", \"_middle\", \"_ring\", \"_pinky\"})
+    {
+        append(targets, finger_joints(0, side + finger));
+        append(sources, finger_joints(1, side + finger));
+    }
+
+    int hand = joint(0, side + \"_hand\");
+    matrix3 to_target = transpose(source_palm) * target_palm;
+    matrix3 source_hand_turn = turn_from_rest(1, joint(1, side + \"_hand\"));
+
+    matrix3 turns[], straighten[];
+    vector positions[];
+    turns[hand] = transpose(to_target) * source_hand_turn;
+    straighten[hand] = ident();
+    positions[hand] = point(0, \"P\", hand);
+    setpointattrib(0, \"transform\", hand, rest_axes(0, hand) * turns[hand]);
+
+    foreach (int pt; getdescendants(0, hand, -1))
+    {
+        int parent = getparent(0, pt);
+        turns[pt] = turns[parent];
+        straighten[pt] = straighten[parent];
+
+        int pair = find(targets, pt);
+        int is_tip = pair % 4 == 3;
+        if (pair >= 0 && !is_tip && sources[pair] >= 0)
+        {
+            int source = sources[pair];
+            int target_next = targets[pair + 1], source_next = sources[pair + 1];
+            if (target_next >= 0 && source_next >= 0)
+            {
+                vector target_bone = rest_position(0, target_next) - rest_position(0, pt);
+                vector source_bone = rest_position(1, source_next) - rest_position(1, source);
+                straighten[pt] = dihedral(normalize(target_bone), normalize(source_bone * to_target));
+            }
+            matrix3 curl = turn_from_rest(1, source) * transpose(source_hand_turn);
+            turns[pt] = straighten[pt] * transpose(to_target) * curl * to_target * turns[hand];
+        }
+
+        positions[pt] = positions[parent]
+            + (rest_position(0, pt) - rest_position(0, parent)) * turns[parent];
+        setpointattrib(0, \"P\", pt, positions[pt]);
+        setpointattrib(0, \"transform\", pt, rest_axes(0, pt) * turns[pt]);
+    }
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_MATCH_HANDS.init"
+Content-Type: text/plain
+
+type = switch
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_MATCH_HANDS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -2.89825 3.6897
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	MATCH_HEAD 2 1 "input1"
+1 	MATCH_HANDS 2 1 "input2"
+}
+inputs
+{
+0 	MATCH_HEAD 0 1
+1 	MATCH_HANDS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 1 0.7 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_MATCH_HANDS.chn"
+Content-Type: text/plain
+
+{
+    channel input {
+      lefttype = extend
+      righttype = extend
+      flags = 0
+      segment { options = {	 untie  iv ov is os ia oa }
+
+	 length = 0 expr = ch(\"../match_hands\") }
+    }
+  }
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_MATCH_HANDS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+input	[ 0	locks=0 ]	(	[ input	0 ] 	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/USE_MATCH_HANDS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/UPDATE_LOCAL.init"
+Content-Type: text/plain
+
+type = kinefx::computetransform
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/UPDATE_LOCAL.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position -2.89825 2.5602
+connectornextid 2
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+1 "output1"
+}
+inputsNamed3
+{
+0 	USE_MATCH_HANDS 2 1 "input1"
+}
+inputs
+{
+0 	USE_MATCH_HANDS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/UPDATE_LOCAL.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+mode	[ 0	locks=0 ]	(	"local"	)
+constrainedgroup	[ 0	locks=0 ]	(	""	)
+outputattributes_folder	[ 0	locks=0 ]	(	0	)
+outputlocaltransform	[ 0	locks=0 ]	(	"off"	)
+outputeffectivelocaltransform	[ 0	locks=0 ]	(	"on"	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/UPDATE_LOCAL.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/output0.init"
+Content-Type: text/plain
+
+type = output
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/output0.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position 0 5.55112e-17
+connectornextid 1
+flags =  lock off model off template off footprint off xray off bypass off display on render on highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+}
+inputsNamed3
+{
+0 	BACK_TO_UNITS 2 1 "input1"
+}
+inputs
+{
+0 	BACK_TO_UNITS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/output0.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+outputidx	[ 0	locks=0 ]	(	0	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/output0.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":"___EXTERNAL___"
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/BACK_TO_UNITS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/BACK_TO_UNITS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position 0 1.1295
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	UPDATE_LOCAL 1 1 "input1"
+1 	TARGET_UNITS 2 1 "input2"
+}
+inputs
+{
+0 	UPDATE_LOCAL 0 1
+1 	TARGET_UNITS 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/BACK_TO_UNITS.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"point"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"float to_meters = detail(1, \"to_meters\");
+float scale = 1 / to_meters;
+@P *= scale;
+foreach (string name; {\"localtransform\", \"rest_transform\", \"tpose\", \"__effectivelocaltransform\"})
+{
+    if (!haspointattrib(0, name))
+        continue;
+    matrix m = point(0, name, @ptnum);
+    m.wx *= scale;
+    m.wy *= scale;
+    m.wz *= scale;
+    setpointattrib(0, name, @ptnum, m);
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/BACK_TO_UNITS.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot.order"
+Content-Type: text/plain
+
+20
+TARGET_REST
+SOURCE_REST
+USE_REST_INPUT
+TARGET_UNITS
+TARGET_IN_METERS
+SOURCE_UNITS
+SOURCE_IN_METERS
+TARGET_SETUP
+SOURCE_SETUP
+TARGET_ROOT
+FIND_LIMB_JOINTS
+REMOVE_LIMB_JOINTS
+RETARGET
+RESTORE_LIMB_JOINTS
+MATCH_HEAD
+MATCH_HANDS
+USE_MATCH_HANDS
+UPDATE_LOCAL
+output0
+BACK_TO_UNITS
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot.net"
+Content-Type: text/plain
+
+1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY--

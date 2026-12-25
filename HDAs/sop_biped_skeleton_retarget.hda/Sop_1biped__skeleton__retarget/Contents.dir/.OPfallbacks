@@ -1,0 +1,10 @@
+Sop/attribwrangle D:/Programs/Side Effects Software/Houdini 22.0.508/houdini/otls/OPlibSop.hda
+Sop/attribwrangle otls/OPlibSop.hda
+kinefx::Sop/biped_retarget D:/Programs/Side Effects Software/Houdini 22.0.508/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/biped_retarget otls/OPlibKineFX.hda
+kinefx::Sop/biped_setup D:/Programs/Side Effects Software/Houdini 22.0.508/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/biped_setup otls/OPlibKineFX.hda
+kinefx::Sop/deletejoints D:/Programs/Side Effects Software/Houdini 22.0.508/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/deletejoints otls/OPlibKineFX.hda
+kinefx::Sop/rigstashpose D:/Programs/Side Effects Software/Houdini 22.0.508/packages/kinefx/otls/OPlibKineFX.hda
+kinefx::Sop/rigstashpose otls/OPlibKineFX.hda

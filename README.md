@@ -53,6 +53,45 @@ Deforms geometry using a matrix derived from reference geometry.
 > Input 2: Rest geometry  
 > Input 3: Deformer geometry
 
+### sop_biped_skeleton_retarget (SOP: Biped Skeleton Retarget)
+
+Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Advanced Skeleton joints, in any direction. Rest skeletons may be in a T-pose or an A-pose, and in units that differ by powers of ten, such as centimeters and meters. Scale a skeleton in other units, such as inches, before this node. Requires Houdini 22.0.508 or later.
+
+> Input 1: Target rest skeleton  
+> Input 2: Source animation  
+> Input 3: Source rest skeleton (optional when the animation already has a `rest_transform` point attribute)  
+> Output: The target skeleton following the source motion
+
+For an FBX character, connect the Capture Pose output of FBX Character Import to input 1. That output leaves out joints without skin weights, which cuts off the joints below them, so the skin tears on rigs such as Advanced Skeleton's. For those, connect the Animated Pose output on a frame in the rest pose.
+
+For a [kimodo-houdini-bridge](https://github.com/chordee/kimodo-houdini-bridge) motion, connect the Animated Pose output to input 2 and the T-Pose output to input 3.
+
+For video motion capture from [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap), export a BVH with the Generic / Blender profile and read it with two Mocap Import nodes, both with File Type set to BioVision. Connect the one with Output set to Animation to input 2, and the one with Output set to Rest Pose to input 3. Auto recognizes both its SOMA skeleton (GEM-X, or FlowHMR with the SOMA-X body) and its 52-joint skeleton (the SMPL-based models).
+
+To use an FBX instead, turn on RGB MoCap's FBX Compatibility (Maya) export option, because Houdini reports its default FBX as corrupted. An FBX needs only one FBX Animation Import node in input 2, because that node stores the rest pose in `rest_transform`.
+
+* Target/Source Mapping: How the joints are recognized. Auto picks the matching preset; File reads a mapping exported from Biped Setup.
+* Stride Blend: 0 scales the stride to the target's size, 1 lands the feet where the source's feet land.
+* Reach Hands/Feet: How far the hands and feet reach for the source's positions.
+* Match Hands: Points the palms and finger bones the way the source's point.
+* Move Root Joint: Moves a root joint above the pelvis, such as Unreal's `root`, along the floor.
+
+Twist and corrective joints follow their parent and are not driven, and Advanced Skeleton receives motion on its joints, not its controls.
+
+The SOMA77, GNM Body, and Advanced Skeleton presets are in `biped_templates/`, which Houdini finds through `HOUDINI_PATH`. Load the collection with a package file, such as `houdini22.0/packages/houdini-hda-collection.json`:
+
+```json
+{
+    "env": [
+        {"HDA_COLLECTION": "D:/path/to/houdini-hda-collection"},
+        {"HOUDINI_OTLSCAN_PATH": {"value": "$HDA_COLLECTION/HDAs", "method": "append"}}
+    ],
+    "hpath": "$HDA_COLLECTION"
+}
+```
+
+The presets also work in Houdini's own Biped Setup node. To check every direction, run `hython tests/verify_biped_skeleton_retarget.py` with the package loaded.
+
 ### sop_check_sequence_files_status (SOP: Check Sequence Files Status)
 
 Visualizes sequence file status using Houdini point data — showing file size and modification time.
