@@ -6,7 +6,7 @@
 
 == Overview ==
 
-BBox Proxy Create adds a bounding box beside each selected primitive, named after it with `_proxy` at the end. The box gets the `proxy` purpose and the primitive gets the `render` purpose. This is useful for providing lightweight stand-ins during layout or look-dev without modifying the render geometry.
+BBox Proxy Create adds a bounding box beside each selected primitive, named after it with `_proxy` at the end. The box gets the `proxy` purpose and the primitive gets the `render` purpose. This is useful for providing lightweight stand-ins during layout or look-dev without modifying the render geometry. If something already exists at the box's path, the node reports an error.
 
 @parameters
 

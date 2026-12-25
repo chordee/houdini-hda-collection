@@ -345,6 +345,10 @@ lengthhint	[ 0	locks=0	autoscope=0 ]	(	"auto"	)
 lengthattrib	[ 0	locks=0	autoscope=0 ]	(	""	)
 folder0	[ 0	locks=0	autoscope=0 ]	(	0	0	)
 snippet	[ 0	locks=0	autoscope=0 ]	(	"string proxy_path = s@primpath + '_proxy';
+if (usd_isprim(0, proxy_path)) {
+    error('%s already exists', proxy_path);
+    return;
+}
 string original_purpose = chs('original_purpose');
 usd_addprim(0, proxy_path, 'Cube');
 vector cen = usd_getbbox_center(0, s@primpath, original_purpose);
