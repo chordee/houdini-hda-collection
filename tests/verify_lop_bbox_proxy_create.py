@@ -57,9 +57,9 @@ def bounds(stage, path):
 
 
 def box_problem(node, before, names):
+    stage = node.stage()
     if node.errors():
         return " ".join(node.errors())
-    stage = node.stage()
     boxes = {str(p.GetPath()) for p in stage.Traverse() if p.GetName().endswith("_proxy")}
     if boxes != {f"/world/{name}_proxy" for name in names}:
         return f"the boxes are {sorted(boxes)}"

@@ -150,7 +150,8 @@ class Biped:
         return bare
 
     def with_fingertip_helpers(self):
-        """Hangs corrective joints from the last finger joints, placed like MetaHuman's."""
+        """Hangs corrective joints from the last finger joints, placed like MetaHuman's. One of
+        them has a name that starts like a fingertip's."""
         helped = copy.deepcopy(self)
         for side in "LR":
             across = self.place(f"{side}Pinky0") - self.place(f"{side}Index0")
@@ -159,7 +160,7 @@ class Biped:
                 last, place = self.key[f"{side}{finger}2"], self.place(f"{side}{finger}2")
                 bone = place - self.place(f"{side}{finger}1")
                 beside = np.linalg.norm(bone) * across
-                half, bulge = f"{side}{finger}_half", f"{side}{finger}_bulge"
+                half, bulge = f"{side}{finger}_half", f"{side}{finger}_tip_bulge"
                 helped.add(half, last, place + 0.01 * beside)
                 helped.add(half + "_side", half, place + 0.3 * beside)
                 helped.add(bulge, last, place + 0.4 * bone + 0.4 * beside)

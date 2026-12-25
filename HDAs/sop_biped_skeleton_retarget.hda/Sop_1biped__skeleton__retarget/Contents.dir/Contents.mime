@@ -2486,7 +2486,7 @@ int is_numbered_after(const int geo, child, pt)
 int is_named_tip(const int geo, pt)
 {
     string name = point(geo, \"name\", pt);
-    return re_match(\".*(End|Tip|_end|_tip)(_[A-Za-z]+)?\", name);
+    return re_match(\".*(End|Tip|_end|_tip)(_([LlRr]|[Ll]eft|[Rr]ight))?\", name);
 }
 
 // Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every
