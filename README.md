@@ -2,6 +2,20 @@
 
 Houdini Digital Assets Collection
 
+## Installation
+
+Clone the repository, then save a package file in your Houdini preferences folder, such as `houdini22.0/packages/houdini-hda-collection.json`. Set `HDA_COLLECTION` to where you cloned it, and restart Houdini:
+
+```json
+{
+    "env": [
+        {"HDA_COLLECTION": "D:/path/to/houdini-hda-collection"},
+        {"HOUDINI_OTLSCAN_PATH": {"value": "$HDA_COLLECTION/HDAs", "method": "append"}}
+    ],
+    "hpath": "$HDA_COLLECTION"
+}
+```
+
 ---
 
 ## SOP Nodes
@@ -47,20 +61,28 @@ The line needs to bend somewhere. A perfectly straight polyline has no interior 
 
 ### matrix_deformer (SOP: Matrix Deformer)
 
-Deforms geometry using a matrix derived from reference geometry.
+Carries geometry along with a deforming surface. Each point keeps its offset from the closest spot on the rest surface and turns with that spot.
+
+![matrix deformer example](docs/images/matrix_deformer.png)
 
 > Input 1: Geometry to deform  
 > Input 2: Rest geometry  
-> Input 3: Deformer geometry
+> Input 3: Deformer geometry, with the same topology as the rest geometry
 
 ### sop_biped_skeleton_retarget (SOP: Biped Skeleton Retarget)
 
 Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Advanced Skeleton joints, in any direction. Rest skeletons may be in a T-pose or an A-pose, and in units that differ by powers of ten, such as centimeters and meters. Scale a skeleton in other units, such as inches, before this node. Requires Houdini 22.0.508 or later.
 
+![biped skeleton retarget example](docs/images/biped_skeleton_retarget.png)
+
+A SOMA77 motion (left) on GNM Body joints (middle) and on Houdini's Electra test character (right).
+
 > Input 1: Target rest skeleton  
 > Input 2: Source animation  
 > Input 3: Source rest skeleton (optional when the animation already has a `rest_transform` point attribute)  
 > Output: The target skeleton following the source motion
+
+![biped skeleton retarget node](docs/images/biped_skeleton_retarget_node.png)
 
 For an FBX character, connect the Capture Pose output of FBX Character Import to input 1. That output leaves out joints without skin weights, which cuts off the joints below them, so the skin tears on rigs such as Advanced Skeleton's. For those, connect the Animated Pose output on a frame in the rest pose.
 
@@ -78,25 +100,15 @@ To use an FBX instead, turn on RGB MoCap's FBX Compatibility (Maya) export optio
 
 Twist and corrective joints follow their parent and are not driven, and Advanced Skeleton receives motion on its joints, not its controls.
 
-The SOMA77, GNM Body, and Advanced Skeleton presets are in `biped_templates/`, which Houdini finds through `HOUDINI_PATH`. Load the collection with a package file, such as `houdini22.0/packages/houdini-hda-collection.json`:
-
-```json
-{
-    "env": [
-        {"HDA_COLLECTION": "D:/path/to/houdini-hda-collection"},
-        {"HOUDINI_OTLSCAN_PATH": {"value": "$HDA_COLLECTION/HDAs", "method": "append"}}
-    ],
-    "hpath": "$HDA_COLLECTION"
-}
-```
-
-The presets also work in Houdini's own Biped Setup node. To check every direction, run `hython tests/verify_biped_skeleton_retarget.py` with the package loaded.
+The SOMA77, GNM Body, and Advanced Skeleton presets are in `biped_templates/`, which Houdini finds when the collection is loaded with the [package file](#installation). They also work in Houdini's own Biped Setup node. To check every direction, run `hython tests/verify_biped_skeleton_retarget.py` with the package loaded.
 
 ### sop_check_sequence_files_status (SOP: Check Sequence Files Status)
 
 Visualizes sequence file status using Houdini point data — showing file size and modification time.
 
-Non-existent files appear in red and are added to the `non_exist` point group. Point attributes include: `size`, `mod_time`, `frame`, `file_path`, `exists`. Point groups: `size`, `time`.
+![check sequence files status example](docs/images/check_sequence_files_status.png)
+
+Non-existent files appear in red and are added to the `non_exist` point group. Point attributes include: `size` (in MB), `mod_time` (minutes since the file was modified), `frame`, `file_path`, `exists`. Point groups: `size`, `time`.
 
 * Files: Sequence files to visualize.
 * Start/End: Frame range.
@@ -113,10 +125,16 @@ Fetches point data from a USD PointInstancer primitive into SOP geometry.
 
 ### sop_smooth_polyline (SOP: Smooth Polyline)
 
-Smooths polyline curves.
+Rounds off a polyline by adding points on a Bézier curve between each pair of neighboring points. The original points stay where they are.
 
-* Bias: Smoothing bias (0–1).
-* Step: Number of smoothing iterations.
+![smooth polyline example](docs/images/smooth_polyline.png)
+
+> Input: One polyline with a `tangentu` point attribute
+
+Add `tangentu` with a PolyFrame node, whose default settings create it. The tangents from Resample point the other way and put loops at the corners.
+
+* Bias: Length of the curve handles relative to the distance between the two points. At 0 the line stays straight.
+* Step: Number of segments each original segment is divided into.
 
 ### sop_USD_Stitch_Export (SOP: Usd Stitch Export)
 
@@ -135,6 +153,8 @@ Exports the incoming SOP geometry to a per-frame USD sequence and stitches it in
 
 Procedurally generates lightning bolt geometry from a polyline.
 
+![thunder builder example](docs/images/thunder_builder.png)
+
 > Input 1: Rest line  
 > Input 2: Animated line to match (optional)
 
@@ -148,9 +168,15 @@ Procedurally generates lightning bolt geometry from a polyline.
 
 ### vector_intersect (SOP: Vector Intersect)
 
-Finds intersection points between vectors.
+Finds the point where two lines cross. The lines count as infinitely long, so the point can lie beyond their ends.
 
-* Tolerance: Intersection tolerance distance.
+![vector intersect example](docs/images/vector_intersect.png)
+
+> Input 1: First line, one polyline with two points  
+> Input 2: Second line, one polyline with two points  
+> Output: The crossing point, or nothing when the lines miss each other
+
+* Tolerance: Raise it when the lines pass close to each other without touching.
 
 ---
 
@@ -158,10 +184,10 @@ Finds intersection points between vectors.
 
 ### lop_bbox_proxy_create (LOP: BBox Proxy Create)
 
-Creates a bounding box proxy for specified primitives, replacing a given purpose (Default / Render / Proxy).
+Creates a bounding box with the proxy purpose for specified primitives, and gives the primitives themselves the render purpose.
 
 * Primitives: USD primitives to create proxy for.
-* Original Purpose: The purpose to replace (Default / Render / Proxy).
+* Original Purpose: Purpose of the geometry the box is measured from (Default / Render / Proxy).
 
 ### lop_bind_materials_by_collection_name (LOP: Bind Materials By Collection Name)
 
@@ -295,6 +321,13 @@ A CVEX lens shader that applies a fisheye distortion for Mantra rendering.
 * FOV: Field of view in degrees (default: 180).
 * Mask: Enable/disable masking outside the circular frame.
 
+### cylindrical_ortho (VOP: Cylindrical Ortho)
+
+A CVEX lens shader that renders a cylindrical orthographic projection in Mantra. The width of the image wraps around the camera, and its height covers a fixed distance in the scene instead of an angle.
+
+* fov_h: Horizontal field of view in degrees.
+* height: Height of the image in scene units.
+
 ### Mandelbrot3D (VOP)
 
 [Entagma - VEX in Houdini: Mandelbrot and Mandelbulb](https://vimeo.com/176911687)
@@ -306,6 +339,12 @@ A CVEX lens shader that applies a fisheye distortion for Mantra rendering.
 ### vop_mtlx_fake_window (VOP: MaterialX Fake Window)
 
 Fakes an interior seen through a window using five directional maps and no geometry, for Solaris and Karma. Walks the incident ray into a virtual box behind the surface and samples whichever wall it reaches.
+
+|![fake window from the front](docs/images/mtlx_fake_window.png)|![fake window from an angle](docs/images/mtlx_fake_window_angled.png)|
+|:---:|:---:|
+|From the front|From an angle|
+
+Both pictures show a single flat square with labels in place of room textures.
 
 Place it in a Material Library or MaterialX Builder and connect its output to the base colour or emission of an mtlxstandard_surface. The surface needs usable UVs, since the room is laid out in UV space.
 
