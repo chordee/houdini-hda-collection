@@ -102,15 +102,17 @@ class Biped:
         return self.rest[self.names.index(self.key[key])]
 
     def with_bent_fingers(self):
-        """Bends every finger 65 degrees at its second joint, and hangs a corrective joint there
-        that continues the straight finger."""
+        """Bends every finger 65 degrees at its second joint. Hangs a corrective joint there that
+        continues the straight finger, and a chain of them beside the fingertip."""
         bent = copy.deepcopy(self)
         for side in "LR":
+            across = self.place(f"{side}Pinky0") - self.place(f"{side}Index0")
+            across /= np.linalg.norm(across)
             for finger in FINGERS:
                 pivot = self.place(f"{side}{finger}1")
                 along = pivot - self.place(f"{side}{finger}0")
                 along /= np.linalg.norm(along)
-                down = np.cross(self.place(f"{side}Pinky0") - self.place(f"{side}Index0"), along)
+                down = np.cross(across, along)
                 down /= np.linalg.norm(down)
                 for n in (2, 3):
                     if f"{side}{finger}{n}" in self.key:
@@ -121,7 +123,38 @@ class Biped:
                 bent.add(f"{side}{finger}_corrective", self.key[f"{side}{finger}1"],
                          pivot + 0.01 * along)
                 bent.undriven.append(f"{side}{finger}_corrective")
+                parent = self.key[f"{side}{finger}2"]
+                for n, letter in enumerate("abc", 1):
+                    joint = f"{side}{finger}_side_{letter}"
+                    bent.add(joint, parent, bent.place(f"{side}{finger}2") + 0.01 * n * across)
+                    bent.undriven.append(joint)
+                    parent = joint
         return bent
+
+    def without_fingertips(self):
+        bare = copy.deepcopy(self)
+        for key in [key for key in bare.key if key.endswith("3")]:
+            i = bare.names.index(bare.key.pop(key))
+            for values in (bare.names, bare.parents, bare.rest):
+                del values[i]
+            bare.parents = [parent - (parent > i) for parent in bare.parents]
+        return bare
+
+    def with_fingertip_helpers(self):
+        """Hangs corrective joints from the last finger joints, placed like MetaHuman's."""
+        helped = copy.deepcopy(self)
+        for side in "LR":
+            across = self.place(f"{side}Pinky0") - self.place(f"{side}Index0")
+            across /= np.linalg.norm(across)
+            for finger in FINGERS:
+                last, place = self.key[f"{side}{finger}2"], self.place(f"{side}{finger}2")
+                bone = place - self.place(f"{side}{finger}1")
+                beside = np.linalg.norm(bone) * across
+                half, bulge = f"{side}{finger}_half", f"{side}{finger}_bulge"
+                helped.add(half, last, place + 0.01 * beside)
+                helped.add(half + "_side", half, place + 0.3 * beside)
+                helped.add(bulge, last, place + 0.4 * bone + 0.4 * beside)
+        return helped
 
     def geometry(self, pose=None, travel=(0, 0, 0)):
         turns = {self.key[k]: r for k, r in (pose or {}).items()}
@@ -328,6 +361,18 @@ def input_problems(net, target, source):
         yield "a group on the target is changed"
     if actual.attribValue("clipinfo").get("rate") != 30:
         yield "the output does not have the source's clipinfo"
+
+    bare = target.without_fingertips()
+    helped = bare.with_fingertip_helpers()
+    pose = next(poses(target))
+    for side, inputs in (
+            ("target", [(b.geometry(), posed, rest) for b in (bare, helped)]),
+            ("source", [(rest, b.geometry(*pose), b.geometry()) for b in (bare, helped)])):
+        plain, actual = [np.reshape(create_node(net, *geos)[0].geometry()
+                                    .pointFloatAttribValues("transform"), (-1, 9))
+                         for geos in inputs]
+        if np.abs(actual[:len(plain)] - plain).max() > 0.01:
+            yield f"corrective joints at the {side}'s fingertips turn its fingers"
 
     flat = copy.deepcopy(source)
     for finger in ("Middle", "Pinky"):

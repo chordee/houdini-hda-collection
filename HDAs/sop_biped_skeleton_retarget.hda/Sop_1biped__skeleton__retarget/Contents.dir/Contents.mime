@@ -2480,7 +2480,8 @@ int is_numbered_after(const int geo, child, pt)
 // Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every
 // joint below the first one, so its numbers also count corrective joints. This follows the joint
 // names, or without numbered names the child with the most joints below it. What hangs from the
-// third joint may be a corrective joint, so it is only taken as the tip when it lies ahead.
+// third joint may be a corrective joint, so it is only taken as the tip when it lies more than half
+// as far ahead as the last bone is long.
 function int[] finger_joints(const int geo; const string key)
 {
     int joints[] = {-1, -1, -1, -1};
@@ -2488,13 +2489,15 @@ function int[] finger_joints(const int geo; const string key)
     for (int i = 0; i < 4 && pt >= 0; i++)
     {
         joints[i] = pt;
-        vector bone = normalize(rest_position(geo, pt) - rest_position(geo, getparent(geo, pt)));
+        vector bone = rest_position(geo, pt) - rest_position(geo, getparent(geo, pt));
         int next = -1;
         float best = i < 2 ? -2 : 0.5;
         foreach (int child; getchildren(geo, pt))
         {
-            float score = levels_below(geo, child)
-                + dot(bone, normalize(rest_position(geo, child) - rest_position(geo, pt)));
+            vector offset = rest_position(geo, child) - rest_position(geo, pt);
+            float score = i < 2
+                ? levels_below(geo, child) + dot(normalize(bone), normalize(offset))
+                : dot(bone, offset) / length2(bone);
             if (is_numbered_after(geo, child, pt))
                 score = 1e9;
             if (score > best)
