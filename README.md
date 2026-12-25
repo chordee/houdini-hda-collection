@@ -60,9 +60,9 @@ Transfers animation between SOMA77, GNM Body, Mixamo, Unreal/MetaHuman, and Adva
 > Input 1: Target rest skeleton  
 > Input 2: Source animation  
 > Input 3: Source rest skeleton (optional when the animation already has a `rest_transform` point attribute)  
+> Output: The target skeleton following the source motion
 
 For an FBX character, connect the Capture Pose output of FBX Character Import to input 1. That output leaves out joints without skin weights, which cuts off the joints below them, so the skin tears on rigs such as Advanced Skeleton's. For those, connect the Animated Pose output on a frame in the rest pose.
-> Output: The target skeleton following the source motion
 
 For a [kimodo-houdini-bridge](https://github.com/chordee/kimodo-houdini-bridge) motion, connect the Animated Pose output to input 2 and the T-Pose output to input 3.
 
