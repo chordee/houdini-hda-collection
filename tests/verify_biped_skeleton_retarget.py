@@ -274,6 +274,9 @@ def directions(biped, geo):
 
 def geometry_problem(biped, geo):
     """Checks that the output is a usable KineFX skeleton whose root follows the pelvis."""
+    for name in ("P", "transform", "localtransform", "__effectivelocaltransform"):
+        if not np.isfinite(geo.pointFloatAttribValues(name)).all():
+            return f"{name} has values that are not finite"
     place = {p.attribValue("name"): np.array(p.position()) for p in geo.points()}
     turn = {p.attribValue("name"): np.reshape(p.attribValue("transform"), (3, 3))
             for p in geo.points()}
@@ -371,7 +374,8 @@ def input_problems(net, target, source):
         plain, actual = [np.reshape(create_node(net, *geos)[0].geometry()
                                     .pointFloatAttribValues("transform"), (-1, 9))
                          for geos in inputs]
-        if np.abs(actual[:len(plain)] - plain).max() > 0.01:
+        same = np.abs(actual[:len(plain)] - plain).max() <= 0.01
+        if not same or not np.isfinite(actual).all():
             yield f"corrective joints at the {side}'s fingertips turn its fingers"
 
     flat = copy.deepcopy(source)
