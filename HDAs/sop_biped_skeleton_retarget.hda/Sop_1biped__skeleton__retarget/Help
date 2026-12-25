@@ -21,6 +21,8 @@ NOTE:
 Target Rest Skeleton:
     The skeleton to animate, in its rest pose.
 
+    For an FBX character, use the Capture Pose output of FBX Character Import. That output leaves out joints without skin weights, which cuts off the joints below them, so the skin tears on rigs such as Advanced Skeleton's. For those, use the Animated Pose output on a frame in the rest pose.
+
 Source Animation:
     The animated skeleton to copy motion from.
 

@@ -50,7 +50,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -73,9 +73,9 @@ Content-Disposition: attachment; filename="hdaroot.inp"
 Content-Type: text/plain
 
 3
-0 -12.747499999999999 11.370300107717515 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
-1 -4.8402999999999992 11.069100125670435 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
-2 -3.2402999999999995 12.048000134646895 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+0 -15.645749999999998 12.801000134646895 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+1 -7.7385499999999983 12.499800152599814 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
+2 -6.1385499999999986 13.478700161576274 2 0 __NO_OWNER_NETWORK_BOX__ "FROMOUTPUT"
 
 --HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
 Content-Disposition: attachment; filename="hdaroot/TARGET_REST.init"
@@ -90,7 +90,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -12.7475 10.2408
+position -15.6457 11.6715
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -113,7 +113,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -212,7 +212,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -3.2403 10.6173
+position -6.13855 12.048
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -235,7 +235,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -334,7 +334,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -4.0403 9.6384
+position -6.93855 11.0691
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -357,7 +357,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 1 0.7 
 delscript ""
@@ -412,7 +412,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position 3.5373 2.1084
+position 2.89825 2.1084
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -435,7 +435,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -509,7 +509,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -11.6179 8.8101
+position -14.5161 10.2408
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -532,7 +532,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -604,7 +604,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -0.9811 9.1866
+position -3.87935 10.6173
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -627,7 +627,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -701,7 +701,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.5107 8.2077
+position -5.40895 9.6384
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -724,7 +724,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -796,7 +796,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -11.6179 7.6806
+position -14.5161 9.1113
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -817,7 +817,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -1216,7 +1216,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -2.5107 7.0782
+position -1.62015 6.0993
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1237,7 +1237,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -1636,7 +1636,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -11.6179 6.5511
+position -14.5161 7.9818
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1657,7 +1657,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -1725,7 +1725,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -7.6643 8.6595
+position -10.5625 10.0902
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1746,7 +1746,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -1840,7 +1840,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -7.6643 7.53
+position -10.5625 8.9607
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1861,7 +1861,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -1908,7 +1908,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -5.0875 6.0993
+position -7.98575 7.53
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -1931,7 +1931,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -2099,7 +2099,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -8.3527 5.1204
+position -11.2509 6.5511
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2122,7 +2122,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -2207,19 +2207,19 @@ Content-Type: text/plain
 }
 
 --HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
-Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.init"
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.init"
 Content-Type: text/plain
 
 type = attribwrangle
 matchesdef = 1
 
 --HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
-Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.def"
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.def"
 Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position 1.2781 4.6686
+position -6.43555 5.1204
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2242,7 +2242,157 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
+}
+color UT_Color RGB 0.8 0.8 0.8 
+delscript ""
+exprlanguage hscript
+end
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.parm"
+Content-Type: text/plain
+
+{
+version 0.8
+folder0	[ 0	locks=0 ]	(	0	0	)
+group	[ 0	locks=0 ]	(	""	)
+grouptype	[ 0	locks=0 ]	(	"guess"	)
+class	[ 0	locks=0 ]	(	"detail"	)
+vex_numcount	[ 0	locks=0 ]	(	10	)
+vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
+snippet	[ 0	locks=0 ]	(	"// Biped Retarget points the neck the way the source's points, which tilts the head when the two
+// necks lean differently at rest, and it folds a neck that has joints between the neck and the
+// head. This turns the neck and head as far from rest as the source's, spread evenly between them.
+#include <kinefx_hierarchy.h>
+
+int joint(const int geo; const string key)
+{
+    return findattribval(geo, \"point\", \"biped\", key);
+}
+
+vector rest_position(const int geo, pt)
+{
+    matrix rest = point(geo, \"rest_transform\", pt);
+    return cracktransform(0, 0, 0, {0, 0, 0}, rest);
+}
+
+matrix3 rest_axes(const int geo, pt)
+{
+    matrix rest = point(geo, \"rest_transform\", pt);
+    return matrix3(rest);
+}
+
+matrix3 turn_from_rest(const int geo, pt)
+{
+    matrix3 posed = point(geo, \"transform\", pt);
+    return transpose(polardecomp(rest_axes(geo, pt))) * polardecomp(posed);
+}
+
+// The way the skeleton faces at rest
+matrix3 body_frame(const int geo)
+{
+    vector across = rest_position(geo, joint(geo, \"L_leg\")) - rest_position(geo, joint(geo, \"R_leg\"));
+    across = normalize(set(across.x, 0, across.z));
+    return set(across, {0, 1, 0}, cross(across, {0, 1, 0}));
+}
+
+int neck = joint(0, \"C_neck\"), head = joint(0, \"C_head\");
+int source_neck = joint(1, \"C_neck\"), source_head = joint(1, \"C_head\");
+if (min(array(neck, head, source_neck, source_head)) < 0 || find(getancestors(0, head, -1), neck) < 0)
+    return;
+
+int chain[] = {};
+for (int pt = head; pt != neck; pt = getparent(0, pt))
+    insert(chain, 0, pt);
+
+matrix3 to_source = transpose(body_frame(0)) * body_frame(1);
+vector4 neck_turn = quaternion(turn_from_rest(1, source_neck));
+vector4 head_turn = quaternion(turn_from_rest(1, source_head));
+
+matrix3 turns[];
+vector positions[];
+turns[neck] = to_source * qconvert(neck_turn);
+positions[neck] = point(0, \"P\", neck);
+setpointattrib(0, \"transform\", neck, rest_axes(0, neck) * turns[neck]);
+
+foreach (int pt; getdescendants(0, neck, -1))
+{
+    int parent = getparent(0, pt);
+    int step = find(chain, pt) + 1;
+    turns[pt] = step > 0
+        ? to_source * qconvert(slerp(neck_turn, head_turn, float(step) / len(chain)))
+        : turns[parent];
+    positions[pt] = positions[parent]
+        + (rest_position(0, pt) - rest_position(0, parent)) * turns[parent];
+    setpointattrib(0, \"P\", pt, positions[pt]);
+    setpointattrib(0, \"transform\", pt, rest_axes(0, pt) * turns[pt]);
+}
+"	)
+exportlist	[ 0	locks=0 ]	(	*	)
+vex_strict	[ 0	locks=0 ]	(	"off"	)
+vex_strictvariables	[ 0	locks=0 ]	(	"on"	)
+autobind	[ 0	locks=0 ]	(	"on"	)
+bindings	[ 0	locks=0 ]	(	0	)
+groupautobind	[ 0	locks=0 ]	(	"on"	)
+groupbindings	[ 0	locks=0 ]	(	0	)
+vex_cwdpath	[ 0	locks=0 ]	(	.	)
+vex_outputmask	[ 0	locks=0 ]	(	*	)
+vex_updatenmls	[ 0	locks=0 ]	(	"off"	)
+vex_matchattrib	[ 0	locks=0 ]	(	id	)
+vex_inplace	[ 0	locks=0 ]	(	"off"	)
+vex_selectiongroup	[ 0	locks=0 ]	(	""	)
+vex_precision	[ 0	locks=0 ]	(	auto	)
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HEAD.userdata"
+Content-Type: text/plain
+
+{
+	"___Version___":{
+		"type":"string",
+		"value":""
+	}
+}
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.init"
+Content-Type: text/plain
+
+type = attribwrangle
+matchesdef = 1
+
+--HOUDINIMIMEBOUNDARY0xD3ADD339-0x00000F49-0x56B122C9-0x00000001HOUDINIMIMEBOUNDARY
+Content-Disposition: attachment; filename="hdaroot/MATCH_HANDS.def"
+Content-Type: text/plain
+
+sopflags sopflags = 
+comment ""
+position 0.63905 4.6686
+connectornextid 3
+flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
+outputsNamed3
+{
+2 "output1"
+}
+inputsNamed3
+{
+0 	MATCH_HEAD 2 1 "input1"
+1 	SOURCE_SETUP 1 1 "input2"
+}
+inputs
+{
+0 	MATCH_HEAD 0 1
+1 	SOURCE_SETUP 0 1
+}
+stat
+{
+  create -1
+  modify -1
+  author chordee@LAPTOP-ULJICLO8
+  access 0777
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -2452,7 +2602,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -3.5373 3.6897
+position -2.89825 3.6897
 connectornextid 3
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2461,12 +2611,12 @@ outputsNamed3
 }
 inputsNamed3
 {
-0 	RESTORE_LIMB_JOINTS 2 1 "input1"
+0 	MATCH_HEAD 2 1 "input1"
 1 	MATCH_HANDS 2 1 "input2"
 }
 inputs
 {
-0 	RESTORE_LIMB_JOINTS 0 1
+0 	MATCH_HEAD 0 1
 1 	MATCH_HANDS 0 1
 }
 stat
@@ -2475,7 +2625,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 1 0.7 
 delscript ""
@@ -2530,7 +2680,7 @@ Content-Type: text/plain
 
 sopflags sopflags = 
 comment ""
-position -3.5373 2.5602
+position -2.89825 2.5602
 connectornextid 2
 flags =  lock off model off template off footprint off xray off bypass off display off render off highlight off unload off savedata off compress on colordefault on exposed on
 outputsNamed3
@@ -2551,7 +2701,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -2615,7 +2765,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -2678,7 +2828,7 @@ stat
   modify -1
   author chordee@LAPTOP-ULJICLO8
   access 0777
-  licenseid 1014668741
+  licenseid 3510964252
 }
 color UT_Color RGB 0.8 0.8 0.8 
 delscript ""
@@ -2742,7 +2892,7 @@ Content-Type: text/plain
 Content-Disposition: attachment; filename="hdaroot.order"
 Content-Type: text/plain
 
-19
+20
 TARGET_REST
 SOURCE_REST
 USE_REST_INPUT
@@ -2757,6 +2907,7 @@ FIND_LIMB_JOINTS
 REMOVE_LIMB_JOINTS
 RETARGET
 RESTORE_LIMB_JOINTS
+MATCH_HEAD
 MATCH_HANDS
 USE_MATCH_HANDS
 UPDATE_LOCAL

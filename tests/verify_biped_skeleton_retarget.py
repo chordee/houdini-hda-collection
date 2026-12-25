@@ -29,14 +29,16 @@ class Biped:
     """Joint names in chains, placed on one body so conventions can be compared."""
 
     def __init__(self, preset, spine, neck, arm, leg, finger, sides,
-                 scale=1.0, arm_drop=0.0, elbow_bend=0.0, root=None, helpers=()):
+                 scale=1.0, arm_drop=0.0, elbow_bend=0.0, neck_lean=0.02, root=None,
+                 helpers=()):
         self.preset, self.scale = preset, scale
         self.names, self.parents, self.rest, self.key = [], [], [], {}
         self.undriven = []
         if root:
             self.add(root, None, (0, 0, 0))
         self.chain(root, spine, ((0, 1.0, 0), (0, 1.4, 0)), ("pelvis", "chest"))
-        self.chain(spine[-1], neck, ((0, 1.5, 0), (0, 1.62, 0.02)), ("neck", "head"))
+        self.chain(spine[-1], neck, ((0, 1.5, 0), (0, 1.62, neck_lean)),
+                   ("neck", "head"))
         for side, sign in zip(sides, (1, -1)):
             tag = "LR"[sign < 0]
             drop = rotation("z", -sign * arm_drop)
@@ -195,15 +197,16 @@ BIPEDS = [
                    ("thigh_twist_01_{}", "thigh_{}", (0, 0, 0)),
                    ("calf_twist_01_{}", "calf_{}", (0, 0, 0)),
                    ("index_01_corrective_{}", "index_01_{}", (0, 0.01, 0)))),
-    Biped("Advanced Skeleton", ["Root_M", "Spine1_M", "Chest_M"], ["Neck_M", "Head_M"],
+    Biped("Advanced Skeleton", ["Root_M", "Spine1_M", "Chest_M"],
+          ["Neck_M", "NeckPart1_M", "NeckPart2_M", "Head_M"],
           (["Scapula_{}"], ["Shoulder_{}", "ShoulderPart1_{}", "ShoulderPart2_{}"],
            ["Elbow_{}", "ElbowPart1_{}", "ElbowPart2_{}"], ["Wrist_{}"]),
           (["Hip_{}", "HipPart1_{}", "HipPart2_{}"], ["Knee_{}"], ["Ankle_{}"], ["Toes_{}"]),
           lambda side, finger: [f"{finger}Finger{n}_{side}" for n in (1, 2, 3, 4)],
-          ("L", "R"), scale=10, arm_drop=30),
+          ("L", "R"), scale=10, arm_drop=30, neck_lean=0.06),
 ]
 
-SEGMENTS = [("pelvis", "chest"), ("neck", "head")] + [
+SEGMENTS = [("pelvis", "chest")] + [
     (side + a, side + b) for side in "LR"
     for a, b in (("arm", "elbow"), ("elbow", "hand"), ("leg", "knee"), ("knee", "foot"),
                  ("foot", "ball"), ("Index0", "Index1"), ("Index1", "Index2"),
@@ -222,6 +225,7 @@ def poses(biped):
             "Lknee": rotation("x", 25 + 20 * swing), "Rknee": rotation("x", 25 - 20 * swing),
             "LIndex1": rotation("z", -30), "RIndex1": rotation("z", 30),
             "LPinky0": rotation("z", -40), "RPinky0": rotation("z", 40),
+            "neck": rotation("x", 10 * swing), "head": rotation("y", 25 * swing),
         }, (0.1 * swing, 0, 0.3 * swing)
 
 
@@ -267,6 +271,28 @@ def geometry_problem(biped, geo):
     root = biped.names[0]
     if root != pelvis and np.abs((place[root] - place[pelvis])[[0, 2]]).max() > 0.01 * biped.scale:
         return f"{root} is not under {pelvis}"
+    return ""
+
+
+def neck_problem(source, posed, target, geo):
+    """Checks that the head turns as far from rest as the source's, without folding the neck."""
+    def turns(biped, geo):
+        turn = {p.attribValue("name"): np.reshape(p.attribValue("transform"), (3, 3))
+                for p in geo.points()}
+        neck, head = [biped.names.index(biped.key[key]) for key in ("neck", "head")]
+        return [turn[name] for name in biped.names[neck:head + 1]]
+
+    def angle(a, b):
+        return np.degrees(np.arccos(np.clip((np.trace(a @ b.T) - 1) / 2, -1, 1)))
+
+    expected, actual = turns(source, posed), turns(target, geo)
+    off = angle(expected[-1], actual[-1])
+    if off > 1:
+        return f"the head is turned {off:.1f} degrees away from the source's"
+    bend = sum(angle(a, b) for a, b in zip(actual, actual[1:]))
+    needed = angle(expected[0], expected[-1])
+    if bend > needed + 1:
+        return f"the neck joints turn {bend:.1f} degrees in total where {needed:.1f} are needed"
     return ""
 
 
@@ -333,7 +359,8 @@ def check_pair(net, source, target):
         except hou.OperationFailed:
             problem = " ".join(node.errors())
             break
-        problem = problem or geometry_problem(target, node.geometry())
+        problem = (problem or geometry_problem(target, node.geometry())
+                   or neck_problem(source, stashes[1].geometry(), target, node.geometry()))
         expected = directions(source, stashes[1].geometry())
         actual = directions(target, node.geometry())
         for part in expected.keys() & actual.keys():
