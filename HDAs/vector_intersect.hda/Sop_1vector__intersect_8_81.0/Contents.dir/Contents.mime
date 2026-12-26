@@ -333,7 +333,7 @@ vector up = cross(a, b);
 // Rounding of the point positions can turn parallel lines by this much. A line
 // without a length ends up here too.
 float reach = max(max(abs(a0), abs(a1), abs(b0), abs(b1)));
-int parallel = length(up) <= 1e-6 * reach * (length(a) + length(b));
+int parallel = length(up) <= 3e-7 * reach * (length(a) + length(b));
 
 for(int i = 0; i < nprimitives(0); i++)  removeprim(0, i, 1);
 

@@ -67,7 +67,9 @@ def main():
     for label, first, second, want, near in (
             ("one degree apart, past the end", (LEFT, RIGHT), ((3, 0, 0), (4, 0.01746, 0)), (3, 0, 0), 0.001),
             ("long lines 0.003 degrees apart", ((-1000, 0, 0), (1000, 0, 0)),
-             ((-1000, -0.05, 0), (1000, 0.05, 0)), CENTER, 0.01)):
+             ((-1000, -0.05, 0), (1000, 0.05, 0)), CENTER, 0.01),
+            ("short lines far from the origin", ((4999.995, 0, 0), (5000.005, 0, 0)),
+             ((5000, -0.005, 0), (5000, 0.005, 0)), (5000, 0, 0), 0.001)):
         for a, b in ((first, second), (second, first), (first, second[::-1])):
             points = crossing(net, a, b)
             ok = len(points) == 1 and np.linalg.norm(points[0] - want) < near
