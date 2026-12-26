@@ -389,5 +389,5 @@ Being constant primvars rather than shader parameters, one material can be bound
 Collects all textures referenced in a USD stage and copies them to a new directory, replacing the path prefix.
 
 * Stage LOP Node: The LOP node providing the USD stage.
-* Texture Root Path: Source texture root path to match against.
+* Texture Root Path: Source texture root path to match against. Textures outside it are not copied.
 * Copy To: Destination directory.

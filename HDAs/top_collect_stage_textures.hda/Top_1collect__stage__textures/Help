@@ -6,7 +6,7 @@
 
 == Overview ==
 
-Collect Stage Textures scans all material and shader primitives in the specified USD stage for texture file paths, then copies each texture from the source location to a destination directory. Path prefixes are replaced according to the __Texture Root Path__ and __Copy To__ settings.
+Collect Stage Textures scans all material and shader primitives in the specified USD stage for texture file paths, then copies each texture under __Texture Root Path__ to the same place under __Copy To__. Textures outside the root are not copied and get no work item.
 
 This is useful for packaging a USD scene's texture dependencies for delivery or archival.
 

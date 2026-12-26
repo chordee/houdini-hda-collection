@@ -173,11 +173,14 @@ for prim in prims:
                 texture_col = glob.glob(glob.escape(pattern).replace('<UDIM>', '[0-9]' * 4))
             for source_path in texture_col:
                 source_path = Path(source_path)
-                destinate_path = source_path
-                if source_path.is_relative_to(texture_root_path):
-                    destinate_path = Path(destinate_root_path, source_path.relative_to(texture_root_path))
-                source_list.append(source_path)
-                destinate_list.append(destinate_path)
+                if not source_path.is_relative_to(texture_root_path):
+                    continue
+                destinate_path = Path(destinate_root_path, source_path.relative_to(texture_root_path))
+                # Deleting the results from disk would delete a file that is
+                # copied to itself.
+                if destinate_path != source_path:
+                    source_list.append(source_path)
+                    destinate_list.append(destinate_path)
                 
 
 
@@ -185,7 +188,7 @@ for prim in prims:
 
 for idx, (src, dst) in enumerate(zip(source_list, destinate_list)):
     new_item = item_holder.addWorkItem()
-    new_item.addOutputFile(str(src))
+    new_item.addOutputFile(str(src), own=False)
     new_item.setStringAttrib('src_path', str(src))
     new_item.setStringAttrib('dst_path', str(dst))
 "	)
@@ -213,7 +216,7 @@ cooktask	[ 0	locks=0 ]	(	"# Called when an in process work item needs to cook. I
 # work_item         -   The work item being cooked by this callback"	)
 servicename	[ 0	locks=0 ]	(	""	)
 sepparm3	[ 0	locks=0 ]	(	)
-alwaysregenerate	[ 0	locks=0 ]	(	"off"	)
+alwaysregenerate	[ 0	locks=0 ]	(	"on"	)
 dirtyonregenerate	[ 0	locks=0 ]	(	"off"	)
 dirtyonincomplete	[ 0	locks=0 ]	(	"off"	)
 sepparm4	[ 0	locks=0 ]	(	)
