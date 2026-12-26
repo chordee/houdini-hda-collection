@@ -1,0 +1,329 @@
+"""Checks the USD nodes against small stages with known values.
+
+Run from the repository root, for every group or only the named ones:
+    hython tests/verify_usd_nodes.py [time instancer binding extents textures clip stitch]
+"""
+import glob
+import os
+import sys
+import tempfile
+
+import hou
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HALF_TURN = (0.0, 1.0, 0.0, 0.0)
+failures = 0
+
+
+def check(label, got, want):
+    global failures
+    ok = got == want
+    failures += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} {label}" + ("" if ok else f": got {got}, want {want}"))
+
+
+def error_of(action):
+    try:
+        action()
+    except hou.Error as exc:
+        return str(exc) or type(exc).__name__
+    return ""
+
+
+def lop(name, build=None, *inputs, **parms):
+    """A LOP cooked on the stage that build() makes."""
+    stage = hou.node("/stage")
+    node = stage.createNode(name)
+    if build:
+        source = stage.createNode("pythonscript")
+        source.parm("python").set(
+            "from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade\n"
+            "stage = hou.pwd().editableStage()\n" + build)
+        node.setInput(0, source)
+    for parm, value in parms.items():
+        node.parm(parm).set(value)
+    return node
+
+
+def values(prim):
+    return {a.GetName(): (a.Get(), a.GetTimeSamples()) for a in prim.GetAuthoredAttributes()}
+
+
+MOVING_MESH = """
+mesh = UsdGeom.Mesh.Define(stage, '/w/m')
+mesh.CreateFaceVertexCountsAttr([3])
+move = UsdGeom.Xform.Define(stage, '/w').AddTranslateOp()
+for t in (1, 2, 3):
+    mesh.CreatePointsAttr().Set([(t, 0, 0)], t)
+    move.Set(Gf.Vec3d(0, 10 * t, 0), t)
+"""
+
+
+def verify_time(folder):
+    hou.setFrame(2)
+    node = lop("kill_time_sample", MOVING_MESH, primitives="/w/m")
+    error = error_of(lambda: node.cook(True))
+    check("Kill Time Sample cooks on a mesh with empty attributes", error, "")
+    if not error:
+        got = values(node.stage().GetPrimAtPath("/w/m"))
+        check("Kill Time Sample keeps the frame's points only",
+              (sorted(got), [tuple(p) for p in got["points"][0]], got["points"][1]),
+              (["faceVertexCounts", "points"], [(2, 0, 0)], []))
+
+    node = lop("kill_camera_motion_blur", """
+camera = UsdGeom.Camera.Define(stage, '/cam')
+for t in (1, 2, 3):
+    camera.CreateFocalLengthAttr().Set(10.0 * t, t)
+""")
+    error = error_of(lambda: node.cook(True))
+    check("Kill Camera Motion Blur cooks without a transform", error, "")
+    if not error:
+        check("Kill Camera Motion Blur changes the animated attribute only",
+              values(node.stage().GetPrimAtPath("/cam")), {"focalLength": (20.0, [])})
+
+    for label, build, want in (
+            ("moving points and parent", MOVING_MESH, (1, 10, 0)),
+            ("still points and parent", """
+UsdGeom.Mesh.Define(stage, '/w/m').CreatePointsAttr([(1, 0, 0)])
+UsdGeom.Xform.Define(stage, '/w').AddTranslateOp().Set(Gf.Vec3d(0, 5, 0))
+""", (1, 5, 0))):
+        node = lop("create_mesh_rest_primvar_layer", build, root_prim="/w")
+        rests = []
+        for frame in (1, 3):
+            hou.setFrame(frame)
+            error = error_of(lambda: node.cook(True))
+            if not error:
+                rest = node.stage().GetPrimAtPath("/w/m").GetAttribute("primvars:rest")
+                rests.append((tuple(rest.Get()[0]), rest.GetTimeSamples()))
+        check(f"Mesh Rest Primvar, {label}", rests, [(want, []), (want, [])])
+
+
+def instancer(extra):
+    return """
+inst = UsdGeom.PointInstancer.Define(stage, '/i')
+UsdGeom.Cube.Define(stage, '/i/c')
+inst.CreatePrototypesRel().AddTarget('/i/c')
+inst.CreatePositionsAttr([(0, 0, 0), (5, 0, 0)])
+inst.CreateProtoIndicesAttr([0, 0])
+""" + extra
+
+
+def verify_instancer(folder):
+    hou.setFrame(2)
+    net = hou.node("/obj").createNode("geo")
+
+    def fetch(build):
+        source = lop("null", instancer(build))
+        node = net.createNode("fetch_pointinstancer_points")
+        node.parm("lop_path").set(source.path())
+        node.parm("primitive").set("/i")
+        return source, node
+
+    for label, build, want in (
+            ("no ids", "inst.CreateInvisibleIdsAttr([1])", (0, 1)),
+            ("nothing hidden", "", (0, 0)),
+            ("sparse ids", "inst.CreateIdsAttr([10, 20]); inst.CreateInvisibleIdsAttr([20])", (0, 1)),
+            ("swapped ids", "inst.CreateIdsAttr([1, 0]); inst.CreateInvisibleIdsAttr([1])", (1, 0)),
+            ("animated", "inst.CreateInvisibleIdsAttr().Set([0], 1); inst.GetInvisibleIdsAttr().Set([1], 2)",
+             (0, 1))):
+        node = fetch(build)[1]
+        got = error_of(lambda: node.cook(True)) or node.geometry().pointIntAttribValues("invisible")
+        check(f"Fetch PointInstancer, invisible with {label}", got, want)
+
+    half = "inst.CreateOrientationsAttr([Gf.Quath({}, 0, {}, 0)] * 2);"
+    full = "inst.CreateOrientationsfAttr([Gf.Quatf({}, 0, {}, 0)] * 2);"
+    for label, build, want in (
+            ("orientations", half.format(0, 1), HALF_TURN),
+            ("orientationsf", full.format(0, 1), HALF_TURN),
+            ("both", half.format(1, 0) + full.format(0, 1), HALF_TURN),
+            ("neither", "", (0.0, 0.0, 0.0, 1.0))):
+        got = fetch(build)[1].geometry().pointFloatAttribValues("orient")[:4]
+        check(f"Fetch PointInstancer, orient from {label}", got, want)
+
+    for label, build in (
+            ("no ids", half.format(1, 0)),
+            ("sparse ids and orientationsf", full.format(1, 0) + "inst.CreateIdsAttr([10, 20])")):
+        source, points = fetch(build)
+        edit = net.createNode("attribwrangle")
+        edit.setInput(0, points)
+        edit.parm("snippet").set("i@invisible = @ptnum == 1; p@orient = {0, 1, 0, 0};")
+        node = lop("modify_pointInstancer_from_sop_points", pointinstancer_primpath="/i",
+                   sop_path=edit.path(), orientations=1, invisibleIds=1)
+        node.setInput(0, source)
+        inst = UsdGeom.PointInstancer(node.stage().GetPrimAtPath("/i"))
+        turn = inst.ComputeInstanceTransformsAtTime(2, 2)[0].ExtractRotationQuat()
+        check(f"Modify PointInstancer, {label}",
+              (list(inst.ComputeMaskAtTime(2)), tuple(round(x) for x in turn.GetImaginary())),
+              ([True, False], (0, 1, 0)))
+
+
+def verify_binding(folder):
+    node = lop("bind_materials_by_collection_name", """
+holder = stage.DefinePrim('/collections')
+UsdShade.Material.Define(stage, '/materials/red')
+for name in ('red', 'blue'):
+    stage.DefinePrim('/crowd/' + name, 'Mesh')
+    Usd.CollectionAPI.Apply(holder, name).IncludePath('/crowd/' + name)
+""")
+    stage = node.stage()
+    check("Bind Materials skips a collection without a material",
+          ([str(p.GetPath()) for p in stage.Traverse() if p.IsA(UsdShade.Material)],
+           [r.GetName() for r in stage.GetPrimAtPath("/crowd").GetRelationships()]),
+          (["/materials/red"], ["material:binding:collection:red"]))
+
+
+def verify_extents(folder):
+    box = hou.node("/obj").createNode("geo").createNode("box")
+    box.parm("sizex").setExpression("$F * 2")
+    for label, setting in (("manual", 0), ("from SOP", 1)):
+        node = lop("manually_set_extentsHint", "stage.DefinePrim('/p', 'Xform')", prim_path="/p",
+                   time_dependent=1, folders1=setting, sop_path=box.path())
+        node.parmTuple("frange").deleteAllKeyframes()
+        node.parmTuple("frange").set((1, 3))
+        node.parm("maxvecx").setExpression("$F")
+        for frame in (1, 2):
+            hou.setFrame(frame)
+            hint = UsdGeom.ModelAPI(node.stage().GetPrimAtPath("/p")).GetExtentsHintAttr()
+            check(f"ExtentsHint {label}, cooked at frame {frame}",
+                  {t: hint.Get(t)[1][0] for t in hint.GetTimeSamples()}, {1.0: 1.0, 2.0: 2.0, 3.0: 3.0})
+
+
+def verify_textures(folder):
+    os.makedirs(folder + "/set/tex")
+    names = ["full.png", "near.png", "tiles.1001.png", "tiles.1002.png"]
+    for name in names:
+        open(f"{folder}/set/tex/{name}", "w").close()
+    stage = Usd.Stage.CreateNew(folder + "/set/materials.usda")
+    for name, path in (("full", folder + "/set/tex/full.png"), ("near", "./tex/near.png"),
+                       ("tiles", "./tex/tiles.<UDIM>.png"), ("empty", "")):
+        shader = UsdShade.Shader.Define(stage, "/materials/" + name)
+        shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(path))
+    stage.Save()
+    source = lop("sublayer", filepath1=folder + "/set/materials.usda")
+    node = hou.node("/obj").createNode("topnet").createNode("collect_stage_textures")
+    node.parm("lop_node").set(source.path())
+    node.parm("texture_root_path").set(folder + "/set")
+    node.parm("copy_to").set(folder + "/copy")
+    node.cookWorkItems(block=True)
+    check("Collect Stage Textures copies relative and UDIM paths",
+          sorted(os.listdir(folder + "/copy/tex")) if os.path.isdir(folder + "/copy/tex") else [], names)
+
+
+def verify_clip(folder):
+    net = hou.node("/obj").createNode("geo")
+    grid = net.createNode("grid")
+    grid.parmTuple("rows").set((2,)), grid.parmTuple("cols").set((3,))
+    uv = net.createNode("attribwrangle")
+    uv.setInput(0, grid)
+    uv.parm("class").set("vertex")
+    uv.parm("snippet").set("int k = (@vtxnum + int(@Frame)) % 4; v@uv = set(k % 2, k / 2, 0);")
+    config = net.createNode("usdconfigure")
+    config.setInput(0, uv)
+    for parm, value in (("enable_sampleframe", 1), ("enable_indexattribs", 1), ("indexattribs", "uv")):
+        config.parm(parm).set(value)
+    config.parm("sampleframe").setExpression("$F")
+
+    def export(name, missing=None):
+        for frame in range(1, 5):
+            if frame != missing:
+                config.geometryAtFrame(frame).saveToFile(f"{folder}/{name}.{frame}.bgeo.sc")
+        node = lop("build_simple_bgeo_clip", filepath=f"{folder}/{name}.$F.bgeo.sc", frame_range1=1,
+                   frame_range2=4, scene_range1=1, scene_range2=4, check_time_samples=1,
+                   lopoutput=f"{folder}/{name}.usd")
+        error_of(lambda: node.parm("execute").pressButton())
+        return " ".join(node.node("usd_rop1").errors())
+
+    hou.setFrame(1)
+    export("whole")
+    clip = Usd.Stage.Open(f"{folder}/whole.usd")
+    path = next(p.GetPath() for p in clip.Traverse() if p.IsA(UsdGeom.Mesh))
+    for frame in range(1, 5):
+        source = Usd.Stage.Open(f"{folder}/whole.{frame}.bgeo.sc")
+        got, want = (list(UsdGeom.PrimvarsAPI(s.GetPrimAtPath(path)).GetPrimvar("st").ComputeFlattened(frame) or [])
+                     for s in (clip, source))
+        check(f"bgeo Clip, indexed uv at frame {frame}", got, want)
+    for missing in (1, 3, 4):
+        name = f"without{missing}"
+        error = export(name, missing)
+        check(f"bgeo Clip stops when frame {missing} is missing",
+              (f"{name}.{missing}.bgeo.sc" in error, os.path.exists(f"{folder}/{name}.usd")), (True, False))
+
+
+def verify_stitch(folder):
+    module = hou.nodeType(hou.sopNodeTypeCategory(), "USD_Stitch_Export").hdaModule()
+    names = ("out.usd", "out.topology.usd", "out.manifest.usd")
+
+    def sequence(size):
+        paths = []
+        for frame in (1, 2, 3):
+            path = f"{folder}/size{size}.{frame}.usd"
+            stage = Usd.Stage.CreateNew(path)
+            mesh = UsdGeom.Mesh.Define(stage, "/Geometry")
+            mesh.CreatePointsAttr().Set([(size, frame, 0)], frame)
+            mesh.GetPrim().CreateAttribute(f"size{size}", Sdf.ValueTypeNames.Int).Set(1, frame)
+            stage.SetStartTimeCode(frame)
+            stage.SetEndTimeCode(frame)
+            stage.Save()
+            paths.append((frame, path))
+        return paths
+
+    def contents():
+        return [open(f"{folder}/{n}", "rb").read() if os.path.exists(f"{folder}/{n}") else None for n in names]
+
+    def stitch(paths):
+        return error_of(lambda: module.stitch(paths, folder + "/out.usd", "/Geometry", 1, 3, 24))
+
+    old, new = sequence(1), sequence(2)
+    check("Stitch, first export", stitch(old), "")
+    before = contents()
+    for name in names:
+        with open(f"{folder}/{name}", "rb"):
+            error = stitch(new)
+        check(f"Stitch, {name} is locked: stops and keeps the old set",
+              (name in error, "left as they were" in error, contents() == before), (True, True, True))
+    real = os.replace
+    for name in names:
+        def broken(source, target):
+            if "__tmp__" in source and target.endswith("/" + name):
+                raise PermissionError(13, "Access is denied", target)
+            real(source, target)
+        os.replace = broken
+        try:
+            error = stitch(new)
+        finally:
+            os.replace = real
+        check(f"Stitch, {name} cannot be written: stops and keeps the old set",
+              (bool(error), contents() == before), (True, True))
+    check("Stitch, second export", stitch(new), "")
+    clip = Usd.Stage.Open(folder + "/out.usd")
+    points = UsdGeom.Mesh(clip.GetPrimAtPath("/Geometry")).GetPointsAttr()
+    check("Stitch, second export has the new points", [tuple(points.Get(t)[0]) for t in (1, 3)],
+          [(2, 1, 0), (2, 3, 0)])
+    check("Stitch leaves no temporary files", glob.glob(folder + "/__*"), [])
+
+    node = hou.node("/obj").createNode("geo").createNode("USD_Stitch_Export")
+    sync, clip, version = (node.parm(p) for p in ("sync_version", "clip_version", "version"))
+    got = []
+    for toggle, number in ((None, 2), (0, 3), (1, 4)):
+        if toggle is not None:
+            sync.set(toggle)
+            sync.pressButton()
+        version.set(number)
+        got.append(clip.eval())
+    check("Stitch, Clip Version follows, stays, and follows again", got, [2, 2, 4])
+
+
+def main():
+    for path in glob.glob(ROOT + "/HDAs/*.hda"):
+        hou.hda.installFile(path)
+    groups = {name[7:]: f for name, f in globals().items() if name.startswith("verify_")}
+    for name in sys.argv[1:] or groups:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            groups[name](folder.replace("\\", "/"))
+    print(f"{failures} failed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
