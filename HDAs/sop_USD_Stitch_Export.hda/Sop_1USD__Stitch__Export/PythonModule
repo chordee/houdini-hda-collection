@@ -215,7 +215,7 @@ def stitch(frame_paths, out_path, clip_path, start_frame, end_frame, tcps,
     prim_path = _prim_path(clip_path)
     in_files = [path for _, path in frame_paths]
 
-    temp_path = _prefixed_path('__tmp__', out_path)
+    temp_path = _prefixed_path('__tmp__%s__' % uuid.uuid4().hex[:8], out_path)
     temps = (temp_path,
              UsdUtils.GenerateClipTopologyName(temp_path),
              UsdUtils.GenerateClipManifestName(temp_path))
@@ -227,7 +227,6 @@ def stitch(frame_paths, out_path, clip_path, start_frame, end_frame, tcps,
     if directory and not os.path.isdir(directory):
         os.makedirs(directory)
 
-    _remove_files(temps)
     temp_layer = Sdf.Layer.CreateNew(temp_path, args)
     if not temp_layer:
         raise hou.NodeError('Cannot create output file: ' + temp_path)

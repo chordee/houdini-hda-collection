@@ -12,7 +12,7 @@ def copy_structure_no_values(src_path, dst_path, primpath=''):
         dst_layer = Sdf.Layer.CreateNew(dst_path)
     dst_stage = Usd.Stage.Open(dst_layer)
 
-    rule = hou.LopSelectionRule(primpath + '/**')
+    rule = hou.LopSelectionRule(primpath + ' >>')
     paths = rule.expandedPaths(stage = src_stage)
 
     for path in paths:

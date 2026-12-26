@@ -336,7 +336,7 @@ node = hou.pwd()
 stage = node.editableStage()
 
 primpath = node.node('..').parm('primpath').eval()
-rule = hou.LopSelectionRule(primpath + '/**')
+rule = hou.LopSelectionRule(primpath + ' >>')
 paths = rule.expandedPaths(stage = stage)
 
 for path in paths:

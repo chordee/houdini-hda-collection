@@ -10,7 +10,7 @@ Build Simple bgeo Clip creates a USD stage that references a bgeo geometry seque
 
 The bgeo files must have a sample frame detail attribute set by a `usdconfigure` SOP.
 
-Output 1 is the clip stage. Output 2 is a template stage.
+The node has no outputs. Load the file that __Save to Disk__ writes with a Sublayer or Reference LOP.
 
 When writing to disk, a manifest sidecar file (`<output>.manifest.usd`) is generated next to the output USD. The output's clip metadata references it with a relative path, so the manifest must always travel alongside the output file.
 

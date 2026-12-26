@@ -82,6 +82,24 @@ for t in (1, 2, 3):
     if not error:
         check("Kill Camera Motion Blur changes the animated attribute only",
               values(node.stage().GetPrimAtPath("/cam")), {"focalLength": (20.0, [])})
+    for label, build, own_place in (
+            ("the camera moves", "move, still = '/rig/cam', '/rig'", False),
+            ("its parent moves", "move, still = '/rig', '/rig/cam'", True)):
+        node = lop("kill_camera_motion_blur", build + """
+UsdGeom.Xform.Define(stage, '/rig')
+UsdGeom.Camera.Define(stage, '/rig/cam')
+UsdGeom.Cube.Define(stage, '/rig/cube')
+UsdGeom.Xformable(stage.GetPrimAtPath(still)).AddTranslateOp().Set(Gf.Vec3d(0, 5, 0))
+op = UsdGeom.Xformable(stage.GetPrimAtPath(move)).AddTranslateOp()
+for t in (1, 2, 3):
+    op.Set(Gf.Vec3d(10 * t, 0, 0), t)
+""")
+        stage = node.stage()
+        camera, cube = (UsdGeom.Xformable(stage.GetPrimAtPath("/rig/" + name)) for name in ("cam", "cube"))
+        check(f"Kill Camera Motion Blur holds the camera still when {label}",
+              ([tuple(camera.ComputeLocalToWorldTransform(t).ExtractTranslation()) for t in (1.75, 2, 2.25)],
+               cube.ComputeLocalToWorldTransform(2.25).ExtractTranslation()[0], camera.GetResetXformStack()),
+              ([(20, 5, 0)] * 3, 22.5 if own_place else 0, own_place))
 
     for label, build, want in (
             ("moving points and parent", MOVING_MESH, (1, 10, 0)),
@@ -216,12 +234,13 @@ def verify_extents(folder):
 
 def verify_textures(folder):
     os.makedirs(folder + "/set/tex")
-    names = ["full.png", "near.png", "plain.1001.png", "plain.1101.png", "tiles.1001.png", "tiles.1002.png"]
+    names = ["full.png", "high.1101.png", "near.png", "plain.1001.png", "plain.1101.png", "tiles.1001.png", "tiles.1002.png"]
     for name in names:
         open(f"{folder}/set/tex/{name}", "w").close()
     stage = Usd.Stage.CreateNew(folder + "/set/materials.usda")
     for name, path in (("full", folder + "/set/tex/full.png"), ("near", "./tex/near.png"),
-                       ("tiles", "./tex/tiles.<UDIM>.png"), ("plain", "tex/plain.<UDIM>.png"), ("empty", "")):
+                       ("tiles", "./tex/tiles.<UDIM>.png"), ("plain", "tex/plain.<UDIM>.png"),
+                       ("high", "tex/high.<UDIM>.png"), ("empty", "")):
         shader = UsdShade.Shader.Define(stage, "/materials/" + name)
         shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(path))
     stage.Save()
@@ -254,12 +273,12 @@ def verify_clip(folder):
         config.parm(parm).set(value)
     config.parm("sampleframe").setExpression("$F")
 
-    def export(name, missing=None, samples=1, last=4):
+    def export(name, missing=None, samples=1, last=4, prim="/Geometry"):
         for frame in range(1, 5):
             if frame != missing:
                 config.geometryAtFrame(frame).saveToFile(f"{folder}/{name}.{frame}.bgeo.sc")
         node = lop("build_simple_bgeo_clip", filepath=f"{folder}/{name}.$F.bgeo.sc", frame_range1=1,
-                   frame_range2=last, scene_range1=1, scene_range2=last, check_time_samples=samples,
+                   frame_range2=last, scene_range1=1, scene_range2=last, check_time_samples=samples, primpath=prim,
                    lopoutput=f"{folder}/{name}.usd")
         error_of(lambda: node.parm("execute").pressButton())
         return " ".join(node.node("usd_rop1").errors())
@@ -268,11 +287,13 @@ def verify_clip(folder):
     export("whole")
     clip = Usd.Stage.Open(f"{folder}/whole.usd")
     path = next(p.GetPath() for p in clip.Traverse() if p.IsA(UsdGeom.Mesh))
-    for frame in range(1, 5):
-        source = Usd.Stage.Open(f"{folder}/whole.{frame}.bgeo.sc")
+    export("mesh", prim=str(path))
+    for frame, name in itertools.product(range(1, 5), ("whole", "mesh")):
+        clip = Usd.Stage.Open(f"{folder}/{name}.usd")
+        source = Usd.Stage.Open(f"{folder}/{name}.{frame}.bgeo.sc")
         got, want = (list(UsdGeom.PrimvarsAPI(s.GetPrimAtPath(path)).GetPrimvar("st").ComputeFlattened(frame) or [])
                      for s in (clip, source))
-        check(f"bgeo Clip, indexed uv at frame {frame}", got, want)
+        check(f"bgeo Clip of the {name}, indexed uv at frame {frame}", (got, len(got)), (want, 8))
     for samples, missing in itertools.product((0, 1), (1, 3, 4)):
         label = f"frame {missing} is missing, Check Time Samples {'on' if samples else 'off'}"
         name = f"without{missing}{samples}"
@@ -322,16 +343,20 @@ def verify_stitch(folder):
         check(f"Stitch, {name} is locked: stops and keeps the old set",
               (name in error, "left as they were" in error, contents() == before), (True, True, True))
     real = os.replace
-    for name in names:
+
+    def stitch_without(name):
         def broken(source, target):
             if "__tmp__" in source and target.endswith("/" + name):
                 raise PermissionError(13, "Access is denied", target)
             real(source, target)
         os.replace = broken
         try:
-            error = stitch(new)
+            return stitch(new)
         finally:
             os.replace = real
+
+    for name in names:
+        error = stitch_without(name)
         check(f"Stitch, {name} cannot be written: stops and keeps the old set",
               (bool(error), contents() == before), (True, True))
     check("Stitch, second export", stitch(new), "")
@@ -340,16 +365,19 @@ def verify_stitch(folder):
     check("Stitch, second export has the new points", [tuple(points.Get(t)[0]) for t in (1, 3)],
           [(2, 1, 0), (2, 3, 0)])
     check("Stitch leaves no temporary files", glob.glob(folder + "/__*"), [])
-    for state in ("exists", "does not exist"):
+    for state in ("exists", "cannot be written", "does not exist"):
         if state == "does not exist":
             for name in names:
                 os.remove(f"{folder}/{name}")
-        for name in names:
-            with open(f"{folder}/__bak__{name}", "w") as other:
+        others = [f"{folder}/{prefix}{name}" for prefix in ("__bak__", "__tmp__") for name in names]
+        for path in others:
+            with open(path, "w") as other:
                 other.write("other")
-        error = stitch(old)
-        check(f"Stitch leaves other __bak__ files alone when the output {state}",
-              (error, [open(path).read() for path in glob.glob(folder + "/__*")]), ("", ["other"] * 3))
+        error = stitch_without(names[1]) if state == "cannot be written" else stitch(old)
+        left = [path.replace("\\", "/") for path in glob.glob(folder + "/__*")]
+        check(f"Stitch leaves other __bak__ and __tmp__ files alone when the output {state}",
+              (bool(error), sorted(left), {open(path).read() for path in left}),
+              (state == "cannot be written", sorted(others), {"other"}))
 
     node = hou.node("/obj").createNode("geo").createNode("USD_Stitch_Export")
     sync, clip, version = (node.parm(p) for p in ("sync_version", "clip_version", "version"))
