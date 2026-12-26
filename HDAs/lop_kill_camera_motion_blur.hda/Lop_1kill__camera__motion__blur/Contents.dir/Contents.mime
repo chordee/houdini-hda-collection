@@ -139,7 +139,7 @@ for path in paths:
     moving = parents_move(cam_prim)
     world = UsdGeom.Xformable(cam_prim).ComputeLocalToWorldTransform(hou.frame())
     for attr in cam_prim.GetAttributes():
-        if not attr.GetNumTimeSamples():
+        if not (attr.GetNumTimeSamples() or attr.HasSpline()):
             continue
         attr_val = attr.Get(hou.frame())
         attr.Clear()

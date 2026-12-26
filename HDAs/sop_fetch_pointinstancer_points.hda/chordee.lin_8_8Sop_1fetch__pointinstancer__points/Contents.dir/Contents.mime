@@ -187,11 +187,12 @@ for path in paths:
     else:
         scale_val = np.array(scale_val, dtype=np.float32)
 
-    # USD uses the full precision orientations whenever they are there.
-    orient_attr = instancer.GetOrientationsfAttr().Get(frame)
-    if not orient_attr:
-        orient_attr = instancer.GetOrientationsAttr().Get(frame)
-    if orient_attr is not None:
+    # USD uses the full precision orientations when their first sample has any.
+    orient_source = instancer.GetOrientationsfAttr()
+    if not orient_source.Get(Usd.TimeCode.EarliestTime()):
+        orient_source = instancer.GetOrientationsAttr()
+    orient_attr = orient_source.Get(frame)
+    if orient_attr:
         orient_val = np.array([list(x.GetImaginary()) + [x.GetReal()] for x in orient_attr], dtype=np.float32)
     else:
         orient_val = np.tile(np.array([0.0, 0.0, 0.0, 1.0], dtype=np.float32), (pos_val.shape[0], 1))

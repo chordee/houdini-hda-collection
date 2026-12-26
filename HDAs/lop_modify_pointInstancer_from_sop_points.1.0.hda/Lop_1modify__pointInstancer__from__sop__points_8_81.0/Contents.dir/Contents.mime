@@ -459,8 +459,10 @@ if(_positions)  usd_setattrib(0, s@primpath, 'positions', positions);
 if(_scales) usd_setattrib(0, s@primpath, 'scales', scales);
 if(_protoindices)   usd_setattrib(0, s@primpath, 'protoIndices', protoIndices);
 if(_orients){
-    // USD ignores orientations when orientationsf is there.
-    vector4 precise[] = usd_attrib(0, s@primpath, 'orientationsf');
+    // USD ignores orientations when the first sample of orientationsf has any.
+    float samples[] = usd_attribtimesamples(0, s@primpath, 'orientationsf');
+    float first = len(samples) ? samples[0] : 0;
+    vector4 precise[] = usd_attrib(0, s@primpath, 'orientationsf', first);
     usd_setattrib(0, s@primpath, len(precise) ? 'orientationsf' : 'orientations', orientations);
 }
 if(_invisible){

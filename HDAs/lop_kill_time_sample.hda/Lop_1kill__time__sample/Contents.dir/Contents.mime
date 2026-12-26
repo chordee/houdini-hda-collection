@@ -185,7 +185,7 @@ from pxr import Sdf
 for path in paths:
     prim = stage.GetPrimAtPath(path)
     for attr in prim.GetAttributes():
-        if not attr.GetNumTimeSamples():
+        if not (attr.GetNumTimeSamples() or attr.HasSpline()):
             continue
         val = attr.Get(frame)
         attr.Clear()
