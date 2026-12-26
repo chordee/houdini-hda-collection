@@ -176,7 +176,7 @@ Finds the point where two lines cross. The lines count as infinitely long, so th
 > Input 2: Second line, one polyline with two points  
 > Output: The crossing point, or nothing when the lines miss each other by more than Tolerance allows
 
-* Tolerance: Lines that miss each other by less than about half this distance still give a point close to both.
+* Tolerance: Lines that miss each other by less than this distance still give a point close to both.
 
 ---
 

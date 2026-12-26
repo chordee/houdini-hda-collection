@@ -25,4 +25,4 @@ Crossing Point:
 
 Tolerance:
     #id: tolerance
-    Lines that miss each other by less than about half this distance still give a point close to both.
+    Lines that miss each other by less than this distance still give a point close to both.

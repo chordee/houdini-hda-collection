@@ -214,7 +214,7 @@ vex_threadjobsize	[ 0	locks=0 ]	(	1024	)
 snippet	[ 0	locks=0 ]	(	"
 vector orig_pos = point(0, 'P', primpoints(0, 0)[1]);
 vector v1 = point(0, 'P', primpoints(0, 0)[0]) - orig_pos;
-vector v2 = point(0, 'P', primpoints(0, 1)[0]) - orig_pos;
+vector v2 = point(0, 'P', primpoints(0, 1)[0]) - point(0, 'P', primpoints(0, 1)[1]);
 
 vector up = cross(normalize(v1), normalize(v2));
 
