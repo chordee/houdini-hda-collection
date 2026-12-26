@@ -158,7 +158,7 @@ else:
     prototype = stage.GetPrimAtPath(prim).GetPrototype()
     prototype_children_list = list()
     prototype_children_list = AllPrototypeChildren(prototype_children_list, prototype)
-    paths = [str(x.GetPath()) for x in prototype_children_list]
+    paths = [str(x.GetPath()) for x in [prototype] + prototype_children_list]
     prim = str(prototype.GetPath())
     instanceable = True
 

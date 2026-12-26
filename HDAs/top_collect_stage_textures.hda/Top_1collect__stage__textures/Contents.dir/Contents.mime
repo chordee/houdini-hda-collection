@@ -161,15 +161,20 @@ for prim in prims:
     for attr in attrs:
         val = attr.Get()
         if type(val) is Sdf.AssetPath and val.path:
-            texture_path = val.resolvedPath
-            if not texture_path:
-                # USD does not resolve <UDIM>, so start from the layer that
-                # holds the path.
+            texture_col = [val.resolvedPath] if os.path.isfile(val.resolvedPath) else []
+            if UsdShade.UdimUtils.IsUdimIdentifier(val.path):
+                # USD does not resolve <UDIM>, so look for the tiles from the
+                # layer that holds the path.
                 spec = next(x for x in attr.GetPropertyStack() if x.HasDefaultValue())
-                texture_path = spec.layer.ComputeAbsolutePath(val.path)
-            texture_path_pattern = Path(texture_path).as_posix().replace('<UDIM>', '*')
-            texture_col = glob.glob(texture_path_pattern)
+                tiles = UsdShade.UdimUtils.ResolveUdimTilePaths(val.path, spec.layer)
+                if tiles:
+                    # That stops at tile 1100, so find the rest from the first.
+                    first, tile = tiles[0]
+                    suffix = val.path.split('<UDIM>')[1]
+                    prefix = Path(first).as_posix()[:-len(tile + suffix)]
+                    texture_col = glob.glob(glob.escape(prefix) + '[0-9]' * 4 + glob.escape(suffix))
             for source_path in texture_col:
+                source_path = Path(source_path).as_posix()
                 destinate_path = source_path.replace(texture_root_path, destinate_root_path)
                 source_list.append(Path(source_path))
                 destinate_list.append(Path(destinate_path))

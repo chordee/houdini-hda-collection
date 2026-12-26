@@ -1,7 +1,7 @@
 """Checks the USD nodes against small stages with known values.
 
 Run from the repository root, for every group or only the named ones:
-    hython tests/verify_usd_nodes.py [time instancer binding extents textures clip stitch]
+    hython tests/verify_usd_nodes.py [time instancer binding classes extents textures clip stitch]
 """
 import glob
 import itertools
@@ -88,7 +88,13 @@ for t in (1, 2, 3):
             ("still points and parent", """
 UsdGeom.Mesh.Define(stage, '/w/m').CreatePointsAttr([(1, 0, 0)])
 UsdGeom.Xform.Define(stage, '/w').AddTranslateOp().Set(Gf.Vec3d(0, 5, 0))
-""", (1, 5, 0))):
+""", (1, 5, 0)),
+            ("points that start after the parent", MOVING_MESH + "mesh.GetPointsAttr().ClearAtTime(1)\n",
+             (2, 20, 0)),
+            ("a first sample without points", MOVING_MESH + "mesh.GetPointsAttr().Set(Sdf.ValueBlock(), 1)\n",
+             (2, 20, 0)),
+            ("another mesh without points", MOVING_MESH + "UsdGeom.Mesh.Define(stage, '/w/empty')\n",
+             (1, 10, 0))):
         node = lop("create_mesh_rest_primvar_layer", build, root_prim="/w")
         rests = []
         for frame in (1, 3):
@@ -174,6 +180,24 @@ for name in ('red', 'blue'):
           (["/materials/red"], ["material:binding:collection:red"]))
 
 
+def verify_classes(folder):
+    for label, build, want in (
+            ("without children", "", ["/__CLASS__/a"]),
+            ("with children", "stage.DefinePrim('/source/b/c', 'Mesh')\n",
+             ["/__CLASS__/a", "/__CLASS__/a/b", "/__CLASS__/a/b/c"])):
+        node = lop("create_class_from_primtive", build + """
+stage.DefinePrim('/source', 'Mesh')
+prim = stage.DefinePrim('/world/a')
+prim.GetReferences().AddInternalReference('/source')
+prim.SetInstanceable(True)
+""", primitive="/world/a", inherit=1)
+        stage = node.stage()
+        check(f"Create Class, instance {label}",
+              ([str(p.GetPath()) for p in Usd.PrimRange(stage.GetPrimAtPath("/__CLASS__"), Usd.PrimIsDefined)][1:],
+               [str(p) for p in stage.GetPrimAtPath("/world/a").GetInherits().GetAllDirectInherits()]),
+              (want, ["/__CLASS__/a"]))
+
+
 def verify_extents(folder):
     box = hou.node("/obj").createNode("geo").createNode("box")
     box.parm("sizex").setExpression("$F * 2")
@@ -192,12 +216,12 @@ def verify_extents(folder):
 
 def verify_textures(folder):
     os.makedirs(folder + "/set/tex")
-    names = ["full.png", "near.png", "tiles.1001.png", "tiles.1002.png"]
+    names = ["full.png", "near.png", "plain.1001.png", "plain.1101.png", "tiles.1001.png", "tiles.1002.png"]
     for name in names:
         open(f"{folder}/set/tex/{name}", "w").close()
     stage = Usd.Stage.CreateNew(folder + "/set/materials.usda")
     for name, path in (("full", folder + "/set/tex/full.png"), ("near", "./tex/near.png"),
-                       ("tiles", "./tex/tiles.<UDIM>.png"), ("empty", "")):
+                       ("tiles", "./tex/tiles.<UDIM>.png"), ("plain", "tex/plain.<UDIM>.png"), ("empty", "")):
         shader = UsdShade.Shader.Define(stage, "/materials/" + name)
         shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(path))
     stage.Save()
@@ -311,6 +335,16 @@ def verify_stitch(folder):
     check("Stitch, second export has the new points", [tuple(points.Get(t)[0]) for t in (1, 3)],
           [(2, 1, 0), (2, 3, 0)])
     check("Stitch leaves no temporary files", glob.glob(folder + "/__*"), [])
+    for state in ("exists", "does not exist"):
+        if state == "does not exist":
+            for name in names:
+                os.remove(f"{folder}/{name}")
+        for name in names:
+            with open(f"{folder}/__bak__{name}", "w") as other:
+                other.write("other")
+        error = stitch(old)
+        check(f"Stitch leaves other __bak__ files alone when the output {state}",
+              (error, [open(path).read() for path in glob.glob(folder + "/__*")]), ("", ["other"] * 3))
 
     node = hou.node("/obj").createNode("geo").createNode("USD_Stitch_Export")
     sync, clip, version = (node.parm(p) for p in ("sync_version", "clip_version", "version"))

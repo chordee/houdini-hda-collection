@@ -1,6 +1,7 @@
 """USD value clip stitching for the Usd Stitch Export SOP."""
 
 import os
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 
 import hou
@@ -119,7 +120,9 @@ def _replace_files(temps, outs):
     The clip, topology and manifest only work together, so a file that cannot be
     replaced must not leave the others from a different export.
     """
-    backups = [_prefixed_path('__bak__', out) for out in outs]
+    # A failed restore leaves backups behind that hold the only old copy.
+    prefix = '__bak__%s__' % uuid.uuid4().hex[:8]
+    backups = [_prefixed_path(prefix, out) for out in outs]
     moved = []
     placed = []
     try:
@@ -138,12 +141,12 @@ def _replace_files(temps, outs):
                 os.replace(backup, out)
         except OSError as restore_exc:
             state = ('The existing files could not all be put back: %s\nThey are '
-                     'next to the output, named __bak__*.' % restore_exc)
+                     'next to the output, named %s*.' % (restore_exc, prefix))
         raise hou.NodeError(
             'Cannot write the value clip: %s\nThe file is most likely held open '
             'by another process. Close whatever has it open and try again. %s'
             % (exc, state))
-    _remove_files(backups)
+    _remove_files([backup for backup, _ in moved])
     for out in outs:
         hou.lop.reloadLayer(out)
 
