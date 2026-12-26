@@ -160,9 +160,14 @@ for prim in prims:
     attrs = [shader_input.GetAttr() for shader_input in inputs]
     for attr in attrs:
         val = attr.Get()
-        if type(val) is Sdf.AssetPath:
-            texture_path = val.path
-            texture_path_pattern = texture_path.replace('<UDIM>', '*')
+        if type(val) is Sdf.AssetPath and val.path:
+            texture_path = val.resolvedPath
+            if not texture_path:
+                # USD does not resolve <UDIM>, so start from the layer that
+                # holds the path.
+                spec = next(x for x in attr.GetPropertyStack() if x.HasDefaultValue())
+                texture_path = spec.layer.ComputeAbsolutePath(val.path)
+            texture_path_pattern = Path(texture_path).as_posix().replace('<UDIM>', '*')
             texture_col = glob.glob(texture_path_pattern)
             for source_path in texture_col:
                 destinate_path = source_path.replace(texture_root_path, destinate_root_path)
