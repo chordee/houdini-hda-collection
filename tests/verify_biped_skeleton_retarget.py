@@ -151,7 +151,7 @@ class Biped:
 
     def with_fingertip_helpers(self):
         """Hangs corrective joints from the last finger joints, placed like MetaHuman's. One of
-        them has a name that starts like a fingertip's."""
+        them has a name that ends like a fingertip's."""
         helped = copy.deepcopy(self)
         for side in "LR":
             across = self.place(f"{side}Pinky0") - self.place(f"{side}Index0")
@@ -160,11 +160,20 @@ class Biped:
                 last, place = self.key[f"{side}{finger}2"], self.place(f"{side}{finger}2")
                 bone = place - self.place(f"{side}{finger}1")
                 beside = np.linalg.norm(bone) * across
-                half, bulge = f"{side}{finger}_half", f"{side}{finger}_tip_bulge"
+                half, bulge = f"{side}{finger}_half", f"{last}_corrective_end"
                 helped.add(half, last, place + 0.01 * beside)
                 helped.add(half + "_side", half, place + 0.3 * beside)
                 helped.add(bulge, last, place + 0.4 * bone + 0.4 * beside)
         return helped
+
+    def with_fingertips_last(self):
+        """Lists the fingertips after every other joint."""
+        moved = self.without_fingertips()
+        for key in self.key.keys() - moved.key.keys():
+            i = self.names.index(self.key[key])
+            moved.add(self.names[i], self.names[self.parents[i]], self.rest[i])
+            moved.key[key] = self.names[i]
+        return moved
 
     def geometry(self, pose=None, travel=(0, 0, 0)):
         turns = {self.key[k]: r for k, r in (pose or {}).items()}
@@ -321,26 +330,22 @@ def geometry_problem(biped, geo):
 
 
 def neck_problem(source, posed, target, geo):
-    """Checks that the neck and head turn as far from rest as the source's, and that the joints
-    between them share the turn evenly."""
+    """Checks that the neck and head turn as far from rest as the source's, and that each joint
+    between them adds an even share of the turn."""
     def turns(biped, geo):
         turn = {p.attribValue("name"): np.reshape(p.attribValue("transform"), (3, 3))
                 for p in geo.points()}
         neck, head = [biped.names.index(biped.key[key]) for key in ("neck", "head")]
         return [turn[name] for name in biped.names[neck:head + 1]]
 
-    def angle(a, b):
-        return np.degrees(np.arccos(np.clip((np.trace(a @ b.T) - 1) / 2, -1, 1)))
-
     expected, actual = turns(source, posed), turns(target, geo)
-    for part, end in (("neck", 0), ("head", -1)):
-        off = angle(expected[end], actual[end])
-        if off > 1:
-            return f"the {part} is turned {off:.1f} degrees away from the source's"
-    share = angle(expected[0], expected[-1]) / (len(actual) - 1)
-    bend = max(angle(a, b) for a, b in zip(actual, actual[1:]))
-    if bend > share + 1:
-        return f"one neck joint turns {bend:.1f} degrees where an even share is {share:.1f}"
+    first, last = [hou.Quaternion(hou.Matrix3(expected[i].tolist())) for i in (0, -1)]
+    for i, turn in enumerate(actual):
+        share = i / (len(actual) - 1)
+        wanted = first.slerp(last, share).extractRotationMatrix3().asTupleOfTuples()
+        off = np.degrees(np.arccos(np.clip((np.trace(turn @ np.transpose(wanted)) - 1) / 2, -1, 1)))
+        if not off <= 1:
+            return f"the joint {share:.0%} along the neck is turned {off:.1f} degrees away"
     return ""
 
 
@@ -377,18 +382,21 @@ def input_problems(net, target, source):
     if actual.attribValue("clipinfo").get("rate") != 30:
         yield "the output does not have the source's clipinfo"
 
-    bare = target.without_fingertips()
-    helped = bare.with_fingertip_helpers()
+    bare, helped = target.without_fingertips(), target.with_fingertip_helpers()
     pose = next(poses(target))
-    for side, inputs in (
-            ("target", [(b.geometry(), posed, rest) for b in (bare, helped)]),
-            ("source", [(rest, b.geometry(*pose), b.geometry()) for b in (bare, helped)])):
-        plain, actual = [np.reshape(create_node(net, *geos)[0].geometry()
-                                    .pointFloatAttribValues("transform"), (-1, 9))
-                         for geos in inputs]
-        same = np.abs(actual[:len(plain)] - plain).max() <= 0.01
-        if not same or not np.isfinite(actual).all():
-            yield f"corrective joints at the {side}'s fingertips turn its fingers"
+    for label, plain, crowded in (
+            ("in place of", bare, bare.with_fingertip_helpers()),
+            ("listed after", target, helped),
+            ("listed before", target, helped.with_fingertips_last())):
+        for side, inputs in (
+                ("target", [(b.geometry(), posed, rest) for b in (plain, crowded)]),
+                ("source", [(rest, b.geometry(*pose), b.geometry()) for b in (plain, crowded)])):
+            before, after = [{p.attribValue("name"): p.attribValue("transform")
+                              for p in create_node(net, *geos)[0].geometry().points()}
+                             for geos in inputs]
+            off = np.abs(np.subtract([after[name] for name in before], list(before.values())))
+            if not off.max() <= 0.01 or not np.isfinite(list(after.values())).all():
+                yield f"corrective joints {label} the {side}'s fingertips turn its fingers"
 
     flat = copy.deepcopy(source)
     for finger in ("Middle", "Pinky"):
