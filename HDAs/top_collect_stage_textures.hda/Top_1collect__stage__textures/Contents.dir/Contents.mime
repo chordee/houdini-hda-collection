@@ -147,8 +147,9 @@ from pathlib import Path
 rule = hou.LopSelectionRule('%type:Shader')
 paths = rule.expandedPaths(stage = stage)
 prims = [stage.GetPrimAtPath(path) for path in paths]
-texture_root_path = parent_node.parm('texture_root_path').eval()
-destinate_root_path = parent_node.parm('copy_to').eval()
+hip = hou.text.expandString('$HIP')
+texture_root_path = hou.text.abspath(parent_node.parm('texture_root_path').eval(), hip)
+destinate_root_path = hou.text.abspath(parent_node.parm('copy_to').eval(), hip)
 
 source_list = []
 destinate_list = []

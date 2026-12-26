@@ -82,6 +82,18 @@ for t in (1, 2, 3):
     if not error:
         check("Kill Camera Motion Blur changes the animated attribute only",
               values(node.stage().GetPrimAtPath("/cam")), {"focalLength": (20.0, [])})
+    spline = """
+from pxr import Ts
+spline = Ts.Spline('float')
+for t in (1, 3):
+    knot = Ts.Knot('float')
+    knot.SetTime(t), knot.SetValue(10.0 * t), knot.SetNextInterpolation(Ts.InterpLinear)
+    spline.SetKnot(knot)
+UsdGeom.Camera.Define(stage, '/cam').CreateFocalLengthAttr().SetSpline(spline)
+"""
+    for name, parms in (("kill_time_sample", {"primitives": "/cam"}), ("kill_camera_motion_blur", {})):
+        lens = UsdGeom.Camera(lop(name, spline, **parms).stage().GetPrimAtPath("/cam")).GetFocalLengthAttr()
+        check(f"{name} holds an attribute with a spline", [lens.Get(t) for t in (1, 2, 3)], [20, 20, 20])
     for label, build, own_place in (
             ("the camera moves", "move, still = '/rig/cam', '/rig'", False),
             ("its parent moves", "move, still = '/rig', '/rig/cam'", True)):
@@ -166,8 +178,16 @@ def verify_instancer(folder):
         got = fetch(build)[1].geometry().pointFloatAttribValues("orient")[:4]
         check(f"Fetch PointInstancer, orient from {label}", got, want)
 
+    late = "inst.CreateOrientationsfAttr().Set([], 1); inst.GetOrientationsfAttr().Set([Gf.Quatf({}, 0, {}, 0)] * 2, 2);"
+    got = fetch(half.format(0, 1) + late.format(1, 0))[1].geometry().pointFloatAttribValues("orient")[:4]
+    check("Fetch PointInstancer, orient when orientationsf starts empty", got, HALF_TURN)
+
     for label, build in (
             ("no ids", half.format(1, 0)),
+            ("orientationsf that is empty at this frame", half.format(1, 0) + """
+inst.CreateOrientationsfAttr().Set([Gf.Quatf(1, 0, 0, 0)] * 2, 1)
+inst.GetOrientationsfAttr().Set([], 2)
+"""),
             ("sparse ids and orientationsf", full.format(1, 0) + "inst.CreateIdsAttr([10, 20])")):
         source, points = fetch(build)
         edit = net.createNode("attribwrangle")
@@ -259,6 +279,16 @@ def verify_textures(folder):
               sorted(os.listdir(copy + "/tex")) if os.path.isdir(copy + "/tex") else [], names)
 
 
+    hip = hou.hipFile.name()
+    hou.hipFile.setName(folder + "/scene.hip")
+    node.parm("texture_root_path").set("set")
+    node.parm("copy_to").set("relative")
+    node.cookWorkItems(block=True)
+    hou.hipFile.setName(hip)
+    check("Collect Stage Textures copies with folders relative to the scene",
+          sorted(os.listdir(folder + "/relative/tex")) if os.path.isdir(folder + "/relative/tex") else [], names)
+
+
 def verify_clip(folder):
     net = hou.node("/obj").createNode("geo")
     grid = net.createNode("grid")
@@ -337,7 +367,8 @@ def verify_stitch(folder):
     old, new = sequence(1), sequence(2)
     check("Stitch, first export", stitch(old), "")
     before = contents()
-    for name in names:
+    # Other systems replace a file that is open.
+    for name in names if os.name == "nt" else ():
         with open(f"{folder}/{name}", "rb"):
             error = stitch(new)
         check(f"Stitch, {name} is locked: stops and keeps the old set",
@@ -378,6 +409,38 @@ def verify_stitch(folder):
         check(f"Stitch leaves other __bak__ and __tmp__ files alone when the output {state}",
               (bool(error), sorted(left), {open(path).read() for path in left}),
               (state == "cannot be written", sorted(others), {"other"}))
+
+    stitch(old)
+    before = contents()
+
+    def broken(source, target):
+        if ("__tmp__" in source and target.endswith(names[2])) or ("__bak__" in source and target.endswith(names[0])):
+            raise PermissionError(13, "Access is denied", target)
+        real(source, target)
+    os.replace = broken
+    try:
+        error = stitch(new)
+    finally:
+        os.replace = real
+    check("Stitch, one file cannot be put back: names it and puts back the others",
+          (names[0] in error, names[1] in error, contents()[1:] == before[1:]), (True, False, True))
+
+    stitch(old)
+    clip = Sdf.Layer.FindOrOpen(folder + "/out.usd")
+    remove = os.remove
+
+    def keep(path):
+        if "__bak__" in path:
+            raise PermissionError(13, "Access is denied", path)
+        remove(path)
+    os.remove = keep
+    try:
+        error = stitch(new)
+    finally:
+        os.remove = remove
+    topology = Usd.Stage.Open(clip)
+    check("Stitch, an old file cannot be deleted: the export still counts and is loaded",
+          (error, topology.GetPrimAtPath("/Geometry").HasAttribute("size2")), ("", True))
 
     node = hou.node("/obj").createNode("geo").createNode("USD_Stitch_Export")
     sync, clip, version = (node.parm(p) for p in ("sync_version", "clip_version", "version"))

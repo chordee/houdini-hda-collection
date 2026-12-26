@@ -18,8 +18,8 @@ Stage LOP Node:
 
 Texture Root Path:
     #id: texture_root_path
-    The root directory prefix to match against texture paths found in the stage.
+    The root directory prefix to match against texture paths found in the stage. A relative path starts at `$HIP`.
 
 Copy To:
     #id: copy_to
-    Destination directory. Textures are copied here with the __Texture Root Path__ prefix replaced by this path.
+    Destination directory. Textures are copied here with the __Texture Root Path__ prefix replaced by this path. A relative path starts at `$HIP`.

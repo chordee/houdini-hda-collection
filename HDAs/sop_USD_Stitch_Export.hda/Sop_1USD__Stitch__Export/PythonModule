@@ -122,33 +122,43 @@ def _replace_files(temps, outs):
     """
     # A failed restore leaves backups behind that hold the only old copy.
     prefix = '__bak__%s__' % uuid.uuid4().hex[:8]
-    backups = [_prefixed_path(prefix, out) for out in outs]
-    moved = []
+    backups = {}
     placed = []
     try:
-        for out, backup in zip(outs, backups):
+        for out in outs:
             if os.path.isfile(out):
-                os.replace(out, backup)
-                moved.append((backup, out))
+                os.replace(out, _prefixed_path(prefix, out))
+                backups[out] = _prefixed_path(prefix, out)
         for temp, out in zip(temps, outs):
             os.replace(temp, out)
             placed.append(out)
     except OSError as exc:
+        stuck = []
+        for out in outs:
+            try:
+                if out in backups:
+                    os.replace(backups[out], out)
+                elif out in placed:
+                    os.remove(out)
+            except OSError:
+                stuck.append(out)
         state = 'The existing files have been left as they were.'
-        try:
-            _remove_files(placed)
-            for backup, out in moved:
-                os.replace(backup, out)
-        except OSError as restore_exc:
-            state = ('The existing files could not all be put back: %s\nThey are '
-                     'next to the output, named %s*.' % (restore_exc, prefix))
+        if stuck:
+            state = ('These files could not be put back as they were:\n%s\nThe '
+                     'old ones are next to them, named %s*.'
+                     % ('\n'.join(stuck), prefix))
         raise hou.NodeError(
             'Cannot write the value clip: %s\nThe file is most likely held open '
             'by another process. Close whatever has it open and try again. %s'
             % (exc, state))
-    _remove_files([backup for backup, _ in moved])
     for out in outs:
         hou.lop.reloadLayer(out)
+    for backup in backups.values():
+        try:
+            os.remove(backup)
+        except OSError as exc:
+            print('The new clip is in place, but an old file could not be '
+                  'deleted: %s' % exc)
 
 
 def _reanchor_topology(first_in_file, temp_topology, out_topology):
