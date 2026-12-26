@@ -178,15 +178,18 @@ source_stage = node.parent().input(0).stage()
 rule = hou.LopSelectionRule(primitives + ' >> & %type:Mesh')
 paths = rule.expandedPaths(stage = source_stage)
 
+# The rest pose must not move, so an animated mesh uses its first time sample.
+time = Usd.TimeCode.EarliestTime()
+
 for path in paths:
     over_prim = stage.OverridePrim(path)
     mesh_prim = source_stage.GetPrimAtPath(path)
     mesh = UsdGeom.Mesh(mesh_prim)
     points_attr = mesh.GetPointsAttr()
-    mesh_xform = mesh.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+    mesh_xform = mesh.ComputeLocalToWorldTransform(time)
     primvar_api = UsdGeom.PrimvarsAPI(over_prim)
     rest = primvar_api.CreatePrimvar(primvar_name, points_attr.GetTypeName(), 'vertex')
-    rest.Set([mesh_xform.Transform(x) for x in points_attr.Get()])
+    rest.Set([mesh_xform.Transform(x) for x in points_attr.Get(time)])
     
 "	)
 maintainstate	[ 0	locks=0 ]	(	"off"	)
