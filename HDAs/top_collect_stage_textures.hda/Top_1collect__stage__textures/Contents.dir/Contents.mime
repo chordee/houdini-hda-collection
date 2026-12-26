@@ -174,10 +174,12 @@ for prim in prims:
                     prefix = Path(first).as_posix()[:-len(tile + suffix)]
                     texture_col = glob.glob(glob.escape(prefix) + '[0-9]' * 4 + glob.escape(suffix))
             for source_path in texture_col:
-                source_path = Path(source_path).as_posix()
-                destinate_path = source_path.replace(texture_root_path, destinate_root_path)
-                source_list.append(Path(source_path))
-                destinate_list.append(Path(destinate_path))
+                source_path = Path(source_path)
+                destinate_path = source_path
+                if source_path.is_relative_to(texture_root_path):
+                    destinate_path = Path(destinate_root_path, source_path.relative_to(texture_root_path))
+                source_list.append(source_path)
+                destinate_list.append(destinate_path)
                 
 
 

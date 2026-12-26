@@ -226,13 +226,18 @@ def verify_textures(folder):
         shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(path))
     stage.Save()
     source = lop("sublayer", filepath1=folder + "/set/materials.usda")
-    node = hou.node("/obj").createNode("topnet").createNode("collect_stage_textures")
-    node.parm("lop_node").set(source.path())
-    node.parm("texture_root_path").set(folder + "/set")
-    node.parm("copy_to").set(folder + "/copy")
-    node.cookWorkItems(block=True)
-    check("Collect Stage Textures copies relative and UDIM paths",
-          sorted(os.listdir(folder + "/copy/tex")) if os.path.isdir(folder + "/copy/tex") else [], names)
+    for i, (label, root) in enumerate((
+            ("forward slashes", folder + "/set"),
+            ("the system's own slashes", os.path.normpath(folder + "/set")),
+            ("a slash at the end", folder + "/set/"))):
+        copy = f"{folder}/copy{i}"
+        node = hou.node("/obj").createNode("topnet").createNode("collect_stage_textures")
+        node.parm("lop_node").set(source.path())
+        node.parm("texture_root_path").set(root)
+        node.parm("copy_to").set(copy)
+        node.cookWorkItems(block=True)
+        check(f"Collect Stage Textures copies relative and UDIM paths, root with {label}",
+              sorted(os.listdir(copy + "/tex")) if os.path.isdir(copy + "/tex") else [], names)
 
 
 def verify_clip(folder):
