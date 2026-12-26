@@ -57,7 +57,7 @@ Output File:
 
 Check Time Samples:
     #id: check_time_samples
-    Before writing, opens every file in the frame range and stops if any of them is missing or carries no USD time samples under the Primitive. Without it such a frame still goes into the clip and resolves to nothing, with no error. Off by default, since it costs about a millisecond per file.
+    Before writing, opens every file in the frame range and stops if any of them carries no USD time samples under the Primitive. Without it such a frame still goes into the clip and resolves to nothing, with no error. Off by default, since it reads every file: about a millisecond for a small one, 20 for one with 90,000 points. Missing files always stop the write.
 
 Save to Disk:
     #id: execute

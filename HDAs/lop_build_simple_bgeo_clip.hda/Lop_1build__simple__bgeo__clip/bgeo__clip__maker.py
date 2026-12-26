@@ -44,8 +44,9 @@ usd_path = Path(usd_file_path)
 
 # Houdini runs a post-render script whether or not the render succeeded. Stop
 # here rather than let the missing layer surface as a USD traceback on top of
-# the error the ROP has already reported.
-if not usd_path.is_file():
+# the error the ROP has already reported, or change the files of an earlier
+# export.
+if node.errors() or not usd_path.is_file():
     raise hou.NodeError(
         'Clip topology layer was not written: %s' % usd_file_path)
 

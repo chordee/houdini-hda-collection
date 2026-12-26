@@ -213,7 +213,7 @@ Builds USD value clips from a bgeo sequence. Requires a `usdconfigure` SOP to se
 * Loop: Enable looping.
 * Primitive: Target USD primitive path (must match the prim path the bgeo imports to).
 * Output File: Path to write the clip USD file.
-* Check Time Samples: Before writing, open every file in the range and stop if any is missing or carries no USD time samples under the Primitive. Without it such a frame still goes into the clip and resolves to nothing, with no error. Off by default, since it costs about a millisecond per file.
+* Check Time Samples: Before writing, open every file in the range and stop if any carries no USD time samples under the Primitive. Without it such a frame still goes into the clip and resolves to nothing, with no error. Off by default, since it reads every file: about a millisecond for a small one, 20 for one with 90,000 points. Missing files always stop the write.
 * Save to Disk: Write the output USD file and generate the manifest sidecar.
 * Use Relative Paths: Write relative paths in the output USD.
 

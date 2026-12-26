@@ -4,6 +4,7 @@ Run from the repository root, for every group or only the named ones:
     hython tests/verify_usd_nodes.py [time instancer binding extents textures clip stitch]
 """
 import glob
+import itertools
 import os
 import sys
 import tempfile
@@ -224,12 +225,12 @@ def verify_clip(folder):
         config.parm(parm).set(value)
     config.parm("sampleframe").setExpression("$F")
 
-    def export(name, missing=None):
+    def export(name, missing=None, samples=1, last=4):
         for frame in range(1, 5):
             if frame != missing:
                 config.geometryAtFrame(frame).saveToFile(f"{folder}/{name}.{frame}.bgeo.sc")
         node = lop("build_simple_bgeo_clip", filepath=f"{folder}/{name}.$F.bgeo.sc", frame_range1=1,
-                   frame_range2=4, scene_range1=1, scene_range2=4, check_time_samples=1,
+                   frame_range2=last, scene_range1=1, scene_range2=last, check_time_samples=samples,
                    lopoutput=f"{folder}/{name}.usd")
         error_of(lambda: node.parm("execute").pressButton())
         return " ".join(node.node("usd_rop1").errors())
@@ -243,11 +244,20 @@ def verify_clip(folder):
         got, want = (list(UsdGeom.PrimvarsAPI(s.GetPrimAtPath(path)).GetPrimvar("st").ComputeFlattened(frame) or [])
                      for s in (clip, source))
         check(f"bgeo Clip, indexed uv at frame {frame}", got, want)
-    for missing in (1, 3, 4):
-        name = f"without{missing}"
-        error = export(name, missing)
-        check(f"bgeo Clip stops when frame {missing} is missing",
+    for samples, missing in itertools.product((0, 1), (1, 3, 4)):
+        label = f"frame {missing} is missing, Check Time Samples {'on' if samples else 'off'}"
+        name = f"without{missing}{samples}"
+        error = export(name, missing, samples)
+        check(f"bgeo Clip stops when {label}",
               (f"{name}.{missing}.bgeo.sc" in error, os.path.exists(f"{folder}/{name}.usd")), (True, False))
+        name = f"kept{missing}{samples}"
+        files = [f"{folder}/{name}{ending}" for ending in (".usd", ".manifest.usd")]
+        error = export(name, samples=samples, last=2)
+        before = [open(path, "rb").read() for path in files]
+        os.remove(f"{folder}/{name}.{missing}.bgeo.sc")
+        check(f"bgeo Clip keeps the earlier export when {label}",
+              (error, bool(export(name, missing, samples)), [open(path, "rb").read() for path in files] == before),
+              ("", True, True))
 
 
 def verify_stitch(folder):
