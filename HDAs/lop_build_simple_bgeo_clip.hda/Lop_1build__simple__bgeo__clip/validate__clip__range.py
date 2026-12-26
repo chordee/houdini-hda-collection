@@ -12,7 +12,8 @@ frame rather than just the template. A sequence written unevenly, some frames
 through a usdconfigure Sample Frame and some not, would otherwise reach the clip
 with frames that resolve to nothing.
 
-Missing files are left alone; the Load Layer upstream already reports those.
+A file that is missing or cannot be opened stops the write too. The Load Layer
+upstream reports only the template frame.
 """
 import hou
 from pxr import Sdf
@@ -24,10 +25,13 @@ primpath = asset.parm('primpath').evalAsString().strip()
 first = asset.parm('frame_range1').eval()
 last = asset.parm('frame_range2').eval()
 
+unopened = []
+
 for frame in range(first, last + 1):
     path = asset.parm('filepath').evalAsStringAtFrame(frame)
     layer = Sdf.Layer.FindOrOpen(path)
     if layer is None:
+        unopened.append('%d: %s' % (frame, path))
         continue
 
     sampled = []
@@ -45,3 +49,7 @@ for frame in range(first, last + 1):
         raise hou.NodeError(
             'This file carries no USD time samples, so its frame would resolve '
             'to nothing: %s' % path)
+
+if unopened:
+    raise hou.NodeError(
+        'These frames are missing or cannot be opened:\n' + '\n'.join(unopened))

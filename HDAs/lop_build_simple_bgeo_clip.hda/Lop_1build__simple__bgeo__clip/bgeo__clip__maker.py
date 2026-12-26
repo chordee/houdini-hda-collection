@@ -22,8 +22,6 @@ def copy_structure_no_values(src_path, dst_path, primpath=''):
 
         for src_attr in src_prim.GetAuthoredAttributes():
             attr_name = src_attr.GetName()
-            if attr_name.endswith(':indices'):
-                continue
             type_name_sdf = src_attr.GetTypeName() 
             custom = src_attr.IsCustom()           
             variability = src_attr.GetVariability() 
