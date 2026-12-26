@@ -271,7 +271,7 @@ Configures a USD primitive that is already on the stage to render as a Houdini O
 
 ## lop_kill_camera_motion_blur (LOP: Kill Camera Motion Blur)
 
-Removes all time samples from camera primitives to disable camera motion blur only.
+Removes all time samples from camera primitives to disable camera motion blur only. When a parent of the camera moves, the camera gets its world position at the current frame instead and no longer follows that parent.
 
 ## lop_kill_time_sample (LOP: Kill Time Sample)
 
