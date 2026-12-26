@@ -2486,7 +2486,13 @@ int is_numbered_after(const int geo, child, pt)
 int is_named_tip(const int geo, child, pt)
 {
     string name = point(geo, \"name\", pt), child_name = point(geo, \"name\", child);
-    return re_replace(\"End|Tip|end|tip\", \"#\", child_name) == re_replace(\"[0-9]+\", \"#\", name);
+    foreach (string tip; {\"End\", \"Tip\", \"end\", \"tip\"})
+    {
+        // Puts it in place of the last number
+        if (child_name == re_replace(\"[0-9]+(?=[^0-9]*$)\", tip, name))
+            return 1;
+    }
+    return 0;
 }
 
 // Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every

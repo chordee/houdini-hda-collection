@@ -133,6 +133,15 @@ class Biped:
                     parent = joint
         return bent
 
+    def with_prefix(self, prefix):
+        """Puts a prefix before every joint name, in place of any it has."""
+        renamed = copy.deepcopy(self)
+        new = {name: prefix + name.split(":")[-1] for name in self.names}
+        renamed.names = [new[name] for name in self.names]
+        renamed.undriven = [new[name] for name in self.undriven]
+        renamed.key = {key: new[name] for key, name in self.key.items()}
+        return renamed
+
     def with_hips_together(self):
         """Puts both hips in one place, where they do not tell left from right."""
         together = copy.deepcopy(self)
@@ -466,7 +475,8 @@ def main():
             print(f"FAIL {target.preset}: {problem}")
         cases = [(source, target, "") for source in BIPEDS]
         cases.append((BIPEDS[0], target.with_bent_fingers(), "target fingers bent "))
-        cases.append((target.with_bent_fingers(), BIPEDS[0], "source fingers bent "))
+        prefixed = target.with_bent_fingers().with_prefix("Blender1:")
+        cases.append((prefixed, BIPEDS[0], "source fingers bent, names prefixed "))
         for source, destination, note in cases:
             worst, problem = check_pair(net, source, destination)
             ok = not problem and worst[0] <= MAX_ANGLE
