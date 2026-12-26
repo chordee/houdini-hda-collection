@@ -165,17 +165,16 @@ for prim in prims:
             texture_col = [val.resolvedPath] if os.path.isfile(val.resolvedPath) else []
             if UsdShade.UdimUtils.IsUdimIdentifier(val.path):
                 # USD does not resolve <UDIM>, so look for the tiles from the
-                # layer that holds the path.
+                # layer that holds the path. Like USD, remove any .. first.
                 spec = next(x for x in attr.GetPropertyStack() if x.HasDefaultValue())
-                pattern = glob.escape(str(Path(spec.layer.realPath).parent / val.path))
+                pattern = glob.escape(os.path.abspath(Path(spec.layer.realPath).parent / val.path))
                 texture_col = glob.glob(pattern.replace('<UDIM>', '[0-9]' * 4))
                 if not texture_col:
                     # The path can also start from the resolver's search path.
                     tiles = UsdShade.UdimUtils.ResolveUdimTilePaths(val.path, spec.layer)
                     texture_col = [x for x, _ in tiles]
             for source_path in texture_col:
-                # The root is compared part by part, so a .. must not be left in.
-                source_path = Path(os.path.abspath(source_path))
+                source_path = Path(source_path)
                 destinate_path = source_path
                 if source_path.is_relative_to(texture_root_path):
                     destinate_path = Path(destinate_root_path, source_path.relative_to(texture_root_path))
