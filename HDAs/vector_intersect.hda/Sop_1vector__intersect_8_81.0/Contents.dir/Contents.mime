@@ -224,6 +224,10 @@ v@orig_pos = orig_pos;
 3@mmm = mmm;
 f@bias = abs(v@P.y);
 
+// Parallel lines and lines without a length have no single crossing, so give
+// them a distance that no tolerance accepts.
+if(length(up) < 1e-4)  f@bias = 1e30;
+
 //v@P *= mmm;
 
 //v@P += orig_pos;"	)

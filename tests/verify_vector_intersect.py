@@ -20,6 +20,13 @@ LINES = [
     ("corner", (CENTER, RIGHT), (CENTER, UP)),
     ("lines that cross beyond their ends", ((-2, 0, 0), LEFT), (UP, (0, 2, 0))),
 ]
+NO_CROSSING = [
+    ("parallel", (LEFT, RIGHT), ((-1, 1, 0), (1, 1, 0))),
+    ("parallel, close", (LEFT, RIGHT), ((-1, 0.001, 0), (1, 0.001, 0))),
+    ("on the same line", (LEFT, RIGHT), ((2, 0, 0), (3, 0, 0))),
+    ("no length", (LEFT, RIGHT), (CENTER, CENTER)),
+    ("no length, away from the line", (LEFT, RIGHT), (UP, UP)),
+]
 
 
 def crossing(net, first, second):
@@ -52,6 +59,16 @@ def main():
                 failures += not ok
                 print(f"{'ok  ' if ok else 'FAIL'} {label}, {gap:.3f} apart, "
                       f"from {a[0]} and {b[0]}: {len(points)} points")
+    for label, first, second in NO_CROSSING:
+        for a, b in ((first, second), (second, first), (first, second[::-1])):
+            points = crossing(net, a, b)
+            failures += len(points) > 0
+            print(f"{'FAIL' if points else 'ok  '} {label}, from {a[0]} and {b[0]}: {len(points)} points")
+    # One degree apart, crossing 2 units past the end of the first line.
+    points = crossing(net, (LEFT, RIGHT), ((3, 0, 0), (4, 0.01746, 0)))
+    ok = len(points) == 1 and np.linalg.norm(points[0] - (3, 0, 0)) < 0.1
+    failures += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} one degree apart: {points}")
     print(f"{failures} failed")
     return 1 if failures else 0
 
