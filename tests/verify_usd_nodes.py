@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 import hou
-from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade
+from pxr import Ar, Gf, Sdf, Usd, UsdGeom, UsdShade
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HALF_TURN = (0.0, 1.0, 0.0, 0.0)
@@ -303,6 +303,25 @@ shader.CreateInput('file', Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath('tex/tile
     check("Collect Stage Textures copies a UDIM path set in Houdini",
           sorted(os.listdir(folder + "/unsaved/tex")) if os.path.isdir(folder + "/unsaved/tex") else [],
           ["tiles.1001.png", "tiles.1002.png"])
+
+    # USD takes the folder of tile 1001, which is not the one next to the layer.
+    os.makedirs(folder + "/library/tex")
+    for name in ("library/tex/split.1001.png", "library/tex/split.1003.png", "set/tex/split.1002.png"):
+        open(f"{folder}/{name}", "w").close()
+    Ar.DefaultResolver.SetDefaultSearchPath([folder + "/library"])
+    stage = Usd.Stage.CreateNew(folder + "/set/split.usda")
+    shader = UsdShade.Shader.Define(stage, "/materials/split")
+    shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath("tex/split.<UDIM>.png"))
+    stage.Save()
+    node = hou.node("/obj").createNode("topnet").createNode("collect_stage_textures")
+    node.parm("lop_node").set(lop("sublayer", filepath1=folder + "/set/split.usda").path())
+    node.parm("texture_root_path").set(folder)
+    node.parm("copy_to").set(folder + "/split")
+    node.cookWorkItems(block=True)
+    Ar.DefaultResolver.SetDefaultSearchPath([])
+    check("Collect Stage Textures copies the UDIM tiles that a renderer reads",
+          sorted(name for _, _, found in os.walk(folder + "/split") for name in found),
+          ["split.1001.png", "split.1003.png"])
 
 
 def verify_clip(folder):
