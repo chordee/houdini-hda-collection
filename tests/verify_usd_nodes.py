@@ -318,10 +318,24 @@ shader.CreateInput('file', Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath('tex/tile
     node.parm("texture_root_path").set(folder)
     node.parm("copy_to").set(folder + "/split")
     node.cookWorkItems(block=True)
-    Ar.DefaultResolver.SetDefaultSearchPath([])
     check("Collect Stage Textures copies the UDIM tiles that a renderer reads",
           sorted(name for _, _, found in os.walk(folder + "/split") for name in found),
           ["split.1001.png", "split.1003.png"])
+
+    # The root holds the tiles, holds none of them, and is the folder to copy to.
+    tiles = ["split.1001.png", "split.1003.png"]
+    for root, copy, copied in (("library", "again", True), ("set", "outside", False), ("library", "library", True)):
+        node.parm("texture_root_path").set(f"{folder}/{root}")
+        node.parm("copy_to").set(f"{folder}/{copy}")
+        node.cookWorkItems(block=True)
+        check(f"Collect Stage Textures cooked again from {root} to {copy}",
+              os.path.isfile(f"{folder}/{copy}/tex/split.1001.png"), copied)
+        node.dirtyAllWorkItems(True)
+        check(f"Collect Stage Textures from {root} to {copy}, deleting the results keeps the sources",
+              sorted(os.listdir(folder + "/library/tex")), tiles)
+    check("Collect Stage Textures, deleting the results deletes the copies",
+          os.path.isfile(folder + "/again/tex/split.1001.png"), False)
+    Ar.DefaultResolver.SetDefaultSearchPath([])
 
 
 def verify_clip(folder):
