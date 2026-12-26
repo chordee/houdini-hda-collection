@@ -26,7 +26,7 @@ Positions:
 
 Orientations:
     #id: orientations
-    Update `orientations` from the SOP `orient` point attribute.
+    Update `orientations` from the SOP `orient` point attribute, or `orientationsf` if the PointInstancer has it.
 
 Scales:
     #id: scales
@@ -38,4 +38,4 @@ ProtoIndices:
 
 InvisibleIds:
     #id: invisibleIds
-    Update `invisibleIds` from the SOP `invisible` point attribute.
+    Update `invisibleIds` from the SOP `invisible` point attribute. If the PointInstancer has `ids`, the points must be in the same order.
