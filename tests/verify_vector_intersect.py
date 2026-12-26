@@ -64,11 +64,24 @@ def main():
             points = crossing(net, a, b)
             failures += len(points) > 0
             print(f"{'FAIL' if points else 'ok  '} {label}, from {a[0]} and {b[0]}: {len(points)} points")
-    # One degree apart, crossing 2 units past the end of the first line.
-    points = crossing(net, (LEFT, RIGHT), ((3, 0, 0), (4, 0.01746, 0)))
-    ok = len(points) == 1 and np.linalg.norm(points[0] - (3, 0, 0)) < 0.1
-    failures += not ok
-    print(f"{'ok  ' if ok else 'FAIL'} one degree apart: {points}")
+    for label, first, second, want, near in (
+            ("one degree apart, past the end", (LEFT, RIGHT), ((3, 0, 0), (4, 0.01746, 0)), (3, 0, 0), 0.001),
+            ("long lines 0.003 degrees apart", ((-1000, 0, 0), (1000, 0, 0)),
+             ((-1000, -0.05, 0), (1000, 0.05, 0)), CENTER, 0.01)):
+        for a, b in ((first, second), (second, first), (first, second[::-1])):
+            points = crossing(net, a, b)
+            ok = len(points) == 1 and np.linalg.norm(points[0] - want) < near
+            failures += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} {label}, from {a[0]} and {b[0]}: {points}")
+    # Rounding of the positions leaves parallel lines slightly off.
+    rng = np.random.default_rng(1)
+    found = 0
+    for _ in range(200):
+        start, along, aside = rng.uniform(-10, 10, (3, 3))
+        aside *= 10 ** rng.uniform(-4, 0)
+        found += len(crossing(net, (start, start + along), (start + aside, start + aside + along * rng.uniform(-2, 2))))
+    failures += found > 0
+    print(f"{'FAIL' if found else 'ok  '} 200 random parallel pairs: {found} points")
     print(f"{failures} failed")
     return 1 if failures else 0
 
