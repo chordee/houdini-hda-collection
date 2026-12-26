@@ -64,7 +64,7 @@ Time Codes per Second:
 
 Stitch Value Clip:
     #id: execute2
-    Stitches the exported sequence into a USD value clip. Validates the whole frame range first and reports every missing or unreadable frame at once, without writing any output. Also rejects a frame Inc other than 1, and an Import Path Prefix that does not exist in the exported files.
+    Stitches the exported sequence into a USD value clip. Validates the whole frame range first and reports every missing or unreadable frame at once, without writing any output. If a file of an earlier clip is locked, the whole earlier clip is kept. Also rejects a frame Inc other than 1, and an Import Path Prefix that does not exist in the exported files.
 
 Relative Asset Paths:
     #id: relativeassetpaths

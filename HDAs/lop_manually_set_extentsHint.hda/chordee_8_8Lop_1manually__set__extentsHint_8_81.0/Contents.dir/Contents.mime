@@ -136,24 +136,35 @@ setting = parent.parm('folders1').eval()
 if setting == 0:
     if time_depend:
         for f in range(start_frame, end_frame+1):
+            minvec = parent.parm('minvecx').tuple().evalAtFrame(f)
+            maxvec = parent.parm('maxvecx').tuple().evalAtFrame(f)
             api.SetExtentsHint((minvec, maxvec), time=f)
     else:
         api.SetExtentsHint((minvec, maxvec))
         
 elif setting == 1:
     sop_path = parent.parm('sop_path').eval()
-    geo = hou.node(sop_path).geometry()
+    sop = hou.node(sop_path)
     sop_type = parent.parm('sop_type').eval()
     sop_group = parent.parm('sop_group').eval()
-    if sop_type == 0:
-        bbox = geo.pointBoundingBox(sop_group)
-    else:
-        bbox = geo.primBoundingBox(sop_group)
-    minvec = tuple(bbox.minvec())
-    maxvec = tuple(bbox.maxvec())
     if time_depend:
-        api.SetExtentsHint((minvec, maxvec), time=hou.frame())
+        for f in range(start_frame, end_frame+1):
+            geo = sop.geometryAtFrame(f)
+            if sop_type == 0:
+                bbox = geo.pointBoundingBox(sop_group)
+            else:
+                bbox = geo.primBoundingBox(sop_group)
+            minvec = tuple(bbox.minvec())
+            maxvec = tuple(bbox.maxvec())
+            api.SetExtentsHint((minvec, maxvec), time=f)
     else:
+        geo = sop.geometry()
+        if sop_type == 0:
+            bbox = geo.pointBoundingBox(sop_group)
+        else:
+            bbox = geo.primBoundingBox(sop_group)
+        minvec = tuple(bbox.minvec())
+        maxvec = tuple(bbox.maxvec())
         api.SetExtentsHint((minvec, maxvec))
         
 elif setting == 2:

@@ -1,7 +1,7 @@
 vector step2uv(int _step, int ut, int vt){
     int ver = int(floor(float(_step) / float(ut)));
     int hor = mod(_step, ut);
-    float vv = 1 - (ver / float(vt));
+    float vv = 1 - ((ver + 1) / float(vt));
     float uu = (1.0-(float(hor)/float(ut-1))) * (1.0/float(ut)) * (ut-1);
     return vector(uu, vv, 0);
 }
@@ -19,7 +19,7 @@ shader volume_texture(
     output color Cout = color(0,0,0))
     {
         int total_tiles = u_tile * v_tile;
-        float phase = (1.0 - bb_pos[1]) * total_tiles;
+        float phase = clamp((1.0 - bb_pos[1]) * total_tiles, 0, total_tiles - 1);
         float blend = phase - floor(phase);
         int pre_step = int(floor(phase));
         int for_step = int(ceil(phase));

@@ -121,12 +121,34 @@ stage = node.editableStage()
 rule = hou.LopSelectionRule('%type:Camera')
 paths = rule.expandedPaths(stage = stage)
 
+from pxr import Sdf, UsdGeom
+
+def parents_move(prim):
+    xform = UsdGeom.Xformable(prim)
+    while not (xform and xform.GetResetXformStack()):
+        prim = prim.GetParent()
+        if prim.IsPseudoRoot():
+            return False
+        xform = UsdGeom.Xformable(prim)
+        if xform and xform.TransformMightBeTimeVarying():
+            return True
+    return False
+
 for path in paths:
     cam_prim = stage.GetPrimAtPath(path)
+    moving = parents_move(cam_prim)
+    world = UsdGeom.Xformable(cam_prim).ComputeLocalToWorldTransform(hou.frame())
     for attr in cam_prim.GetAttributes():
+        if not (attr.GetNumTimeSamples() or attr.HasSpline()):
+            continue
         attr_val = attr.Get(hou.frame())
         attr.Clear()
-        attr.Set(attr_val)"	)
+        attr.Set(Sdf.ValueBlock() if attr_val is None else attr_val)
+    if moving:
+        # The parents have to keep moving for everything else below them.
+        xform = UsdGeom.Xformable(cam_prim)
+        xform.MakeMatrixXform().Set(world)
+        xform.SetResetXformStack(True)"	)
 maintainstate	[ 0	locks=0 ]	(	"off"	)
 }
 

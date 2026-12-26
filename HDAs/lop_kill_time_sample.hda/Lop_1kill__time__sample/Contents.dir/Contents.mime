@@ -179,12 +179,17 @@ primpattern = node.node('..').parm('primitives').eval()
 frame = node.node('..').parm('frame').eval()
 rule = hou.LopSelectionRule(primpattern)
 paths = rule.expandedPaths(stage = stage)
+
+from pxr import Sdf
+
 for path in paths:
     prim = stage.GetPrimAtPath(path)
     for attr in prim.GetAttributes():
+        if not (attr.GetNumTimeSamples() or attr.HasSpline()):
+            continue
         val = attr.Get(frame)
         attr.Clear()
-        attr.Set(val)"	)
+        attr.Set(Sdf.ValueBlock() if val is None else val)"	)
 maintainstate	[ 0	locks=0 ]	(	"off"	)
 }
 

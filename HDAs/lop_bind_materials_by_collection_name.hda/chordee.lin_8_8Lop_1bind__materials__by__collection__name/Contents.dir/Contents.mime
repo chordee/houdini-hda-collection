@@ -124,8 +124,8 @@ if prim.IsValid():
     bind_api = UsdShade.MaterialBindingAPI(prim)
     for col in cols:
         mat_name  = col.GetName()
-        mat = UsdShade.Material.Define(stage, mats_path + '/' + mat_name)
-        if mat.GetPrim().IsValid():
+        mat = UsdShade.Material.Get(stage, mats_path + '/' + mat_name)
+        if mat:
             bind_api.Bind(col, mat)
         "	)
 maintainstate	[ 0	locks=0 ]	(	"off"	)

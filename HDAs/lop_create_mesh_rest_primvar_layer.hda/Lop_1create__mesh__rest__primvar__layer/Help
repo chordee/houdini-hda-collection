@@ -6,7 +6,7 @@
 
 == Overview ==
 
-Create Mesh Rest Primvar Layer traverses all mesh primitives under the specified root and writes a rest-position primvar using the current point positions. The output is a separate USD layer that can be composited over the animation layers.
+Create Mesh Rest Primvar Layer traverses all mesh primitives under the specified root and writes a rest-position primvar using the point positions in world space. An animated mesh uses its first time sample, so the rest pose does not move. The output is a separate USD layer that can be composited over the animation layers.
 
 This is commonly used to provide a stable reference pose for shaders that require a rest position (e.g. for noise anchoring or displacement baking).
 

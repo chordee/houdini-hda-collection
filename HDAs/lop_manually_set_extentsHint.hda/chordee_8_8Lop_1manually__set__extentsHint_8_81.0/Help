@@ -37,7 +37,7 @@ Max:
 
 Sop Path:
     #id: sop_path
-    Path to a SOP node. Bounds are computed from the SOP geometry.
+    Path to a SOP node. Bounds are computed from the SOP geometry. When __Time Dependent__ is enabled, the SOP is cooked on every frame of the range.
 
 Type:
     #id: sop_type

@@ -176,7 +176,7 @@ Finds the point where two lines cross. The lines count as infinitely long, so th
 > Input 2: Second line, one polyline with two points  
 > Output: The crossing point, or nothing when the lines miss each other by more than Tolerance allows
 
-* Tolerance: Lines that miss each other by less than about half this distance still give a point close to both.
+* Tolerance: Lines that miss each other by less than this distance still give a point close to both.
 
 ---
 
@@ -213,7 +213,7 @@ Builds USD value clips from a bgeo sequence. Requires a `usdconfigure` SOP to se
 * Loop: Enable looping.
 * Primitive: Target USD primitive path (must match the prim path the bgeo imports to).
 * Output File: Path to write the clip USD file.
-* Check Time Samples: Before writing, open every file in the range and stop if any carries no USD time samples under the Primitive. Without it such a file still goes into the clip and resolves to nothing, with no error. Off by default, since it costs about a millisecond per file.
+* Check Time Samples: Before writing, open every file in the range and stop if any carries no USD time samples under the Primitive. Without it such a frame still goes into the clip and resolves to nothing, with no error. Off by default, since it reads every file: about a millisecond for a small one, 20 for one with 90,000 points. Missing files always stop the write.
 * Save to Disk: Write the output USD file and generate the manifest sidecar.
 * Use Relative Paths: Write relative paths in the output USD.
 
@@ -237,7 +237,7 @@ Creates USD collections based on the material binding names of the source agent 
 
 ## lop_create_mesh_rest_primvar_layer (LOP: Create Mesh Rest Primvar Layer)
 
-Creates a USD layer that adds a rest primvar to mesh primitives.
+Creates a USD layer that adds a rest primvar to mesh primitives, from their point positions in world space. An animated mesh uses its first time sample, so the rest pose does not move.
 
 * Root Primitive: Root of the prim hierarchy to process.
 * Primvar Name: Name of the rest primvar (default: `rest`).
@@ -271,7 +271,7 @@ Configures a USD primitive that is already on the stage to render as a Houdini O
 
 ## lop_kill_camera_motion_blur (LOP: Kill Camera Motion Blur)
 
-Removes all time samples from camera primitives to disable camera motion blur only.
+Removes all time samples from camera primitives to disable camera motion blur only. When a parent of the camera moves, the camera gets its world position at the current frame instead and no longer follows that parent.
 
 ## lop_kill_time_sample (LOP: Kill Time Sample)
 
@@ -300,7 +300,7 @@ Manually sets `extentsHint` on a primitive from a manual value, SOP node, geomet
 * Time Dependent: Enable per-frame time sampling.
 * Start/End: Frame range (when Time Dependent is enabled).
 * Manually: Min/Max bound values.
-* From SOP: SOP Path, Group Type, Group name.
+* From SOP: SOP Path, Group Type, Group name. With Time Dependent, the SOP is cooked on every frame of the range.
 * From Files: File path, Group Type, Group name.
 * From VDB Files: VDB file path.
 

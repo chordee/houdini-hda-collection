@@ -12,7 +12,7 @@ def copy_structure_no_values(src_path, dst_path, primpath=''):
         dst_layer = Sdf.Layer.CreateNew(dst_path)
     dst_stage = Usd.Stage.Open(dst_layer)
 
-    rule = hou.LopSelectionRule(primpath + '/**')
+    rule = hou.LopSelectionRule(primpath + ' >>')
     paths = rule.expandedPaths(stage = src_stage)
 
     for path in paths:
@@ -22,8 +22,6 @@ def copy_structure_no_values(src_path, dst_path, primpath=''):
 
         for src_attr in src_prim.GetAuthoredAttributes():
             attr_name = src_attr.GetName()
-            if attr_name.endswith(':indices'):
-                continue
             type_name_sdf = src_attr.GetTypeName() 
             custom = src_attr.IsCustom()           
             variability = src_attr.GetVariability() 
@@ -46,8 +44,9 @@ usd_path = Path(usd_file_path)
 
 # Houdini runs a post-render script whether or not the render succeeded. Stop
 # here rather than let the missing layer surface as a USD traceback on top of
-# the error the ROP has already reported.
-if not usd_path.is_file():
+# the error the ROP has already reported, or change the files of an earlier
+# export.
+if node.errors() or not usd_path.is_file():
     raise hou.NodeError(
         'Clip topology layer was not written: %s' % usd_file_path)
 

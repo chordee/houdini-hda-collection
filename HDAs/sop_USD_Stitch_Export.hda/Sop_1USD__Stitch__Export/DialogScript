@@ -126,7 +126,7 @@
         label   "Sync Version"
         type    toggle
         default { "1" }
-        parmtag { "script_callback" "if kwargs['parm'].eval() == 0:     kwargs['node'].parm('clip_version').setExpression('ch(\"version\")')" }
+        parmtag { "script_callback" "kwargs['node'].hdaModule().sync_clip_version(kwargs['node'])" }
         parmtag { "script_callback_language" "python" }
     }
     parm {

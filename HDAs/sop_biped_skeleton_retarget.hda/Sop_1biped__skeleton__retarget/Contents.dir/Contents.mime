@@ -2482,11 +2482,17 @@ int is_numbered_after(const int geo, child, pt)
         && re_replace(\"[0-9]+\", \"#\", child_name) == re_replace(\"[0-9]+\", \"#\", name);
 }
 
-// Tells LeftHandIndexEnd and index_tip_l as fingertips.
-int is_named_tip(const int geo, pt)
+// Tells index_tip_l, but not index_03_corrective_end_l, as the tip after index_03_l.
+int is_named_tip(const int geo, child, pt)
 {
-    string name = point(geo, \"name\", pt);
-    return re_match(\".*(End|Tip|_end|_tip)(_([LlRr]|[Ll]eft|[Rr]ight))?\", name);
+    string name = point(geo, \"name\", pt), child_name = point(geo, \"name\", child);
+    foreach (string tip; {\"End\", \"Tip\", \"end\", \"tip\"})
+    {
+        // Puts it in place of the last number
+        if (child_name == re_replace(\"[0-9]+(?=[^0-9]*$)\", tip, name))
+            return 1;
+    }
+    return 0;
 }
 
 // Lists a finger's three joints and its tip, with -1 for those it lacks. Biped Setup numbers every
@@ -2510,7 +2516,7 @@ function int[] finger_joints(const int geo; const string key)
             float score = i < 2
                 ? levels_below(geo, child) + dot(normalize(bone), normalize(offset))
                 : dot(bone, offset) / length2(bone);
-            if (is_numbered_after(geo, child, pt) || (i == 2 && is_named_tip(geo, child)))
+            if (is_numbered_after(geo, child, pt) || (i == 2 && is_named_tip(geo, child, pt)))
                 score = 1e9;
             if (score > best)
             {
