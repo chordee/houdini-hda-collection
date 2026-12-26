@@ -254,13 +254,14 @@ def verify_extents(folder):
 
 def verify_textures(folder):
     os.makedirs(folder + "/set/tex")
-    names = ["full.png", "high.1101.png", "near.png", "plain.1001.png", "plain.1101.png", "tiles.1001.png", "tiles.1002.png"]
+    names = ["full.png", "high.1101.png", "near.png", "plain.1001.png", "plain.1101.png", "tiles.1001.png", "tiles.1002.png",
+             "up.1001.png"]
     for name in names:
         open(f"{folder}/set/tex/{name}", "w").close()
     stage = Usd.Stage.CreateNew(folder + "/set/materials.usda")
     for name, path in (("full", folder + "/set/tex/full.png"), ("near", "./tex/near.png"),
                        ("tiles", "./tex/tiles.<UDIM>.png"), ("plain", "tex/plain.<UDIM>.png"),
-                       ("high", "tex/high.<UDIM>.png"), ("empty", "")):
+                       ("high", "tex/high.<UDIM>.png"), ("up", "../set/tex/up.<UDIM>.png"), ("empty", "")):
         shader = UsdShade.Shader.Define(stage, "/materials/" + name)
         shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(path))
     stage.Save()
@@ -278,7 +279,6 @@ def verify_textures(folder):
         check(f"Collect Stage Textures copies relative and UDIM paths, root with {label}",
               sorted(os.listdir(copy + "/tex")) if os.path.isdir(copy + "/tex") else [], names)
 
-
     hip = hou.hipFile.name()
     hou.hipFile.setName(folder + "/scene.hip")
     node.parm("texture_root_path").set("set")
@@ -287,6 +287,22 @@ def verify_textures(folder):
     hou.hipFile.setName(hip)
     check("Collect Stage Textures copies with folders relative to the scene",
           sorted(os.listdir(folder + "/relative/tex")) if os.path.isdir(folder + "/relative/tex") else [], names)
+
+    # A path set in Houdini has no layer file to start from.
+    start = os.getcwd()
+    os.chdir(folder + "/set")
+    source = lop("null", """
+shader = UsdShade.Shader.Define(stage, '/materials/tiles')
+shader.CreateInput('file', Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath('tex/tiles.<UDIM>.png'))
+""")
+    node.parm("lop_node").set(source.path())
+    node.parm("texture_root_path").set(folder + "/set")
+    node.parm("copy_to").set(folder + "/unsaved")
+    node.cookWorkItems(block=True)
+    os.chdir(start)
+    check("Collect Stage Textures copies a UDIM path set in Houdini",
+          sorted(os.listdir(folder + "/unsaved/tex")) if os.path.isdir(folder + "/unsaved/tex") else [],
+          ["tiles.1001.png", "tiles.1002.png"])
 
 
 def verify_clip(folder):

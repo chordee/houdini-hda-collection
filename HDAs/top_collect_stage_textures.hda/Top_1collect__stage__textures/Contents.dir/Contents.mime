@@ -174,7 +174,8 @@ for prim in prims:
                     tiles = UsdShade.UdimUtils.ResolveUdimTilePaths(val.path, spec.layer)
                     texture_col = [x for x, _ in tiles]
             for source_path in texture_col:
-                source_path = Path(source_path)
+                # The root is compared part by part, so a .. must not be left in.
+                source_path = Path(os.path.abspath(source_path))
                 destinate_path = source_path
                 if source_path.is_relative_to(texture_root_path):
                     destinate_path = Path(destinate_root_path, source_path.relative_to(texture_root_path))
