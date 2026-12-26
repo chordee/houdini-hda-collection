@@ -322,6 +322,16 @@ shader.CreateInput('file', Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath('tex/tile
           sorted(name for _, _, found in os.walk(folder + "/split") for name in found),
           ["split.1001.png", "split.1003.png"])
 
+    copied = folder + "/split/library/tex/split.1001.png"
+    os.utime(copied, (1e9, 1e9))
+    node.cookWorkItems(block=True)
+    check("Collect Stage Textures cooked again without a change leaves the copy alone", os.path.getmtime(copied), 1e9)
+    with open(folder + "/library/tex/split.1001.png", "w") as texture:
+        texture.write("new")
+    node.cookWorkItems(block=True)
+    with open(copied) as texture:
+        check("Collect Stage Textures copies a texture that was saved again", texture.read(), "new")
+
     # The root holds the tiles, holds none of them, and is the folder to copy to.
     tiles = ["split.1001.png", "split.1003.png"]
     for root, copy, copied in (("library", "again", True), ("set", "outside", False), ("library", "library", True)):
